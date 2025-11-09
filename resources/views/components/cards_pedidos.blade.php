@@ -8,6 +8,8 @@
     'product' => null,
     // ID único para el modal
     'modalId' => 'verCompraModal',
+    // Total pagado (string formateado, ej: "S/ 150.00")
+    'total' => null,
 ])
 
 <div class="card bg-white border-0 shadow-sm mb-3">
@@ -40,14 +42,28 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <!-- Contenido de ejemplo, reemplazar con datos reales -->
-        <p class="mb-1"><strong>Producto:</strong> {{ $product }}</p>
-        <p class="mb-1"><strong>Estado:</strong> {{ $estado }}</p>
-        <p class="mb-3"><strong>Entrega:</strong> {{ $entrega }}</p>
-        <p class="text-muted">Contenido largo de ejemplo para scroll. Agrega aquí el detalle del pedido, dirección de envío, método de pago, número de seguimiento y el desglose de artículos.</p>
-        <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec iaculis mauris. Cras sit amet dolor a arcu tincidunt interdum. Donec viverra, lectus a posuere luctus, odio nibh dictum diam, at tincidunt libero mauris nec quam.</p>
-        <p class="text-muted">Mauris in libero quis quam sodales pretium. Integer vulputate, orci non auctor rutrum, quam dolor luctus neque, a placerat magna arcu at odio. Sed efficitur nisi at pulvinar porttitor.</p>
-        <p class="text-muted">Suspendisse potenti. Proin non urna ac augue fermentum volutpat. Curabitur luctus gravida justo, vitae pulvinar nulla blandit nec. Etiam non ante ante. Vivamus luctus efficitur lorem, ut placerat justo elementum in.</p>
+        <div class="d-flex align-items-start gap-3 mb-3">
+            <img src="{{ $image }}" alt="Producto" class="rounded" style="width:90px;height:90px;object-fit:cover;">
+            <div class="flex-grow-1">
+                <div class="fw-semibold text-brown">{{ $product }}</div>
+                <div class="small {{ $estadoClass }}">Estado: {{ $estado }}</div>
+            </div>
+        </div>
+
+        <ul class="list-group mb-3">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span class="text-brown">Fecha de entrega</span>
+                <span class="text-muted">{{ $entrega }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span class="text-brown">Total pagado</span>
+                <span class="fw-semibold">{{ $total }}</span>
+            </li>
+        </ul>
+
+        <div class="small text-muted">
+            Gracias por tu compra. Mantén este comprobante para cualquier consulta.
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
