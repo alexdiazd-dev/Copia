@@ -40,7 +40,8 @@
             </h3>
             <p class="text-muted">20 productos disponibles</p>
         </div>
-        <button class="btn btn-lavanda rounded-pill shadow-sm d-flex align-items-center">
+        <button class="btn rounded-pill px-4 d-flex align-items-center shadow-sm"
+                style="background-color:#cbb4f6;color:#4b3c3a;font-weight:500;">
             <i class="bi bi-plus-circle me-2"></i> Agregar Producto
         </button>
     </div>
