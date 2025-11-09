@@ -15,7 +15,8 @@ class ClienteController extends Controller
     // Pedidos
     public function verPedidos()
     {
-        return view('cliente.pedidos.pedidos-activos');
+        // Vista unificada de "Mis pedidos" (solo listado)
+        return view('cliente.pedidos.index');
     }
 
     // Productos personalizados

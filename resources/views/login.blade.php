@@ -53,10 +53,10 @@
           <div class="p-3 bg-light rounded-3">
             <p class="fw-semibold mb-2">Crea una y aprovecha los beneficios:</p>
             <ul class="small text-muted mb-4">
-              <li>Realiza tus compras de manera más ágil.</li>
-              <li>Guarda múltiples direcciones de envío y facturación.</li>
-              <li>Realiza el seguimiento a tus compras y revisa tus pedidos realizados.</li>
-              <li>Haz una lista de productos favoritos.</li>
+              <li>🛒 Realiza tus compras de manera más ágil y sin tener que llenar tus datos cada vez.</li>
+              <li>📦 Haz seguimiento a tus pedidos y consulta fácilmente tus compras anteriores.</li>
+              <li>🎨 Solicita productos personalizados con mayor facilidad, adaptados a tus gustos y ocasiones especiales.</li>
+              <li>💬 Disfruta de una atención más cercana y personalizada si surge alguna consulta.</li>
             </ul>
           </div>
 
