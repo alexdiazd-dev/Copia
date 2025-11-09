@@ -45,7 +45,6 @@
                 <i class="bi bi-plus-circle me-2"></i> Agregar Producto
             </button>
         </div>
-        
     </div>
 
     <!-- Filtros -->
