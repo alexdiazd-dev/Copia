@@ -25,6 +25,6 @@ class ClienteController extends Controller
     }
     public function procesarPago()
     {
-        return view('cliente.pasarelaPago');
+        return view('cliente.pasarela-pagos');
     }
 }

@@ -5,7 +5,7 @@
 @section('nav_bar')
     <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
         <div class="rounded-circle bg-light border text-center me-2" 
-             style="width:35px;height:35px;line-height:35px;">
+            style="width:35px;height:35px;line-height:35px;">
             D'N
         </div>
         <div class="lh-1">
@@ -14,9 +14,13 @@
         </div>
     </a>
 
-    <x-barra_busque />
+    <form class="d-flex ms-auto me-3" role="search">
+        <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar productos..." aria-label="Buscar">
+    </form>
 
-    
+    <x-cerrar_sesion />
+
+
 @endsection
 
 @section('barra_navegacion')
