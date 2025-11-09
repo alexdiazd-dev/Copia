@@ -20,6 +20,9 @@
             background-color: #fff;
             border-bottom: 1px solid #eee;
         }
+        .text-brown {
+        color: #4b3c3a;
+        }
 
         .navbar-brand {
             font-weight: 600;
@@ -74,6 +77,7 @@
 
     <!-- Contenido dinámico -->
     <main class="container my-4">
+        @yield('barra_navegacion')
         @yield('contenido')
     </main>
 

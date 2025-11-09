@@ -1,0 +1,47 @@
+@extends('layouts.app')
+
+
+@section('titulo', "Productos Personalizados")
+
+@section('nav_bar')
+    <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
+        <div class="rounded-circle bg-light border text-center me-2" 
+            style="width:35px;height:35px;line-height:35px;">
+            D'N
+        </div>
+        <div class="lh-1">
+            D’Nokali <br>
+            <small class="text-muted mt-0" style="font-size: 0.8rem;">Portal Cliente</small>
+        </div>
+    </a>
+    <x-barra_busque />
+@endsection
+
+@section('barra_navegacion')
+    <x-nav-cliente active="personalizados" />
+@endsection
+
+@section('contenido')
+
+<div class="container my-5">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-semibold text-brown">Crear Producto Personalizado</h3>
+            <p class="text-muted mb-0">Diseña tu producto perfecto con nuestros expertos pasteleros</p>
+        </div>
+
+        <button class="btn btn-lavanda rounded-pill px-4 d-flex align-items-center shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i> Nueva Solicitud
+        </button>
+    </div>
+
+    <!-- Indicador de estado de cards (estructura reservada) -->
+    <div class="row gy-4">
+        {{-- Aquí irán los cards de productos personalizados --}}
+    </div>
+
+</div>
+
+@endsection
