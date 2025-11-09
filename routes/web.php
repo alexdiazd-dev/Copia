@@ -27,6 +27,9 @@ Route::prefix('cliente')->group(function () {
     Route::get('/personalizados', [ClienteController::class, 'personalizados'])->name('cliente.personalizados');
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
     Route::get('/pasarela-pago', [ClienteController::class, 'procesarPago'])->name('cliente.pasarelaPago');
+
+    Route::get('/personalizados/nueva', [ClienteController::class, 'nuevaSolicitud'])->name('cliente.personalizados.nueva');
+    Route::post('/personalizados/guardar', [ClienteController::class, 'guardarSolicitud'])->name('cliente.personalizados.guardar');
 });
 
 // ===========================================================
