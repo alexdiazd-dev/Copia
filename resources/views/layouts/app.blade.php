@@ -39,6 +39,7 @@
 
         .btn-lavanda:hover {
             background-color: #A89CF3;
+            box-shadow: 0 4px 12px rgba(168, 156, 243, 0.4);
             color: #4b3c3a;
         }
 
