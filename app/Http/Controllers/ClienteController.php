@@ -15,7 +15,7 @@ class ClienteController extends Controller
     // Pedidos
     public function verPedidos()
     {
-        return view('cliente.pedidos');
+        return view('cliente.pedidos.pedidos-activos');
     }
 
     // Productos personalizados
