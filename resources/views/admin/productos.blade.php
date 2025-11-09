@@ -40,9 +40,11 @@
             </h3>
             <p class="text-muted">20 productos disponibles</p>
         </div>
-        <button class="btn btn-lavanda rounded-pill shadow-sm d-flex align-items-center">
-            <i class="bi bi-plus-circle me-2"></i> Agregar Producto
-        </button>
+        <div>
+            <button id="addProductBtn" class="btn btn-lavanda rounded-pill shadow-sm d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#productoModal">
+                <i class="bi bi-plus-circle me-2"></i> Agregar Producto
+            </button>
+        </div>
     </div>
 
     <!-- Filtros -->
@@ -65,8 +67,209 @@
     </div>
 
     <!-- Sección de productos (placeholder temporal) -->
-    <div class="text-center text-muted mt-5">
-        <p>(Sección de productos próximamente)</p>
+    <div class="row g-4" id="productsGrid">
+        <div class="col-md-4">
+            <x-card-producto
+                nombre="Torta de Chocolate"
+                precio="120.00"
+                descripcion="Torta de chocolate con relleno de ganache y decoración de frutos rojos. Ideal para cumpleaños."
+                imagen="https://cdn.pixabay.com/photo/2016/11/29/05/08/cake-1869636_1280.jpg"
+            />
+        </div>
+
+        <div class="col-md-4">
+            <x-card-producto
+                nombre="Cupcakes surtidos"
+                precio="45.50"
+                descripcion="Caja de 12 cupcakes surtidos: vainilla, chocolate y red velvet. Decoración personalizada disponible."
+                imagen="https://cdn.pixabay.com/photo/2016/03/05/22/53/cupcakes-1235732_1280.jpg"
+            />
+        </div>
+
+        <div class="col-md-4">
+            <x-card-producto
+                nombre="Galletas decoradas"
+                precio="25.00"
+                descripcion="Galletas artesanales decoradas a mano. Perfectas para detalles y eventos."
+                imagen="https://cdn.pixabay.com/photo/2017/05/07/08/56/cookies-2291192_1280.jpg"
+            />
+        </div>
+
+    
     </div>
+
+    {{-- Modal reutilizable (un solo modal para Detalle / Editar / Agregar) --}}
+    <x-modal id="productoModal" title="">
+        <div id="modalContent"></div>
+    </x-modal>
+
+    @push('scripts')
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const modalEl = document.getElementById('productoModal');
+        const modalTitle = modalEl.querySelector('.modal-title');
+        const modalBody = document.getElementById('modalContent');
+
+        function getCardById(id) {
+            return document.querySelector('[data-card-id="' + id + '"]');
+        }
+
+        // Details
+        document.addEventListener('click', function(e){
+            const btn = e.target.closest('.btn-detalle');
+            if (!btn) return;
+            const data = btn.dataset;
+            modalTitle.textContent = 'Detalle: ' + data.nombre;
+            modalBody.innerHTML = `
+                <div class="text-center mb-3">
+                    <img src="${data.imagen}" alt="${data.nombre}" class="img-fluid rounded" style="max-height:240px;object-fit:cover;">
+                </div>
+                <h5 class="mb-2">${data.nombre}</h5>
+                <p class="text-muted mb-2">${data.descripcion}</p>
+                <div class="fw-semibold text-brown">$ ${parseFloat(data.precio).toFixed(2)}</div>
+            `;
+        });
+
+        // Edit
+        document.addEventListener('click', function(e){
+            const btn = e.target.closest('.btn-editar');
+            if (!btn) return;
+            const data = btn.dataset;
+            modalTitle.textContent = 'Editar: ' + data.nombre;
+            modalBody.innerHTML = `
+                <form id="editForm">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input name="nombre" class="form-control" value="${data.nombre}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Precio</label>
+                        <input name="precio" type="number" step="0.01" class="form-control" value="${data.precio}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea name="descripcion" class="form-control" rows="4">${data.descripcion}</textarea>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            `;
+
+            // handle submit
+            modalBody.querySelector('#editForm').addEventListener('submit', function(ev){
+                ev.preventDefault();
+                const form = ev.target;
+                const nombre = form.nombre.value.trim();
+                const precio = parseFloat(form.precio.value).toFixed(2);
+                const descripcion = form.descripcion.value.trim();
+
+                const card = getCardById(data.id);
+                if (card) {
+                    // update title
+                    const titleEl = card.querySelector('.card-title');
+                    if (titleEl) titleEl.textContent = nombre;
+                    // update price
+                    const priceEl = card.querySelector('.fw-semibold');
+                    if (priceEl) priceEl.textContent = '$ ' + precio;
+                    // update data- attributes on buttons
+                    const detalleBtn = card.querySelector('.btn-detalle');
+                    const editarBtn = card.querySelector('.btn-editar');
+                    [detalleBtn, editarBtn].forEach(b => {
+                        if (!b) return;
+                        b.dataset.nombre = nombre;
+                        b.dataset.precio = precio;
+                        b.dataset.descripcion = descripcion;
+                    });
+                }
+
+                // hide modal
+                const bs = bootstrap.Modal.getInstance(modalEl);
+                if (bs) bs.hide();
+            });
+        });
+
+        // Delete (visual)
+        document.addEventListener('click', function(e){
+            const btn = e.target.closest('.btn-eliminar');
+            if (!btn) return;
+            const id = btn.dataset.id;
+            if (!confirm('Eliminar producto?')) return;
+            const cardCol = btn.closest('.col-md-4');
+            if (cardCol) cardCol.remove();
+            else {
+                const card = getCardById(id);
+                if (card) card.remove();
+            }
+        });
+
+        // Add product - opens modal with empty form (button already has data-bs-toggle)
+        document.getElementById('addProductBtn').addEventListener('click', function(){
+            modalTitle.textContent = 'Agregar Producto';
+            modalBody.innerHTML = `
+                <form id="addForm">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input name="nombre" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Precio</label>
+                        <input name="precio" type="number" step="0.01" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea name="descripcion" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Imagen (URL)</label>
+                        <input name="imagen" class="form-control" placeholder="https://...">
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Agregar</button>
+                    </div>
+                </form>
+            `;
+
+            modalBody.querySelector('#addForm').addEventListener('submit', function(ev){
+                ev.preventDefault();
+                const form = ev.target;
+                const nombre = form.nombre.value.trim();
+                const precio = parseFloat(form.precio.value).toFixed(2);
+                const descripcion = form.descripcion.value.trim();
+                const imagen = form.imagen.value.trim() || 'https://via.placeholder.com/800x450?text=Sin+imagen';
+
+                // create card column
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                const id = 'p_' + Date.now();
+                col.innerHTML = `
+                    <div class="card border-0 shadow-sm h-100 product-card" data-card-id="${id}">
+                        <img src="${imagen}" class="card-img-top rounded-top" style="height:180px;object-fit:cover;" alt="${nombre}">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title mb-2">${nombre}</h5>
+                            <div class="mb-3"><div class="fw-semibold text-brown">$ ${precio}</div></div>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-primary btn-detalle" data-id="${id}" data-nombre="${nombre}" data-precio="${precio}" data-descripcion="${descripcion}" data-imagen="${imagen}" data-bs-toggle="modal" data-bs-target="#productoModal"><i class="bi bi-eye"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-editar" data-id="${id}" data-nombre="${nombre}" data-precio="${precio}" data-descripcion="${descripcion}" data-imagen="${imagen}" data-bs-toggle="modal" data-bs-target="#productoModal"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar" data-id="${id}"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('productsGrid').prepend(col);
+
+                // hide modal
+                const bs = bootstrap.Modal.getInstance(modalEl);
+                if (bs) bs.hide();
+            });
+        });
+    });
+    </script>
+    @endpush
 </div>
 @endsection
