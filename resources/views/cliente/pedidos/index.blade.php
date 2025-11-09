@@ -31,17 +31,20 @@
         <h3 class="fw-semibold text-brown">Mis Pedidos</h3>
         <p class="text-muted mb-0">Revisa el estado de tus pedidos</p>
     </div>
-
+<!-- Cards de los pedidos -->
     <div class="row gy-3">
         @forelse ($pedidos ?? [] as $pedido)
             <div class="col-12">
                 <x-cards_pedidos 
-                    :image="$pedido->image_url ?? 'https://via.placeholder.com/120'"
+                    :image="$pedido->image_url"
                     :entrega="$pedido->fecha_entrega"
                     :estado="$pedido->estado"
                     :product="$pedido->producto_nombre"
-                    :modalId="'pedido-' . ($pedido->id ?? uniqid())"
-                    :estadoClass="$pedido->estado_class ?? 'text-secondary'" />
+                    :total="$pedido->total"
+                    :modalId="'pedido-' . $pedido->id"
+                    :estadoClass="$pedido->estado_class">
+                    {{-- Slot para datos adicionales desde BD (ej. cantidad, dirección, seguimiento) --}}
+                </x-cards_pedidos>
             </div>
         @empty
             <div class="col-12">

@@ -3,7 +3,7 @@
     'entrega' => null,
     'estado' => null,
     // Clase de color opcional para el estado (e.g. text-success, text-primary)
-    'estadoClass' => 'text-success',
+    'estadoClass' => 'text-secondary',
     // Nombre del producto
     'product' => null,
     // ID único para el modal
@@ -22,6 +22,9 @@
                 <div class="small fw-semibold {{ $estadoClass }}">{{ $estado }}</div>
                 <div class="fw-semibold text-brown mt-1">Fecha de entrega: {{ $entrega }}</div>
                 <div class="text-muted" style="font-size: 0.95rem;">{{ $product }}</div>
+                @if(isset($slot) && trim($slot) !== '')
+                    <div class="mt-2">{{ $slot }}</div>
+                @endif
             </div>
         </div>
 
@@ -33,7 +36,7 @@
     </div>
 </div>
 
-<!-- Modal: Scrolling long content -->
+<!-- Botón para ver detalles del pedido -->
 <div class="modal fade" id="{{ $modalId }}" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable">
     <div class="modal-content">
@@ -61,9 +64,11 @@
             </li>
         </ul>
 
-        <div class="small text-muted">
-            Gracias por tu compra. Mantén este comprobante para cualquier consulta.
-        </div>
+        @isset($slot)
+            <div class="mt-2">
+                {{ $slot }}
+            </div>
+        @endisset
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
