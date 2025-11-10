@@ -24,8 +24,8 @@
         <style>
             /* Botón Ver Detalle */
             .btn-detalle {
-                background-color: #B0E0E6; /* color pastel */
-                color: #000;
+                background-color: #9f9fef;
+                color: #fff4f4;
             }
             .btn-detalle:hover {
                 background-color: #9cccd2;
@@ -33,7 +33,7 @@
 
             /* Botón Editar */
             .btn-editar {
-                background-color: #D6E6F2;
+                background-color: #F7ECE4;
                 color: #000;
             }
             .btn-editar:hover {
@@ -48,7 +48,26 @@
             .btn-eliminar:hover {
                 background-color: #d96a88;
             }
+
+            /* Botón Guardar */
+            .btn-guardar {
+                background-color: #9f9fef;
+                color: #fff;
+            }
+            .btn-guardar:hover {
+                background-color: #8b8bdf;
+            }
+
+            /* Botón Cancelar */
+            .btn-cancelar {
+                background-color: #f2e6dc;
+                color: #4b3c3a;
+            }
+            .btn-cancelar:hover {
+                background-color: #e6d3c4;
+            }
         </style>
     @endpush
 @endonce
+
 

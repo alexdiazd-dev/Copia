@@ -41,9 +41,16 @@
             <p class="text-muted">20 productos disponibles</p>
         </div>
         <div>
-            <button id="addProductBtn" class="btn btn-lavanda rounded-pill shadow-sm d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#productoModal">
-                <i class="bi bi-plus-circle me-2"></i> Agregar Producto
-            </button>
+            <x-button
+                id="addProductBtn"
+                texto="Agregar Producto"
+                icono="plus-circle"
+                color="lavanda"
+                size="md"
+                extraClasses="rounded-pill shadow-sm d-flex align-items-center"
+                data-bs-toggle="modal"
+                data-bs-target="#productoModal"
+            />
         </div>
     </div>
 
