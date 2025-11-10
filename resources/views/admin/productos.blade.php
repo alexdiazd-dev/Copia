@@ -57,21 +57,31 @@
     <!-- Filtros -->
     <div class="row mb-4">
         <div class="col-md-6">
-            <label for="categoria" class="form-label fw-medium">Categoría</label>
-            <select id="categoria" class="form-select rounded-pill">
-                <option selected>Todas las categorías</option>
-            </select>
+            <x-menu-select 
+                label="Categoría"
+                id="categoria"
+                :options="[
+                    'todas' => 'Todas las categorías',
+                    'tortas' => 'Tortas',
+                    'cupcakes' => 'Cupcakes',
+                    'cookies' => 'Cookies'
+                ]"
+            />
         </div>
 
         <div class="col-md-6">
-            <label for="orden" class="form-label fw-medium">Ordenar por</label>
-            <select id="orden" class="form-select rounded-pill">
-                <option selected>Nombre (A-Z)</option>
-                <option>Precio (menor a mayor)</option>
-                <option>Precio (mayor a menor)</option>
-            </select>
+            <x-menu-select 
+                label="Ordenar por"
+                id="orden"
+                :options="[
+                    'nombre_asc' => 'Nombre (A-Z)',
+                    'precio_asc' => 'Precio (menor a mayor)',
+                    'precio_desc' => 'Precio (mayor a menor)'
+                ]"
+            />
         </div>
     </div>
+
 
     <!-- Sección de productos (simulada en memoria) -->
     @php

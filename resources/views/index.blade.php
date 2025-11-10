@@ -15,8 +15,7 @@
     </a>
 
     <!-- Barra de búsqueda -->
-        <x-barra_busque>
-        </x-barra_busque>
+    <x-barra_busque />
 
     <!-- Botón de inicio de sesión -->
     <div class="ms-auto">
@@ -26,34 +25,41 @@
     </div>
 @endsection
 
-
 @section('contenido')
-
     <div class="container my-5">
         <div class="catalogo-header mb-4">
             <h2 class="d-flex align-items-center"><i class="bi bi-box-seam me-2"></i>Catálogo de Productos</h2>
-            <p class="text-muted"> productos disponibles</p>
+            <p class="text-muted">Productos disponibles</p>
         </div>
 
         <div class="row mb-4">
             <div class="col-md-6">
-                <label for="categoria" class="form-label">Categoría</label>
-                <select id="categoria" class="form-select rounded-pill">
-                    <option selected>Todas las categorías</option>
-                </select>
+                <x-menu-select 
+                    label="Categoría"
+                    id="categoria"
+                    :options="[
+                        'todas' => 'Todas las categorías',
+                        'tortas' => 'Tortas',
+                        'cupcakes' => 'Cupcakes',
+                        'cookies' => 'Cookies'
+                    ]"
+                />
             </div>
 
             <div class="col-md-6">
-                <label for="orden" class="form-label">Ordenar por</label>
-                <select id="orden" class="form-select rounded-pill">
-                    <option selected>Nombre (A-Z)</option>
-                    <option>Precio (menor a mayor)</option>
-                    <option>Precio (mayor a menor)</option>
-                </select>
+                <x-menu-select 
+                    label="Ordenar por"
+                    id="orden"
+                    :options="[
+                        'nombre_asc' => 'Nombre (A-Z)',
+                        'precio_asc' => 'Precio (menor a mayor)',
+                        'precio_desc' => 'Precio (mayor a menor)'
+                    ]"
+                />
             </div>
         </div>
 
-        <!-- Aquí se insertarán los cards de productos más adelante -->
+        <!-- Cards de productos -->
         <div class="text-center text-muted mt-5">
             <p>(Sección de productos próximamente)</p>
         </div>
