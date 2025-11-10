@@ -1,54 +1,84 @@
+
 @props([
-    'id' => null,
-    'nombre' => 'Producto Ejemplo',
-    'precio' => 0,
-    'descripcion' => 'Descripción breve del producto.',
-    'imagen' => null,
+    // Simulación de los campos de la tabla `productos`
+    'id_producto' => null,
+    'id_categoria' => 1,
+    'nombre' => 'Producto Demo',
+    'descripcion' => 'Descripción de ejemplo del producto.',
+    'precio' => '0.00',
+    'imagen' => 'https://via.placeholder.com/800x450?text=Sin+imagen',
+    'stock' => 0,
+    'estado' => 'Disponible',
 ])
 
 @php
+    // Identificador para usar en data-*; si no viene id_producto, generamos uno único para evitar atributos vacíos
+    $cardId = $id_producto ?? uniqid('producto_');
     $imgSrc = $imagen ?? 'https://via.placeholder.com/800x450?text=Sin+imagen';
-    $cardId = $id ?? uniqid('p_');
+    // Asegurar formato decimal para precio
+    $precioFormateado = is_numeric($precio) ? number_format((float)$precio, 2) : $precio;
 @endphp
 
 <div class="card border-0 shadow-sm h-100 product-card" data-card-id="{{ $cardId }}">
-    @if($imgSrc)
-        <img src="{{ $imgSrc }}" class="card-img-top rounded-top" style="height:180px;object-fit:cover;" alt="{{ $nombre }}">
-    @endif
+    <div class="ratio ratio-4x3">
+        <img src="{{ $imgSrc }}" alt="{{ $nombre }}" class="card-img-top rounded-top" style="object-fit:cover;" onerror="this.src='https://via.placeholder.com/800x450?text=Sin+imagen'">
+    </div>
 
     <div class="card-body d-flex flex-column">
-        <h5 class="card-title mb-2">{{ $nombre }}</h5>
+        <h5 class="card-title mb-2 text-truncate">{{ $nombre }}</h5>
 
         <div class="mb-3">
-            <div class="fw-semibold text-brown">$ {{ number_format((float)$precio, 2) }}</div>
+            <div class="fw-semibold text-dark">$ {{ $precioFormateado }}</div>
         </div>
 
-        <div class="mt-auto d-flex justify-content-between align-items-center">
-            <div class="btn-group" role="group" aria-label="Acciones">
-                <button type="button" class="btn btn-sm btn-outline-primary btn-detalle"
-                    data-id="{{ $cardId }}"
-                    data-nombre="{{ $nombre }}"
-                    data-precio="{{ $precio }}"
-                    data-descripcion="{{ $descripcion }}"
-                    data-imagen="{{ $imgSrc }}"
-                    data-bs-toggle="modal" data-bs-target="#productoModal">
-                    <i class="bi bi-eye"></i>
-                </button>
+        <div class="mt-auto d-flex justify-content-start gap-2">
+            {{-- Botón Ver Detalle con todos los datos en data-* --}}
+            <x-button
+                texto="Ver Detalle"
+                icono="eye"
+                color="primary"
+                size="sm"
+                extraClasses="btn-detalle"
+                data-id="{{ $cardId }}"
+                data-categoria="{{ $id_categoria }}"
+                data-nombre="{{ $nombre }}"
+                data-descripcion="{{ $descripcion }}"
+                data-precio="{{ $precio }}"
+                data-imagen="{{ $imgSrc }}"
+                data-stock="{{ $stock }}"
+                data-estado="{{ $estado }}"
+                data-bs-toggle="modal"
+                data-bs-target="#productoModal"
+            />
 
-                <button type="button" class="btn btn-sm btn-outline-secondary btn-editar"
-                    data-id="{{ $cardId }}"
-                    data-nombre="{{ $nombre }}"
-                    data-precio="{{ $precio }}"
-                    data-descripcion="{{ $descripcion }}"
-                    data-imagen="{{ $imgSrc }}"
-                    data-bs-toggle="modal" data-bs-target="#productoModal">
-                    <i class="bi bi-pencil"></i>
-                </button>
+            {{-- Botón Editar con los mismos data-* --}}
+            <x-button
+                texto="Editar"
+                icono="pencil"
+                color="outline-secondary"
+                size="sm"
+                extraClasses="btn-editar"
+                data-id="{{ $cardId }}"
+                data-categoria="{{ $id_categoria }}"
+                data-nombre="{{ $nombre }}"
+                data-descripcion="{{ $descripcion }}"
+                data-precio="{{ $precio }}"
+                data-imagen="{{ $imgSrc }}"
+                data-stock="{{ $stock }}"
+                data-estado="{{ $estado }}"
+                data-bs-toggle="modal"
+                data-bs-target="#productoModal"
+            />
 
-                <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar" data-id="{{ $cardId }}">
-                    <i class="bi bi-trash"></i>
-                </button>
-            </div>
+            {{-- Botón Eliminar --}}
+            <x-button
+                texto="Eliminar"
+                icono="trash"
+                color="outline-danger"
+                size="sm"
+                extraClasses="btn-eliminar"
+                data-id="{{ $cardId }}"
+            />
         </div>
     </div>
 </div>

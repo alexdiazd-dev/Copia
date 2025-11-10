@@ -66,36 +66,59 @@
         </div>
     </div>
 
-    <!-- Sección de productos (placeholder temporal) -->
+    <!-- Sección de productos (simulada en memoria) -->
+    @php
+        $productos = [
+            [
+                'id_producto' => 101,
+                'id_categoria' => 1,
+                'nombre' => 'Torta de Chocolate',
+                'descripcion' => 'Torta de chocolate con relleno de ganache y decoración de frutos rojos. Ideal para cumpleaños.',
+                'precio' => '120.00',
+                'imagen' => 'https://cdn.pixabay.com/photo/2016/11/29/05/08/cake-1869636_1280.jpg',
+                'stock' => 5,
+                'estado' => 'Disponible',
+            ],
+            [
+                'id_producto' => 102,
+                'id_categoria' => 2,
+                'nombre' => 'Cupcakes surtidos',
+                'descripcion' => 'Caja de 12 cupcakes surtidos: vainilla, chocolate y red velvet. Decoración personalizada disponible.',
+                'precio' => '45.50',
+                'imagen' => 'https://cdn.pixabay.com/photo/2016/03/05/22/53/cupcakes-1235732_1280.jpg',
+                'stock' => 12,
+                'estado' => 'Disponible',
+            ],
+            [
+                'id_producto' => 103,
+                'id_categoria' => 3,
+                'nombre' => 'Galletas decoradas',
+                'descripcion' => 'Galletas artesanales decoradas a mano. Perfectas para detalles y eventos.',
+                'precio' => '25.00',
+                'imagen' => 'https://cdn.pixabay.com/photo/2017/05/07/08/56/cookies-2291192_1280.jpg',
+                'stock' => 20,
+                'estado' => 'Agotado',
+            ],
+            // puedes añadir más items simulados aquí
+        ];
+    @endphp
+
     <div class="row g-4" id="productsGrid">
-        <div class="col-md-4">
-            <x-card-producto
-                nombre="Torta de Chocolate"
-                precio="120.00"
-                descripcion="Torta de chocolate con relleno de ganache y decoración de frutos rojos. Ideal para cumpleaños."
-                imagen="https://cdn.pixabay.com/photo/2016/11/29/05/08/cake-1869636_1280.jpg"
-            />
-        </div>
-
-        <div class="col-md-4">
-            <x-card-producto
-                nombre="Cupcakes surtidos"
-                precio="45.50"
-                descripcion="Caja de 12 cupcakes surtidos: vainilla, chocolate y red velvet. Decoración personalizada disponible."
-                imagen="https://cdn.pixabay.com/photo/2016/03/05/22/53/cupcakes-1235732_1280.jpg"
-            />
-        </div>
-
-        <div class="col-md-4">
-            <x-card-producto
-                nombre="Galletas decoradas"
-                precio="25.00"
-                descripcion="Galletas artesanales decoradas a mano. Perfectas para detalles y eventos."
-                imagen="https://cdn.pixabay.com/photo/2017/05/07/08/56/cookies-2291192_1280.jpg"
-            />
-        </div>
-
-    
+        @foreach($productos as $p)
+            <div class="col-md-4">
+                <x-card-producto
+                    id_producto="{{ $p['id_producto'] }}"
+                    id_categoria="{{ $p['id_categoria'] }}"
+                    nombre="{{ $p['nombre'] }}"
+                    descripcion="{{ $p['descripcion'] }}"
+                    precio="{{ $p['precio'] }}"
+                    imagen="{{ $p['imagen'] }}"
+                    stock="{{ $p['stock'] }}"
+                    estado="{{ $p['estado'] }}"
+                />
+            </div>
+        @endforeach
+    </div>
     </div>
 
     {{-- Modal reutilizable (un solo modal para Detalle / Editar / Agregar) --}}
@@ -126,7 +149,11 @@
                 </div>
                 <h5 class="mb-2">${data.nombre}</h5>
                 <p class="text-muted mb-2">${data.descripcion}</p>
-                <div class="fw-semibold text-brown">$ ${parseFloat(data.precio).toFixed(2)}</div>
+                <div class="fw-semibold text-brown mb-2">$ ${parseFloat(data.precio).toFixed(2)}</div>
+                <div class="small text-muted">
+                    Stock: ${data.stock ?? '0'} • 
+                    Estado: <span class="badge ${data.estado === 'Agotado' ? 'bg-danger' : 'bg-success'}">${data.estado ?? 'Disponible'}</span>
+                </div>
             `;
         });
 
@@ -150,6 +177,17 @@
                         <label class="form-label">Descripción</label>
                         <textarea name="descripcion" class="form-control" rows="4">${data.descripcion}</textarea>
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label">Stock</label>
+                        <input name="stock" type="number" min="0" class="form-control" value="${data.stock ?? 0}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select name="estado" class="form-select">
+                            <option value="Disponible" ${data.estado === 'Disponible' ? 'selected' : ''}>Disponible</option>
+                            <option value="Agotado" ${data.estado === 'Agotado' ? 'selected' : ''}>Agotado</option>
+                        </select>
+                    </div>
                     <div class="d-flex justify-content-end">
                         <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>
@@ -164,6 +202,8 @@
                 const nombre = form.nombre.value.trim();
                 const precio = parseFloat(form.precio.value).toFixed(2);
                 const descripcion = form.descripcion.value.trim();
+                const stock = parseInt(form.stock.value) || 0;
+                const estado = form.estado.value;
 
                 const card = getCardById(data.id);
                 if (card) {
@@ -181,6 +221,8 @@
                         b.dataset.nombre = nombre;
                         b.dataset.precio = precio;
                         b.dataset.descripcion = descripcion;
+                        b.dataset.stock = stock;
+                        b.dataset.estado = estado;
                     });
                 }
 
@@ -225,6 +267,17 @@
                         <label class="form-label">Imagen (URL)</label>
                         <input name="imagen" class="form-control" placeholder="https://...">
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label">Stock</label>
+                        <input name="stock" type="number" min="0" class="form-control" value="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select name="estado" class="form-select">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Agotado">Agotado</option>
+                        </select>
+                    </div>
                     <div class="d-flex justify-content-end">
                         <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Agregar</button>
@@ -239,6 +292,8 @@
                 const precio = parseFloat(form.precio.value).toFixed(2);
                 const descripcion = form.descripcion.value.trim();
                 const imagen = form.imagen.value.trim() || 'https://via.placeholder.com/800x450?text=Sin+imagen';
+                const stock = parseInt(form.stock.value) || 0;
+                const estado = form.estado.value;
 
                 // create card column
                 const col = document.createElement('div');
@@ -246,16 +301,22 @@
                 const id = 'p_' + Date.now();
                 col.innerHTML = `
                     <div class="card border-0 shadow-sm h-100 product-card" data-card-id="${id}">
-                        <img src="${imagen}" class="card-img-top rounded-top" style="height:180px;object-fit:cover;" alt="${nombre}">
+                        <div class="ratio ratio-4x3">
+                            <img src="${imagen}" class="card-img-top rounded-top" style="object-fit:cover;" alt="${nombre}" onerror="this.src='https://via.placeholder.com/800x450?text=Sin+imagen'">
+                        </div>
                         <div class="card-body d-flex flex-column">
-                            <h5 class="card-title mb-2">${nombre}</h5>
+                            <h5 class="card-title mb-2 text-truncate">${nombre}</h5>
                             <div class="mb-3"><div class="fw-semibold text-brown">$ ${precio}</div></div>
-                            <div class="mt-auto d-flex justify-content-between align-items-center">
-                                <div class="btn-group" role="group">
-                                    <button type="button" class="btn btn-sm btn-outline-primary btn-detalle" data-id="${id}" data-nombre="${nombre}" data-precio="${precio}" data-descripcion="${descripcion}" data-imagen="${imagen}" data-bs-toggle="modal" data-bs-target="#productoModal"><i class="bi bi-eye"></i></button>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-editar" data-id="${id}" data-nombre="${nombre}" data-precio="${precio}" data-descripcion="${descripcion}" data-imagen="${imagen}" data-bs-toggle="modal" data-bs-target="#productoModal"><i class="bi bi-pencil"></i></button>
-                                    <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar" data-id="${id}"><i class="bi bi-trash"></i></button>
-                                </div>
+                            <div class="mt-auto d-flex justify-content-start gap-2">
+                                <button type="button" class="btn btn-sm btn-primary btn-detalle" data-id="${id}" data-nombre="${nombre}" data-precio="${precio}" data-descripcion="${descripcion}" data-imagen="${imagen}" data-stock="${stock}" data-estado="${estado}" data-bs-toggle="modal" data-bs-target="#productoModal">
+                                    <i class="bi bi-eye me-1"></i> Ver Detalle
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary btn-editar" data-id="${id}" data-nombre="${nombre}" data-precio="${precio}" data-descripcion="${descripcion}" data-imagen="${imagen}" data-stock="${stock}" data-estado="${estado}" data-bs-toggle="modal" data-bs-target="#productoModal">
+                                    <i class="bi bi-pencil me-1"></i> Editar
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar" data-id="${id}">
+                                    <i class="bi bi-trash me-1"></i> Eliminar
+                                </button>
                             </div>
                         </div>
                     </div>
