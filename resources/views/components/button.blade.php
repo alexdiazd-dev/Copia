@@ -5,10 +5,11 @@
     'size' => 'md',
     'width' => null,
     'extraClasses' => '',
+    'ruta' => '#',  {{-- 🔹 Nueva propiedad: ruta del botón --}}
 ])
 
-<button 
-    type="button"
+<a 
+    href="{{ $ruta }}"
     {{ $attributes->merge(['class' => "btn btn-$size btn-$color rounded-pill fw-semibold $extraClasses"]) }}
     style="{{ $width ? "width: {$width};" : '' }}"
 >
@@ -16,8 +17,7 @@
         <i class="bi bi-{{ $icono }} me-1"></i>
     @endif
     {{ $texto }}
-</button>
-
+</a>
 
 @once
     @push('styles')
@@ -66,8 +66,19 @@
             .btn-cancelar:hover {
                 background-color: #e6d3c4;
             }
+
+            /* Botón Agregar */
+            .btn-agregar {
+                background-color: #A89CF3;
+                color: #fff;
+            }
+            .btn-agregar:hover {
+                background-color: #9f92f0;
+                box-shadow: 0 4px 10px rgba(168,156,243,0.4);
+            }
         </style>
     @endpush
 @endonce
+
 
 

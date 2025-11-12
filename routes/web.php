@@ -37,6 +37,8 @@ Route::prefix('cliente')->group(function () {
 // ===========================================================
 Route::prefix('admin')->group(function () {
     Route::get('/productos', [AdminController::class, 'productos'])->name('admin.productos');
+        Route::get('/productos/agregar', [AdminController::class, 'formAgregarProducto'])->name('admin.productos.agregar');
+            Route::post('/productos/store', [AdminController::class, 'storeProducto'])->name('productos.store');
     Route::get('/pedidos', [AdminController::class, 'pedidos'])->name('admin.pedidos');
     Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
     Route::get('/proveedores', [AdminController::class, 'proveedores'])->name('admin.proveedores');
