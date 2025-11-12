@@ -17,23 +17,27 @@ class AdminController extends Controller
         return view('admin.productos.producto', compact('productos'));
     }
     public function formAgregarProducto() {
-        return view('admin.productos.agregarProducto');
+        $categorias = Categoria::all();
+        return view('admin.productos.agregarProducto', compact('categorias'));
     }
     public function storeProducto(Request $request){
         $validatedData = $request->validate([
+            'id_categoria' => 'required|exists:categoria,id_categoria',
             'nombre' => 'required|string|max:120',
             'descripcion' => 'nullable|string',
             'precio' => 'required|numeric|min:0',
-            'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048'
+            'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'stock' => 'required|integer|min:0',
+            'estado' => 'required|in:Disponible,Agotado'
     ]);
 
         $producto = new Producto();
+        $producto->id_categoria = $validatedData['id_categoria'];
         $producto->nombre = $validatedData['nombre'];
         $producto->descripcion = $validatedData['descripcion'] ?? null;
         $producto->precio = $validatedData['precio'];
-        $producto->id_categoria = 1; // ⚠️ Valor temporal (puedes reemplazar con selección desde el formulario)
-        $producto->stock = 0;
-        $producto->estado = 'Disponible';
+        $producto->stock = $validatedData['stock'];
+        $producto->estado = $validatedData['estado'];
 
         if ($request->hasFile('imagen')) {
             $imagenPath = $request->file('imagen')->store('productos', 'public');
@@ -44,7 +48,7 @@ class AdminController extends Controller
 
         return redirect()
             ->route('admin.productos')
-            ->with('success', 'Producto agregado correctamente.');
+            ->with('success', '✅ Producto agregado correctamente.');
     }
 
     public function personalizados() {
