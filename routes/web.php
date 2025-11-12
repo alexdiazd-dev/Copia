@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
-
+use App\Http\Controllers\AuthController;
 /*
 |--------------------------------------------------------------------------
 | Rutas principales del proyecto D'Nokali / SweetCode
@@ -11,13 +11,17 @@ use App\Http\Controllers\AdminController;
 */
 
 // 🟢 Página principal (vista pública)
-Route::get('/', function () {
+Route::get('/inicio', function () {
     return view('index'); // catálogo o landing principal
 })->name('index');
 
-// 🟣 Login y Registro compartido
-Route::view('/login', 'login')->name('login');
-Route::view('/registro', 'registro')->name('registro');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+
+Route::get('/registro', [AuthController::class, 'showRegister'])->name('registro');
+Route::post('/registro', [AuthController::class, 'register'])->name('registro.process');
+
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ===========================================================
 // 🧁 RUTAS DE CLIENTE

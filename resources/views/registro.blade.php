@@ -10,43 +10,48 @@
         <div class="card p-4 flex-fill">
             <h3 class="mb-4 text-center">Crear cuenta</h3>
 
-            <div class="row justify-content-between">
-            <div class="row col-6 mb-3">
-                <label for="nombre" class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
-                <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
-            </div> 
-            <div class="row col-6 mb-3">
-                <label for="apellido" class="form-label fw-semibold">Apellido <span class="text-danger">*</span></label>
-                <input type="text" name="apellido" id="apellido" class="form-control" placeholder="Ej. Juan Pérez" required>
-            </div>
-            </div>
-            <div class="mb-3">
-                <label for="correo" class="form-label fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
-                <input type="email" name="correo" id="correo" class="form-control" placeholder="Ej.hola@gmail.com" required>
-            </div>
-            <div class="mb-3">
-                <label for="telefono" class="form-label fw-semibold">Número de teléfono <span class="text-danger">*</span></label>
-                <input type="tel" name="telefono" id="telefono" class="form-control" placeholder="Ej. 999-999-9999" required>
+            <form action="{{ route('registro.process') }}" method="POST">
+    @csrf
 
-            </div>
-            <div class="mb-3">
-                <label for="password" class="form-label fw-semibold">Contraseña <span class="text-danger">*</span></label>
-                <div class="input-group">
-                    <input name="password" id="password" type="password" class="form-control" placeholder="Aa12345" required>
-                    <button id="togglePassword" class="btn btn-outline-secondary" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">
-                    <i class="bi bi-eye"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="mb-3">
-                <label for="password_2" class="form-label fw-semibold">Confirmar contraseña <span class="text-danger">*</span></label>
-                <input type="password" name="password_2" id="password_2" class="form-control" placeholder="Aa12345" required>
-            </div>
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                <label class="form-check-label" for="flexCheckDefault">Acepto los términos y condiciones</label>
-            </div>
-            <button class="btn btn-lavanda rounded-pill w-100 mt-3 py-2">Crear cuenta</button>
+    <div class="row mb-3">
+        <div class="col">
+            <label class="form-label">Nombre *</label>
+            <input type="text" name="nombre" class="form-control" required value="{{ old('nombre') }}">
+            @error('nombre') <small class="text-danger">{{ $message }}</small> @enderror
+        </div>
+        <div class="col">
+            <label class="form-label">Apellido *</label>
+            <input type="text" name="apellido" class="form-control" required value="{{ old('apellido') }}">
+            @error('apellido') <small class="text-danger">{{ $message }}</small> @enderror
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo electrónico *</label>
+        <input type="email" name="correo" class="form-control" required value="{{ old('correo') }}">
+        @error('correo') <small class="text-danger">{{ $message }}</small> @enderror
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Número de teléfono *</label>
+        <input type="text" name="telefono" class="form-control" required value="{{ old('telefono') }}">
+        @error('telefono') <small class="text-danger">{{ $message }}</small> @enderror
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Contraseña *</label>
+        <input type="password" name="contraseña" class="form-control" required>
+        @error('contraseña') <small class="text-danger">{{ $message }}</small> @enderror
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Confirmar contraseña *</label>
+        <input type="password" name="contraseña_confirmation" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-lavanda w-100 py-2 mt-3">Crear cuenta</button>
+</form>
+
         </div>
       </div>
     </div>

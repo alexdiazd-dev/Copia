@@ -20,20 +20,22 @@
         <!-- Tarjeta Iniciar sesión -->
         <div class="card p-4 flex-fill w-50">
           <h3 class="mb-4">Iniciar sesión</h3>
-          <form action="">
+          <form action="{{ route('login.process') }}" method="POST">
+            @csrf
             <div class="mb-3">
-              <label for="correo" class="form-label fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
-              <input type="email" name="correo" id="correo" class="form-control" placeholder="Ej. nombre@mail.com" required>
+              <label class="form-label">Correo electrónico *</label>
+              <input type="email" name="correo" class="form-control" placeholder="Ej. nombre@mail.com" required value="{{ old('correo') }}">
+              @error('correo') <small class="text-danger">{{ $message }}</small> @enderror
             </div>
 
-            <div class="mb-2">
-              <label for="password" class="form-label fw-semibold">Contraseña <span class="text-danger">*</span></label>
-              <input type="password" name="password" id="password" class="form-control" placeholder="Aa12345">
+            <div class="mb-3">
+              <label class="form-label">Contraseña *</label>
+              <input type="password" name="contraseña" class="form-control" placeholder="Aa12345" required>
+              @error('contraseña') <small class="text-danger">{{ $message }}</small> @enderror
             </div>
 
-            <a href="#" class="text-decoration-none small" style="color:#a89cf3;">Olvidé mi contraseña</a>
-
-            <button class="btn btn-lavanda rounded-pill w-100 mt-3 py-2">Iniciar sesión</button>
+            <button type="submit" class="btn btn-lavanda w-100 py-2 mt-3">Iniciar sesión</button>
+            </form>
 
             <div class="text-center my-3 text-muted">
               — o continúa con —
@@ -43,7 +45,7 @@
               <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" width="20" class="me-2">
               Continuar con Google
             </button>
-            </form>
+          </form>
         </div>
 
         <!-- Tarjeta Crear cuenta -->
