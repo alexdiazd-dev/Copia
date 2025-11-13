@@ -79,7 +79,7 @@
     <!-- Filtros -->
     <div class="row mb-4">
         <div class="col-md-6">
-            <form method="GET" action="{{ route('admin.productos') }}">
+        <form method="GET" action="{{ route('admin.productos') }}">
             @php
                 $optsCategorias = ['todas' => 'Todas las categorías'];
                 foreach($categorias as $cat) {    
@@ -95,20 +95,23 @@
                 name="categoria"
                 onchange="this.form.submit()"
             />
-            </form>
         </div>
 
         <div class="col-md-6">
             <x-menu-select 
                 label="Ordenar por"
                 id="orden"
+                name="orden"
                 :options="[
                     'nombre_asc' => 'Nombre (A-Z)',
                     'precio_asc' => 'Precio (menor a mayor)',
                     'precio_desc' => 'Precio (mayor a menor)'
                 ]"
+                :selected="$orden"
+                onchange="this.form.submit()"
             />
         </div>
+        </form>
     </div>
 
 

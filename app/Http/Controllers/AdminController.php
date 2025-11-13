@@ -15,6 +15,8 @@ class AdminController extends Controller
 {
     public function productos(Request $request) {
         $categoria = $request->input('categoria', 'todas');
+        $orden = $request->input('orden', 'nombre_asc');
+
 
         $query = Producto::with('categoria');
 
@@ -22,10 +24,24 @@ class AdminController extends Controller
             $query->where('id_categoria', $categoria);
         }
 
+        switch ($orden) {
+            case 'precio_asc':
+                $query->orderBy('precio', 'asc');
+                break;
+
+            case 'precio_desc':
+                $query->orderBy('precio', 'desc');
+                break;
+
+            case 'nombre_asc':
+            default:
+                $query->orderBy('nombre', 'asc');
+                break;
+        }
         $productos = $query->get();
         $productos_totales = $query->count();
         $categorias = Categoria::all();
-        return view('admin.productos.producto', compact('productos', 'productos_totales', 'categorias', 'categoria'));
+        return view('admin.productos.producto', compact('productos', 'productos_totales', 'categorias', 'categoria', 'orden'));
     }
     public function formAgregarProducto() {
         $categorias = Categoria::all();
