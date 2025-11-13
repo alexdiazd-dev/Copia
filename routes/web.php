@@ -47,6 +47,10 @@ Route::prefix('admin')->group(function () {
     Route::get('/productos', [AdminController::class, 'productos'])->name('admin.productos');
         Route::get('/productos/agregar', [AdminController::class, 'formAgregarProducto'])->name('admin.productos.agregar');
             Route::post('/productos/store', [AdminController::class, 'storeProducto'])->name('productos.store');
+        Route::get('/productos/{id}', [AdminController::class, 'detalleProducto'])->name('admin.productos.detalle');
+        Route::get('/productos/{id}/editar', [AdminController::class, 'formEditarProducto'])->name('admin.productos.editar');
+        Route::put('/productos/{id}', [AdminController::class, 'updateProducto'])->name('admin.productos.update');
+        Route::delete('/productos/{id}', [AdminController::class, 'eliminarProducto'])->name('admin.productos.eliminar');
     Route::get('/pedidos', [AdminController::class, 'pedidos'])->name('admin.pedidos');
     Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
     Route::get('/proveedores', [AdminController::class, 'proveedores'])->name('admin.proveedores');
