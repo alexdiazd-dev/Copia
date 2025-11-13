@@ -12,9 +12,19 @@ use App\Models\Usuario;
 
 class AdminController extends Controller
 {
-    public function productos() {
-        $productos = Producto::with('categoria')->get();
-        return view('admin.productos.producto', compact('productos'));
+    public function productos(Request $request) {
+        $categoria = $request->input('categoria', 'todas');
+
+        $query = Producto::with('categoria');
+
+        if ($categoria !== 'todas') {
+            $query->where('id_categoria', $categoria);
+        }
+
+        $productos = $query->get();
+        $productos_totales = $query->count();
+        $categorias = Categoria::all();
+        return view('admin.productos.producto', compact('productos', 'productos_totales', 'categorias', 'categoria'));
     }
     public function formAgregarProducto() {
         $categorias = Categoria::all();

@@ -62,7 +62,7 @@
             <h3 class="fw-semibold text-brown d-flex align-items-center">
                 <i class="bi bi-box-seam me-2"></i> Catálogo de Productos
             </h3>
-            <p class="text-muted">20 productos disponibles</p>
+            <p class="text-muted">{{$productos_totales}} productos disponibles</p>
         </div>
         <div>
             <x-button
@@ -79,16 +79,23 @@
     <!-- Filtros -->
     <div class="row mb-4">
         <div class="col-md-6">
+            <form method="GET" action="{{ route('admin.productos') }}">
+            @php
+                $optsCategorias = ['todas' => 'Todas las categorías'];
+                foreach($categorias as $cat) {    
+                    $optsCategorias[$cat->id_categoria] = $cat->nombre;
+                }
+            @endphp
+            
             <x-menu-select 
                 label="Categoría"
                 id="categoria"
-                :options="[
-                    'todas' => 'Todas las categorías',
-                    'tortas' => 'Tortas',
-                    'cupcakes' => 'Cupcakes',
-                    'cookies' => 'Cookies'
-                ]"
+                :options="$optsCategorias"
+                :selected="$categoria"
+                name="categoria"
+                onchange="this.form.submit()"
             />
+            </form>
         </div>
 
         <div class="col-md-6">
@@ -105,11 +112,11 @@
     </div>
 
 
-    <!-- Sección de productos (simulada en memoria) -->
+    <!-- Sección de productos (base de datos) -->
 
-    <div class="row g-4" id="productsGrid">
+    <div class="row g-4">
         @foreach($productos as $producto)
-            <div class="col-md-4">
+            <div class="col-md-4 d-flex justify-content-center">
                 <x-card-producto
                 :imagen="$producto->imagen"
                 :nombre="$producto->nombre"

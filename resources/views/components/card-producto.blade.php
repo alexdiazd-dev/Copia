@@ -20,8 +20,43 @@
     </div>
 
     <div class="card-footer bg-white border-0 d-flex justify-content-around pb-3">
-        <a href="{{ $ver }}" class="btn btn-outline-secondary rounded-pill btn-sm">Ver detalles</a>
-        <a href="{{ $editar }}" class="btn btn-outline-primary rounded-pill btn-sm">Editar</a>
-        <a href="{{ $eliminar }}" class="btn btn-outline-danger rounded-pill btn-sm">Eliminar</a>
+        <a href="{{ $ver }}" class="btn btn-detalle rounded-pill btn-sm">Ver detalles</a>
+        <a href="{{ $editar }}" class="btn btn-editar rounded-pill btn-sm">Editar</a>
+        <a href="{{ $eliminar }}" class="btn btn-eliminar rounded-pill btn-sm">Eliminar</a>
     </div>
 </div>
+
+@once
+    @push('styles')
+        <style>
+            .btn-detalle {
+                background-color: #9f9fef;
+                color: #fff4f4;
+            }
+            .btn-detalle:hover {
+                background-color: #8888f3ff;
+                color: #fff;
+            }
+
+            /* Botón Editar */
+            .btn-editar {
+                background-color: #F7ECE4;
+                color: #000;
+            }
+            .btn-editar:hover {
+                background-color: #f9e6d9ff;
+                color: #000;
+            }
+
+            /* Botón Eliminar */
+            .btn-eliminar {
+                background-color: #E87D99;
+                color: #fff;
+            }
+            .btn-eliminar:hover {
+                background-color: #d96a88;
+                color: #fff;
+            }
+        </style>
+    @endpush
+@endonce

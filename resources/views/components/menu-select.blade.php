@@ -10,9 +10,9 @@
         <label for="{{ $id }}" class="form-label fw-medium">{{ $label }}</label>
     @endif
 
-    <select id="{{ $id }}" class="form-select rounded-pill menu-select">
+    <select id="{{ $id }}" {{ $attributes->merge(['class' => 'form-select rounded-pill menu-select']) }}>
         @foreach ($options as $value => $text)
-            <option value="{{ $value }}" {{ $selected == $value ? 'selected' : '' }}>
+            <option value="{{ $value }}" {{ $value == $selected ? 'selected' : '' }}>
                 {{ $text }}
             </option>
         @endforeach

@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Models\Producto;
+use App\Models\Categoria;
 /*
 |--------------------------------------------------------------------------
 | Rutas principales del proyecto D'Nokali / SweetCode
@@ -12,7 +14,9 @@ use App\Http\Controllers\AuthController;
 
 // 🟢 Página principal (vista pública)
 Route::get('/inicio', function () {
-    return view('index'); // catálogo o landing principal
+    $productos = Producto::with('categoria')->get();
+    $categorias = Categoria::all();
+    return view('index', compact('productos'), compact('categorias')); // catálogo o landing principal
 })->name('index');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

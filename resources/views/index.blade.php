@@ -61,7 +61,18 @@
 
         <!-- Cards de productos -->
         <div class="text-center text-muted mt-5">
-            <p>(Sección de productos próximamente)</p>
+            <div class="row g-4" id="productsGrid">
+            @foreach($productos as $producto)
+                <div class="col-md-4">
+                    <x-card-producto-cliente
+                    :imagen="$producto->imagen"
+                    :nombre="$producto->nombre"
+                    :descripcion="$producto->descripcion"
+                    :precio="$producto->precio"
+                    />
+                </div>
+            @endforeach
+            </div>
         </div>
     </div>
 @endsection
