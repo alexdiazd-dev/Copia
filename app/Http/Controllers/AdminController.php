@@ -109,6 +109,14 @@ class AdminController extends Controller
             ->with('success', '✅ Producto actualizado correctamente.');
     }
 
+        /**
+     * Elimina un producto y su imagen (si existe).
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+
+
     public function eliminarProducto($id) {
         $producto = Producto::findOrFail($id);
 
