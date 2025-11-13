@@ -20,7 +20,31 @@
     </div>
 
     <div class="card-footer bg-white border-0 d-flex justify-content-around pb-3">
-        <a href="{{ $ver }}" class="btn btn-outline-secondary rounded-pill btn-sm">Ver detalles</a>
-        <a href="#" class="btn btn-outline-primary rounded-pill btn-sm">Agregar a Carrito</a>
+        <a href="{{ $ver }}" class="btn btn-detalle rounded-pill btn-sm">Ver detalles</a>
+        <a href="#" class="btn btn-agregar-carrito rounded-pill btn-sm">Agregar a Carrito</a>
     </div>
 </div>
+@once
+    @push('styles')
+        <style>
+            .btn-detalle {
+                background-color: #F7ECE4;
+                color: #876e6eff;
+            }
+            .btn-detalle:hover {
+                background-color: #f9e6d9ff;
+                color: #876e6eff;
+            }
+
+            /* Botón Agregar a Carrito */
+            .btn-agregar-carrito {
+                background-color: #9f9fef;
+                color: #fff;
+            }
+            .btn-agregar-carrito:hover {
+                background-color: #8888f3ff;
+                color: #fff;
+            }
+        </style>
+    @endpush
+@endonce
