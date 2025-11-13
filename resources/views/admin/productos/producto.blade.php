@@ -115,6 +115,9 @@
                 :nombre="$producto->nombre"
                 :descripcion="$producto->descripcion"
                 :precio="$producto->precio"
+                :ver="route('admin.productos.detalle', $producto->id_producto)"
+                :editar="route('admin.productos.editar', $producto->id_producto)"
+                :eliminar="route('admin.productos.eliminar', $producto->id_producto)"
                 />
             </div>
         @endforeach
