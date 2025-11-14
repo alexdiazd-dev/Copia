@@ -6,6 +6,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\CarritoController;
+use App\Http\Controllers\PasarelaController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -45,6 +47,23 @@ Route::prefix('cliente')->group(function () {
     Route::post('/carrito/actualizar/{id}', [CarritoController::class, 'actualizarCantidad'])->name('carrito.actualizar');
     Route::post('/carrito/eliminar/{id}', [CarritoController::class, 'eliminar'])->name('carrito.eliminar');
     Route::post('/carrito/vaciar', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
+
+    // Route::get('/pasarela/prueba', function () {
+    // return view('cliente.pasarela.test');})->name('cliente.pasarela.prueba');
+
+    // PASARELA DE PAGO (3 pasos)
+
+    // 1. Envío (solo mostrar formulario)
+    Route::get('/pasarela/envio', [PasarelaController::class, 'envio'])->name('cliente.pasarela.envio');
+    // 2. Pago (mostrar pantalla de pago)
+    Route::get('/pasarela/pago', [PasarelaController::class, 'pagoVista'])->name('cliente.pasarela.pago');
+    // 2. Pago (procesar el pago)
+    Route::post('/pasarela/pago', [PasarelaController::class, 'procesarPago'])->name('cliente.pasarela.pago.procesar');
+    // 3. Confirmación (solo vista final)
+    Route::get('/pasarela/confirmacion', [PasarelaController::class, 'confirmacion'])->name('cliente.pasarela.confirmacion');
+
+
+
 
 });
 

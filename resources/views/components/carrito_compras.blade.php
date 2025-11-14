@@ -87,7 +87,7 @@
                     texto="Proceder al Pago"
                     color="agregar"
                     size="md"
-                    ruta="#"
+                    ruta="{{ route('cliente.pasarela.envio') }}"
                 />
             </div>
 
