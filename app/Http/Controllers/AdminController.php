@@ -12,9 +12,35 @@ use App\Models\Usuario;
 
 class AdminController extends Controller
 {
-    public function productos() {
-        $productos = Producto::with('categoria')->get();
-        return view('admin.productos.producto', compact('productos'));
+    public function productos(Request $request) {
+        $categoria = $request->input('categoria', 'todas');
+        $orden = $request->input('orden', 'nombre_asc');
+
+
+        $query = Producto::with('categoria');
+
+        if ($categoria !== 'todas') {
+            $query->where('id_categoria', $categoria);
+        }
+
+        switch ($orden) {
+            case 'precio_asc':
+                $query->orderBy('precio', 'asc');
+                break;
+
+            case 'precio_desc':
+                $query->orderBy('precio', 'desc');
+                break;
+
+            case 'nombre_asc':
+            default:
+                $query->orderBy('nombre', 'asc');
+                break;
+        }
+        $productos = $query->get();
+        $productos_totales = $query->count();
+        $categorias = Categoria::all();
+        return view('admin.productos.producto', compact('productos', 'productos_totales', 'categorias', 'categoria', 'orden'));
     }
     public function formAgregarProducto() {
         $categorias = Categoria::all();
@@ -97,6 +123,14 @@ class AdminController extends Controller
             ->route('admin.productos')
             ->with('success', '✅ Producto actualizado correctamente.');
     }
+
+        /**
+     * Elimina un producto y su imagen (si existe).
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+
 
     public function eliminarProducto($id) {
         $producto = Producto::findOrFail($id);

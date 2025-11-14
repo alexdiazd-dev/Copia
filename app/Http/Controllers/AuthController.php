@@ -68,9 +68,12 @@ class AuthController extends Controller
     }
 
     // 🔹 Cerrar sesión
-    public function logout()
+    public function logout(Request $request)
     {
-        session()->flush();
+        $request->session()->flush();         
+        $request->session()->invalidate();    
+        $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }

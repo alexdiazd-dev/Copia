@@ -1,4 +1,5 @@
 @props([
+    'id_producto' => null,
     'imagen' => 'default.jpg',
     'nombre' => 'Nombre del producto',
     'descripcion' => 'Descripción del producto',
@@ -20,8 +21,77 @@
     </div>
 
     <div class="card-footer bg-white border-0 d-flex justify-content-around pb-3">
-        <a href="{{ $ver }}" class="btn btn-outline-secondary rounded-pill btn-sm">Ver detalles</a>
-        <a href="{{ $editar }}" class="btn btn-outline-primary rounded-pill btn-sm">Editar</a>
-        <a href="{{ $eliminar }}" class="btn btn-outline-danger rounded-pill btn-sm">Eliminar</a>
+        <a href="{{ $ver }}" class="btn btn-detalle rounded-pill btn-sm">Ver detalles</a>
+        <a href="{{ $editar }}" class="btn btn-editar rounded-pill btn-sm">Editar</a>
+
+        {{-- BOTÓN ELIMINAR → abre modal --}}
+        <button 
+            class="btn btn-eliminar rounded-pill btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#modalEliminar{{ $id_producto }}">
+            Eliminar
+        </button>
     </div>
 </div>
+
+
+{{-- =========== MODAL DE CONFIRMACIÓN =========== --}}
+<x-modal id="modalEliminar{{ $id_producto }}" title="Confirmar eliminación">
+    <p class="text-center mb-3">
+        ¿Estás seguro de que deseas eliminar el producto <strong>{{ $nombre }}</strong>?
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+
+        {{-- Botón cancelar --}}
+        <button class="btn btn-cancelar rounded-pill" data-bs-dismiss="modal">
+            Cancelar
+        </button>
+
+        {{-- Formulario DELETE --}}
+        <form action="{{ $eliminar }}" method="POST">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" class="btn btn-eliminar rounded-pill">
+                Sí, eliminar
+            </button>
+        </form>
+    </div>
+</x-modal>
+
+
+@once
+    @push('styles')
+        <style>
+            .btn-detalle {
+                background-color: #9f9fef;
+                color: #fff4f4;
+            }
+            .btn-detalle:hover {
+                background-color: #8888f3ff;
+                color: #fff;
+            }
+
+            /* Botón Editar */
+            .btn-editar {
+                background-color: #F7ECE4;
+                color: #000;
+            }
+            .btn-editar:hover {
+                background-color: #f9e6d9ff;
+                color: #000;
+            }
+
+            /* Botón Eliminar */
+            .btn-eliminar {
+                background-color: #E87D99;
+                color: #fff;
+            }
+            .btn-eliminar:hover {
+                background-color: #d96a88;
+                color: #fff;
+            }
+        </style>
+    @endpush
+@endonce

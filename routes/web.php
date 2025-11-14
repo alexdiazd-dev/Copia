@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ProveedorController;
 /*
 |--------------------------------------------------------------------------
 | Rutas principales del proyecto D'Nokali / SweetCode
@@ -12,9 +11,8 @@ use App\Http\Controllers\ProveedorController;
 */
 
 // 🟢 Página principal (vista pública)
-Route::get('/inicio', function () {
-    return view('index'); // catálogo o landing principal
-})->name('index');
+Route::get('/inicio', [IndexController::class, 'inicio'])->name('index');
+Route::get('/inicio/{id}', [IndexController::class, 'detalleProducto'])->name('index.detalleProducto');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
@@ -22,13 +20,14 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::get('/registro', [AuthController::class, 'showRegister'])->name('registro');
 Route::post('/registro', [AuthController::class, 'register'])->name('registro.process');
 
-Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ===========================================================
 // 🧁 RUTAS DE CLIENTE
 // ===========================================================
 Route::prefix('cliente')->group(function () {
     Route::get('/catalogo', [ClienteController::class, 'catalogo'])->name('cliente.catalogo');
+        Route::get('/catalogo/{id}', [ClienteController::class, 'detalleProducto'])->name('cliente.catalogo.detalle');
     Route::get('/personalizados', [ClienteController::class, 'personalizados'])->name('cliente.personalizados');
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
     Route::get('/pasarela-pago', [ClienteController::class, 'procesarPago'])->name('cliente.pasarelaPago');
@@ -57,4 +56,7 @@ Route::prefix('admin')->group(function () {
     Route::put('/proveedores/{proveedor}', [ProveedorController::class, 'update'])->name('admin.proveedores.update');
     Route::delete('/proveedores/{proveedor}', [ProveedorController::class, 'destroy'])->name('admin.proveedores.destroy');
     Route::get('/categorias', [AdminController::class, 'categorias'])->name('admin.categorias');
+    Route::delete('/productos/{id}', [AdminController::class, 'eliminarProducto'])->name('admin.productos.eliminar');
+
+
 });

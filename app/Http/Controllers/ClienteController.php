@@ -3,14 +3,48 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Producto;
+use App\Models\Categoria;
 
 class ClienteController extends Controller
 {
 
     // Catálogo
-    public function catalogo()
+    public function catalogo(Request $request)
     {
-        return view('cliente.catalogo');
+        $categoria = $request->input('categoria', 'todas');
+        $orden = $request->input('orden', 'nombre_asc');
+
+
+        $query = Producto::with('categoria');
+
+        if ($categoria !== 'todas') {
+            $query->where('id_categoria', $categoria);
+        }
+
+        switch ($orden) {
+            case 'precio_asc':
+                $query->orderBy('precio', 'asc');
+                break;
+
+            case 'precio_desc':
+                $query->orderBy('precio', 'desc');
+                break;
+
+            case 'nombre_asc':
+            default:
+                $query->orderBy('nombre', 'asc');
+                break;
+        }
+        $productos = $query->get();
+        $productos_totales = $query->count();
+        $categorias = Categoria::all();
+        return view('cliente.catalogo.productos', compact('productos', 'productos_totales', 'categorias', 'categoria', 'orden'));
+        
+    }
+    public function detalleProducto($id) {
+        $producto = Producto::with('categoria')->findOrFail($id);
+        return view('cliente.catalogo.ver-detalles', compact('producto'));
     }
     // Pedidos
     public function verPedidos()
