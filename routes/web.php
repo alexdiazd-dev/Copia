@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProveedorController;
 /*
 |--------------------------------------------------------------------------
 | Rutas principales del proyecto D'Nokali / SweetCode
@@ -49,6 +50,11 @@ Route::prefix('admin')->group(function () {
         Route::delete('/productos/{id}', [AdminController::class, 'eliminarProducto'])->name('admin.productos.eliminar');
     Route::get('/pedidos', [AdminController::class, 'pedidos'])->name('admin.pedidos');
     Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
-    Route::get('/proveedores', [AdminController::class, 'proveedores'])->name('admin.proveedores');
+    Route::get('/proveedores', [ProveedorController::class, 'index'])->name('admin.proveedores');
+    Route::get('/proveedores/crear', [ProveedorController::class, 'create'])->name('admin.proveedores.create');
+    Route::post('/proveedores', [ProveedorController::class, 'store'])->name('admin.proveedores.store');
+    Route::get('/proveedores/{proveedor}/editar', [ProveedorController::class, 'edit'])->name('admin.proveedores.edit');
+    Route::put('/proveedores/{proveedor}', [ProveedorController::class, 'update'])->name('admin.proveedores.update');
+    Route::delete('/proveedores/{proveedor}', [ProveedorController::class, 'destroy'])->name('admin.proveedores.destroy');
     Route::get('/categorias', [AdminController::class, 'categorias'])->name('admin.categorias');
 });

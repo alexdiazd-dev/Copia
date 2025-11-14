@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\Producto;
 use App\Models\Categoria;
 use App\Models\Pedido;
-use App\Models\Proveedor;
 use App\Models\Personalizacion;
 use App\Models\Usuario;
 
@@ -122,10 +121,6 @@ class AdminController extends Controller
         $pedidos = Pedido::with(['usuario', 'detalles.producto'])->get();
         return view('admin.pedidos', compact('pedidos'));
     }
-    public function proveedores() {
-        $proveedores = Proveedor::all();
-        return view('admin.proveedores', compact('proveedores'));
-    }   
     public function categorias() {
         $categorias = Categoria::all();
         return view('admin.categorias', compact('categorias'));
