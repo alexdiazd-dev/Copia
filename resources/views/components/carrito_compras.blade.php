@@ -96,9 +96,14 @@
 </div>
 
 
-{{-- SCRIPT PARA ABRIR/CERRAR EL SIDEBAR --}}
+{{-- SCRIPT REAL DEL CARRITO --}}
 @push('scripts')
 <script>
+
+    /* ============================================================
+        ABRIR / CERRAR SIDEBAR
+    ============================================================ */
+
     function abrirCarrito() {
         document.getElementById('carritoSidebar').style.right = '0';
     }
@@ -107,8 +112,148 @@
         document.getElementById('carritoSidebar').style.right = '-420px';
     }
 
-    // Eventos
-    document.getElementById('btnCarrito').addEventListener('click', abrirCarrito);
-    document.getElementById('cerrarCarritoBtn').addEventListener('click', cerrarCarrito);
+    const btnCarrito = document.getElementById('btnCarrito');
+    if (btnCarrito) {
+        btnCarrito.addEventListener('click', abrirCarrito);
+    }
+
+    const cerrarBtn = document.getElementById('cerrarCarritoBtn');
+    if (cerrarBtn) {
+        cerrarBtn.addEventListener('click', cerrarCarrito);
+    }
+
+
+    /* ============================================================
+        UTILIDADES PARA FETCH + CSRF
+    ============================================================ */
+
+    async function postData(url = "", data = {}) {
+        const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        const res = await fetch(url, {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": token,
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        return await res.json();
+    }
+
+    async function obtenerCarritoServidor() {
+        const res = await fetch("/cliente/carrito/obtener");
+        return await res.json();
+    }
+
+
+    /* ============================================================
+        CONTADOR DEL BOTÓN CARRITO
+    ============================================================ */
+
+    function actualizarContadorCarrito(carrito) {
+        let total = 0;
+
+        Object.values(carrito).forEach(item => {
+            total += item.cantidad;
+        });
+
+        const contador = document.getElementById("carritoContador");
+        if (contador) {
+            contador.innerText = total;
+        }
+    }
+
+
+    /* ============================================================
+        RENDERIZAR CARRITO EN EL SIDEBAR
+    ============================================================ */
+
+    function renderSidebarCarrito(carrito, total) {
+
+        const vacio = document.getElementById("carritoVacio");
+        const lleno = document.getElementById("carritoConProductos");
+        const lista = document.getElementById("listaProductosCarrito");
+        const totalSpan = document.getElementById("carritoTotal");
+
+        if (!carrito || Object.keys(carrito).length === 0) {
+            vacio.style.display = "block";
+            lleno.style.display = "none";
+            totalSpan.textContent = "S/ 0.00";
+            lista.innerHTML = "";
+            return;
+        }
+
+        vacio.style.display = "none";
+        lleno.style.display = "block";
+
+        lista.innerHTML = "";
+
+        Object.values(carrito).forEach(item => {
+            lista.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <strong>${item.nombre}</strong><br>
+                        <small>S/ ${item.precio}</small>
+                    </div>
+
+                    <span class="badge bg-secondary rounded-pill">${item.cantidad}</span>
+                </div>
+            `;
+        });
+
+        totalSpan.textContent = "S/ " + total;
+    }
+
+
+    /* ============================================================
+        AGREGAR AL CARRITO (delegación)
+    ============================================================ */
+
+    document.addEventListener("click", async (e) => {
+
+        const boton = e.target.closest(".btn-agregar-carrito");
+        if (!boton) return;
+
+        const id = boton.dataset.id;
+
+        const data = await postData(`/cliente/carrito/agregar/${id}`);
+
+        actualizarContadorCarrito(data.carrito);
+        renderSidebarCarrito(data.carrito, data.total);
+    });
+
+
+    /* ============================================================
+        VACIAR CARRITO
+    ============================================================ */
+
+    const vaciarBtn = document.getElementById("vaciarCarritoBtn");
+    if (vaciarBtn) {
+        vaciarBtn.addEventListener("click", async () => {
+
+            const data = await postData("/cliente/carrito/vaciar");
+
+            actualizarContadorCarrito({});
+            renderSidebarCarrito({}, 0);
+        });
+    }
+
+
+    /* ============================================================
+        CARGAR CARRITO AL INICIAR (siempre se ejecuta)
+    ============================================================ */
+
+    (async () => {
+        const data = await obtenerCarritoServidor();
+        actualizarContadorCarrito(data.carrito);
+        renderSidebarCarrito(data.carrito, data.total);
+    })();
+
 </script>
 @endpush
+
+
+

@@ -10,7 +10,7 @@
     {{-- IMAGEN CENTRADA --}}
     @if($producto->imagen)
         <div class="text-center mb-4">
-            <img src="{{ asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="img-fluid rounded" style="max-height:300px; object-fit:cover;">
+            <img src="{{ asset('storage/productos/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="img-fluid rounded" style="max-height:300px; object-fit:cover;">
         </div>
     @else
         <div class="text-center mb-4">
