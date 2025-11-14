@@ -29,7 +29,7 @@
                 <div class="card-body p-4 p-lg-5">
                     <h3 class="fw-semibold text-brown mb-4">Editar proveedor</h3>
 
-                    <form action="{{ route('admin.proveedores.update', $proveedor) }}" method="POST">
+                    <form action="{{ route('admin.proveedores.update', $proveedor->id_proveedor) }}" method="POST">
                         @csrf
                         @method('PUT')
 

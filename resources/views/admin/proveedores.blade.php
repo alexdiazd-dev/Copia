@@ -122,10 +122,10 @@
                                     </span>
                                 </td>
                                 <td class="text-end">
-                                    <a href="{{ route('admin.proveedores.edit', $proveedor) }}" class="btn btn-sm btn-outline-secondary me-2">
+                                    <a href="{{ route('admin.proveedores.edit', $proveedor->id_proveedor) }}" class="btn btn-sm btn-outline-secondary me-2">
                                         <i class="bi bi-pencil"></i> Editar
                                     </a>
-                                    <form action="{{ route('admin.proveedores.destroy', $proveedor) }}" method="POST" class="d-inline-block" onsubmit="return confirm('Seguro que deseas eliminar este proveedor?');">
+                                    <form action="{{ route('admin.proveedores.destroy', $proveedor->id_proveedor) }}" method="POST" class="d-inline-block" onsubmit="return confirm('Seguro que deseas eliminar este proveedor?');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger">

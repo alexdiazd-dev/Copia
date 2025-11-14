@@ -19,7 +19,7 @@ class AuthController extends Controller
             'nombre' => 'required|string|max:80',
             'apellido' => 'required|string|max:80',
             'correo' => 'required|email|unique:usuarios,correo',
-            'telefono' => 'required|string|max:20',
+            'telefono' => 'required|string|min:9|max:9',
             'contraseña' => 'required|string|min:6|confirmed',
         ]);
 

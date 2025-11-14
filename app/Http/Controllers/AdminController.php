@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use App\Models\Producto;
 use App\Models\Categoria;
 use App\Models\Pedido;
 use App\Models\Personalizacion;
 use App\Models\Usuario;
+use App\Models\Proveedor;
 
 class AdminController extends Controller
 {
@@ -156,7 +158,162 @@ class AdminController extends Controller
         return view('admin.pedidos', compact('pedidos'));
     }
     public function categorias() {
-        $categorias = Categoria::all();
-        return view('admin.categorias', compact('categorias'));
+        $categorias = Categoria::withCount('productos')
+            ->orderBy('nombre')
+            ->get();
+
+        $totales = [
+            'total' => $categorias->count(),
+            'con_productos' => $categorias->where('productos_count', '>', 0)->count(),
+            'productos_asociados' => $categorias->sum('productos_count'),
+        ];
+
+        return view('admin.categorias', compact('categorias', 'totales'));
+    }
+
+    public function crearCategoria()
+    {
+        return view('admin.categorias.crear');
+    }
+
+    public function storeCategoria(Request $request)
+    {
+        $validated = $request->validate($this->categoriaRules());
+
+        Categoria::create($validated);
+
+        return redirect()
+            ->route('admin.categorias')
+            ->with('success', 'Categoria creada correctamente.');
+    }
+
+    public function editarCategoria($id)
+    {
+        $categoria = Categoria::findOrFail($id);
+
+        return view('admin.categorias.editar', compact('categoria'));
+    }
+
+    public function updateCategoria(Request $request, $id)
+    {
+        $categoria = Categoria::findOrFail($id);
+
+        $validated = $request->validate($this->categoriaRules($categoria));
+
+        $categoria->update($validated);
+
+        return redirect()
+            ->route('admin.categorias')
+            ->with('success', 'Categoria actualizada correctamente.');
+    }
+
+    public function eliminarCategoria($id)
+    {
+        $categoria = Categoria::withCount('productos')->findOrFail($id);
+
+        if ($categoria->productos_count > 0) {
+            return redirect()
+                ->route('admin.categorias')
+                ->with('error', 'No puedes eliminar una categoria con productos asociados.');
+        }
+
+        $categoria->delete();
+
+        return redirect()
+            ->route('admin.categorias')
+            ->with('success', 'Categoria eliminada correctamente.');
+    }
+
+    public function proveedores()
+    {
+        $proveedores = Proveedor::orderBy('nombre')->get();
+
+        $totales = [
+            'total' => $proveedores->count(),
+            'activos' => $proveedores->where('estado', 'Activo')->count(),
+        ];
+
+        return view('admin.proveedores', compact('proveedores', 'totales'));
+    }
+
+    public function crearProveedor()
+    {
+        return view('admin.proveedores.crear');
+    }
+
+    public function storeProveedor(Request $request)
+    {
+        $validated = $request->validate($this->proveedorRules());
+
+        Proveedor::create($validated);
+
+        return redirect()
+            ->route('admin.proveedores')
+            ->with('success', 'Proveedor registrado correctamente.');
+    }
+
+    public function editarProveedor($id)
+    {
+        $proveedor = Proveedor::findOrFail($id);
+
+        return view('admin.proveedores.editar', compact('proveedor'));
+    }
+
+    public function updateProveedor(Request $request, $id)
+    {
+        $proveedor = Proveedor::findOrFail($id);
+
+        $validated = $request->validate($this->proveedorRules($proveedor));
+
+        $proveedor->update($validated);
+
+        return redirect()
+            ->route('admin.proveedores')
+            ->with('success', 'Proveedor actualizado correctamente.');
+    }
+
+    public function eliminarProveedor($id)
+    {
+        $proveedor = Proveedor::findOrFail($id);
+        $proveedor->delete();
+
+        return redirect()
+            ->route('admin.proveedores')
+            ->with('success', 'Proveedor eliminado correctamente.');
+    }
+
+    private function categoriaRules(?Categoria $categoria = null): array
+    {
+        return [
+            'nombre' => [
+                'required',
+                'string',
+                'max:120',
+                Rule::unique('categorias', 'nombre')->ignore(
+                    $categoria?->id_categoria,
+                    'id_categoria'
+                ),
+            ],
+        ];
+    }
+
+    private function proveedorRules(?Proveedor $proveedor = null): array
+    {
+        return [
+            'nombre' => ['required', 'string', 'max:120'],
+            'ruc' => [
+                'required',
+                'string',
+                'max:15',
+                Rule::unique('proveedores', 'ruc')->ignore(
+                    $proveedor?->id_proveedor,
+                    'id_proveedor'
+                ),
+            ],
+            'correo' => ['nullable', 'email', 'max:120'],
+            'telefono' => ['nullable', 'string', 'max:20'],
+            'direccion' => ['nullable', 'string', 'max:255'],
+            'estado' => ['required', 'in:Activo,Inactivo'],
+        ];
     }
 }
