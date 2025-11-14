@@ -52,9 +52,9 @@ class AdminController extends Controller
         $validatedData = $request->validate([
             'id_categoria' => 'required|exists:categorias,id_categoria',
             'nombre' => 'required|string|max:120',
-            'descripcion' => 'nullable|string',
-            'precio' => 'required|numeric|min:0',
-            'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'descripcion' => 'nullable|string|min:0|max:500',
+            'precio' => 'required|numeric|min:0.1',
+            'imagen' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
             'stock' => 'required|integer|min:0',
             'estado' => 'required|in:Disponible,Agotado'
     ]);
@@ -96,8 +96,8 @@ class AdminController extends Controller
         $validatedData = $request->validate([
             'id_categoria' => 'required|exists:categorias,id_categoria',
             'nombre' => 'required|string|max:120',
-            'descripcion' => 'nullable|string',
-            'precio' => 'required|numeric|min:0',
+            'descripcion' => 'nullable|string|min:0|max:500',
+            'precio' => 'required|numeric|min:0.1',
             'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'stock' => 'required|integer|min:0',
             'estado' => 'required|in:Disponible,Agotado'
@@ -298,22 +298,30 @@ class AdminController extends Controller
     }
 
     private function proveedorRules(?Proveedor $proveedor = null): array
-    {
+    {   
         return [
             'nombre' => ['required', 'string', 'max:120'],
             'ruc' => [
                 'required',
-                'string',
-                'max:15',
+                'digits:11',
+                'regex:/^[0-9]+$/',
                 Rule::unique('proveedores', 'ruc')->ignore(
                     $proveedor?->id_proveedor,
                     'id_proveedor'
-                ),
+                    ),
+                ],
+
+            'correo' => ['required', 'email', 'max:120'],
+
+            'telefono' => [
+            'required',
+            'digits:9',
+            'regex:/^[0-9]+$/',
             ],
-            'correo' => ['nullable', 'email', 'max:120'],
-            'telefono' => ['nullable', 'string', 'max:20'],
-            'direccion' => ['nullable', 'string', 'max:255'],
+
+            'direccion' => ['required', 'string', 'max:255'],
             'estado' => ['required', 'in:Activo,Inactivo'],
         ];
     }
+
 }
