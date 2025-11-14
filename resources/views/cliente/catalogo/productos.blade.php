@@ -17,6 +17,18 @@
     <form class="d-flex ms-auto me-3" role="search">
         <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar productos..." aria-label="Buscar">
     </form>
+    {{-- Botón del Carrito --}}
+    <x-button 
+        icono="cart3"
+        texto=""
+        color="agregar"     {{-- Puedes cambiarlo por otro color si prefieres --}}
+        size="sm"
+        extraClasses="d-flex align-items-center justify-content-center ms-2"
+        type="button"
+        id="btnCarrito"
+        style="padding: 0.45rem 0.7rem; border-radius: 50%; width: 40px; height: 40px;"
+    />
+
 
     <x-cerrar_sesion />
 
