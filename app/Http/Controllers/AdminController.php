@@ -233,7 +233,7 @@ class AdminController extends Controller
             'activos' => $proveedores->where('estado', 'Activo')->count(),
         ];
 
-        return view('admin.proveedores', compact('proveedores', 'totales'));
+        return view('admin.proveedores.proveedor', compact('proveedores', 'totales'));
     }
 
     public function crearProveedor()
