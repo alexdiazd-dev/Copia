@@ -66,7 +66,7 @@ class ClienteController extends Controller
     public function nuevaSolicitud()
     {
         // No requiere datos dinámicos por ahora
-        return view('cliente.personalizados.form-personalizado');
+        return view('cliente.personalizados.personalizado-crear');
     }
 
     // Simulación de envío del formulario

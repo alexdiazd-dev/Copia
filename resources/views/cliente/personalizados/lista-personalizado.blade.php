@@ -36,7 +36,7 @@
         </div>
 
         <!-- 🔗 Redirige al formulario -->
-        <a href="{{ route('cliente.personalizados-crear') }}" 
+        <a href="{{ route('cliente.personalizados.nueva') }}" 
            class="btn rounded-pill px-4 d-flex align-items-center shadow-sm"
            style="background-color:#cbb4f6;color:#4b3c3a;font-weight:500;text-decoration:none;">
             <i class="bi bi-plus-circle me-2"></i> Nueva Solicitud
