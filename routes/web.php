@@ -81,11 +81,11 @@ Route::prefix('admin')->group(function () {
     Route::get('/pedidos', [AdminController::class, 'pedidos'])->name('admin.pedidos');
     Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
     Route::get('/proveedores', [AdminController::class, 'proveedores'])->name('admin.proveedores');
-    Route::get('/proveedores/crear', [AdminController::class, 'crearProveedor'])->name('admin.proveedores.create');
-    Route::post('/proveedores', [AdminController::class, 'storeProveedor'])->name('admin.proveedores.store');
-    Route::get('/proveedores/{id}/editar', [AdminController::class, 'editarProveedor'])->name('admin.proveedores.edit');
-    Route::put('/proveedores/{id}', [AdminController::class, 'updateProveedor'])->name('admin.proveedores.update');
-    Route::delete('/proveedores/{id}', [AdminController::class, 'eliminarProveedor'])->name('admin.proveedores.destroy');
+        Route::get('/proveedores/crear', [AdminController::class, 'crearProveedor'])->name('admin.proveedores.create');
+        Route::post('/proveedores', [AdminController::class, 'storeProveedor'])->name('admin.proveedores.store');
+        Route::get('/proveedores/{id}/editar', [AdminController::class, 'editarProveedor'])->name('admin.proveedores.edit');
+        Route::put('/proveedores/{id}', [AdminController::class, 'updateProveedor'])->name('admin.proveedores.update');
+        Route::delete('/proveedores/{id}', [AdminController::class, 'eliminarProveedor'])->name('admin.proveedores.destroy');
 
     Route::get('/categorias', [AdminController::class, 'categorias'])->name('admin.categorias');
     Route::get('/categorias/crear', [AdminController::class, 'crearCategoria'])->name('admin.categorias.create');

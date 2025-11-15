@@ -12,50 +12,73 @@
     <div class="mb-3">
         <label class="form-label fw-semibold">Categoría</label>
         <select name="id_categoria" class="form-select" required>
-            <option value="" disabled selected>Seleccione una categoría</option>
+            <option value="" disabled {{ old('id_categoria') ? '' : 'selected' }}>Seleccione una categoría</option>
             @foreach($categorias as $categoria)
-                <option value="{{ $categoria->id_categoria }}">{{ $categoria->nombre }}</option>
+                <option value="{{ $categoria->id_categoria }}" {{ old('id_categoria') == $categoria->id_categoria ? 'selected' : '' }}>
+                    {{ $categoria->nombre }}
+                </option>
             @endforeach
         </select>
+        @error('id_categoria')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- NOMBRE --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Nombre del producto</label>
-        <input type="text" name="nombre" class="form-control" required>
+        <input type="text" name="nombre" class="form-control" value="{{ old('nombre') }}" required>
+        @error('nombre')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- DESCRIPCIÓN --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Descripción</label>
-        <textarea name="descripcion" class="form-control" rows="3"></textarea>
+        <textarea name="descripcion" class="form-control" rows="3">{{ old('descripcion') }}</textarea>
+        @error('descripcion')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- PRECIO --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Precio (S/)</label>
-        <input type="number" name="precio" step="0.01" class="form-control" required>
+        <input type="number" name="precio" step="0.01" class="form-control" value="{{ old('precio') }}" required>
+        @error('precio')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- IMAGEN --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Imagen</label>
-        <input type="file" name="imagen" class="form-control" accept="image/*">
+        <input type="file" name="imagen" class="form-control" accept="image/*" required>
+        @error('imagen')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- STOCK --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Stock inicial</label>
-        <input type="number" name="stock" min="0" class="form-control" value="0" required>
+        <input type="number" name="stock" min="0" class="form-control" value="{{ old('stock', 0) }}" required>
+        @error('stock')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- ESTADO --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Estado</label>
         <select name="estado" class="form-select" required>
-            <option value="Disponible" selected>Disponible</option>
-            <option value="Agotado">Agotado</option>
+            <option value="Disponible" {{ old('estado', 'Disponible') === 'Disponible' ? 'selected' : '' }}>Disponible</option>
+            <option value="Agotado" {{ old('estado') === 'Agotado' ? 'selected' : '' }}>Agotado</option>
         </select>
+        @error('estado')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
     </div>
 
     {{-- BOTONES --}}
@@ -65,4 +88,3 @@
     </div>
 </form>
 @endsection
-

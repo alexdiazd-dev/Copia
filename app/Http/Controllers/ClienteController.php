@@ -62,11 +62,14 @@ class ClienteController extends Controller
     {
         // No requiere datos dinámicos por ahora
         return view('cliente.personalizados.personalizado-crear');
+<<<<<<< HEAD
     }
 
     public function procesarPago()
     {
         return view('cliente.pasarela-pagos');
+=======
+>>>>>>> fdcdc3307d38698f399c2b5c96c3e6363c90ce3a
     }
 
     // Simulación de envío del formulario

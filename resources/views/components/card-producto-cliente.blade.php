@@ -1,5 +1,9 @@
 @props([ 
+<<<<<<< HEAD
     'id' => null,
+=======
+    'id'=> null,
+>>>>>>> fdcdc3307d38698f399c2b5c96c3e6363c90ce3a
     'imagen' => 'default.jpg',
     'nombre' => 'Nombre del producto',
     'descripcion' => 'Descripción del producto',
