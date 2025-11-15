@@ -153,10 +153,50 @@ class AdminController extends Controller
         $personalizados = Personalizacion::with(['usuario'])->get();
         return view('admin.personalizados', compact('personalizados'));
     }
-    public function pedidos() {
-        $pedidos = Pedido::with(['usuario', 'detalles.producto'])->get();
-        return view('admin.pedidos', compact('pedidos'));
+    
+    public function verPedidos(Request $request)
+    {
+        $estado = $request->get('estado');
+        $pago   = $request->get('pago');
+
+        $query = Pedido::with('usuario');
+
+        // FILTRO DE ESTADO
+        if ($estado && $estado !== 'Todos') {
+            $query->where('estado', $estado);
+        }
+
+        // FILTRO DE PAGO (si más adelante agregas el campo pago)
+        if ($pago && $pago !== 'Todos') {
+            $query->where('pago', $pago);
+        }
+
+        $pedidos = $query->orderBy('id_pedido', 'DESC')->get();
+
+        return view('admin.pedidos.gestion-pedidos', compact('pedidos', 'estado', 'pago'));
+
     }
+
+    public function detallesPedido($id)
+    {
+        $pedido = Pedido::with(['usuario', 'items'])->findOrFail($id);
+        return view('admin.pedidos.detalles-pedido', compact('pedido'));
+    }
+
+    public function actualizarEstado(Request $request, $id)
+    {
+        $request->validate([
+            'estado' => 'required|in:Pendiente,Preparación,Enviado,Entregado,Cancelado'
+        ]);
+
+        $pedido = Pedido::findOrFail($id);
+        $pedido->estado = $request->estado;
+        $pedido->save();
+
+        return redirect()->back()->with('success', 'Estado actualizado correctamente.');
+    }
+
+
     public function categorias() {
         $categorias = Categoria::withCount('productos')
             ->orderBy('nombre')
