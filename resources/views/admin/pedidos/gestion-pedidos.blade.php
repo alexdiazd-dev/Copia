@@ -103,13 +103,33 @@
 
                             <td>{{ $pedido->fecha_pedido }}</td>
 
-                            <td>{{ $pedido->estado }}</td>
+                            <td style="min-width:180px;">
+                                <form action="{{ route('admin.pedidos.estado', $pedido->id_pedido) }}" method="POST">
+                                    @csrf
+
+                                    <x-menu-select 
+                                        id="estado_{{ $pedido->id_pedido }}"
+                                        name="estado"
+                                        :options="[
+                                            'Pendiente' => 'Pendiente',
+                                            'Preparación' => 'Preparación',
+                                            'Enviado' => 'Enviado',
+                                            'Entregado' => 'Entregado',
+                                            'Cancelado' => 'Cancelado',
+                                        ]"
+                                        :selected="$pedido->estado"
+                                        class="w-100"
+                                        onchange="this.form.submit()"
+                                    />
+
+                                </form>
+
+                            </td>
+
 
                             <td>S/ {{ number_format($pedido->total,2) }}</td>
 
-                            <td>
-                                {{ $pedido->pago->metodo_pago ?? 'No registrado' }}
-                            </td>
+                            <td>{{ $pedido->pago->metodo_pago ?? 'Sin pago' }}</td>
 
                             <td>
                                 <a href="{{ route('admin.pedidos.detalles', $pedido->id_pedido) }}"

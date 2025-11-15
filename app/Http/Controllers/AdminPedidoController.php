@@ -51,8 +51,7 @@ class AdminPedidoController extends Controller
     /**
      * Actualizar estado desde el panel admin
      */
-    public function actualizarEstado(Request $request, $id)
-    {
+    public function actualizarEstado(Request $request, $id){
         $request->validate([
             'estado' => 'required|string'
         ]);
@@ -61,6 +60,7 @@ class AdminPedidoController extends Controller
         $pedido->estado = $request->estado;
         $pedido->save();
 
-        return back()->with('success', 'Estado del pedido actualizado correctamente.');
+        return back()->with('ok', 'Estado actualizado');
     }
+
 }

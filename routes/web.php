@@ -84,37 +84,56 @@ Route::prefix('cliente')->group(function () {
 // 🍰 RUTAS DE ADMINISTRADOR
 // ===========================================================
 Route::prefix('admin')->group(function () {
+    
+    // =============================
+    // PRODUCTOS
+    // =============================
     Route::get('/productos', [AdminController::class, 'productos'])->name('admin.productos');
-        Route::get('/productos/agregar', [AdminController::class, 'formAgregarProducto'])->name('admin.productos.agregar');
-            Route::post('/productos/store', [AdminController::class, 'storeProducto'])->name('productos.store');
-        Route::get('/productos/{id}', [AdminController::class, 'detalleProducto'])->name('admin.productos.detalle');
-        Route::get('/productos/{id}/editar', [AdminController::class, 'formEditarProducto'])->name('admin.productos.editar');
-        Route::put('/productos/{id}', [AdminController::class, 'updateProducto'])->name('admin.productos.update');
-        Route::delete('/productos/{id}', [AdminController::class, 'eliminarProducto'])->name('admin.productos.eliminar');
-    Route::get('/pedidos', [AdminController::class, 'verPedidos'])->name('admin.pedidos');
-        Route::get('/pedidos/{id}', [AdminController::class, 'detallesPedido'])->name('admin.pedidos.detalles');
-        Route::post('/admin/pedidos/{id}/estado', [AdminController::class, 'actualizarEstado'])->name('admin.pedidos.estado');
-    Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
-    Route::get('/proveedores', [AdminController::class, 'proveedores'])->name('admin.proveedores');
-        Route::get('/proveedores/crear', [AdminController::class, 'crearProveedor'])->name('admin.proveedores.create');
-        Route::post('/proveedores', [AdminController::class, 'storeProveedor'])->name('admin.proveedores.store');
-        Route::get('/proveedores/{id}/editar', [AdminController::class, 'editarProveedor'])->name('admin.proveedores.edit');
-        Route::put('/proveedores/{id}', [AdminController::class, 'updateProveedor'])->name('admin.proveedores.update');
-        Route::delete('/proveedores/{id}', [AdminController::class, 'eliminarProveedor'])->name('admin.proveedores.destroy');
+    Route::get('/productos/agregar', [AdminController::class, 'formAgregarProducto'])->name('admin.productos.agregar');
+    Route::post('/productos/store', [AdminController::class, 'storeProducto'])->name('productos.store');
+    Route::get('/productos/{id}', [AdminController::class, 'detalleProducto'])->name('admin.productos.detalle');
+    Route::get('/productos/{id}/editar', [AdminController::class, 'formEditarProducto'])->name('admin.productos.editar');
+    Route::put('/productos/{id}', [AdminController::class, 'updateProducto'])->name('admin.productos.update');
+    Route::delete('/productos/{id}', [AdminController::class, 'eliminarProducto'])->name('admin.productos.eliminar');
 
+
+    // =============================
+    // PEDIDOS (IMPORTANTE)
+    // =============================
+    Route::get('/pedidos', [AdminPedidoController::class, 'verPedidos'])
+        ->name('admin.pedidos');
+
+    Route::get('/pedidos/{id}', [AdminPedidoController::class, 'detallesPedido'])
+        ->name('admin.pedidos.detalles');
+
+    Route::post('/pedidos/{id}/estado', [AdminPedidoController::class, 'actualizarEstado'])
+        ->name('admin.pedidos.estado');
+
+
+    // =============================
+    // PERSONALIZADOS
+    // =============================
+    Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
+
+    // =============================
+    // PROVEEDORES
+    // =============================
+    Route::get('/proveedores', [AdminController::class, 'proveedores'])->name('admin.proveedores');
+    Route::get('/proveedores/crear', [AdminController::class, 'crearProveedor'])->name('admin.proveedores.create');
+    Route::post('/proveedores', [AdminController::class, 'storeProveedor'])->name('admin.proveedores.store');
+    Route::get('/proveedores/{id}/editar', [AdminController::class, 'editarProveedor'])->name('admin.proveedores.edit');
+    Route::put('/proveedores/{id}', [AdminController::class, 'updateProveedor'])->name('admin.proveedores.update');
+    Route::delete('/proveedores/{id}', [AdminController::class, 'eliminarProveedor'])->name('admin.proveedores.destroy');
+
+
+    // =============================
+    // CATEGORÍAS
+    // =============================
     Route::get('/categorias', [AdminController::class, 'categorias'])->name('admin.categorias');
     Route::get('/categorias/crear', [AdminController::class, 'crearCategoria'])->name('admin.categorias.create');
     Route::post('/categorias', [AdminController::class, 'storeCategoria'])->name('admin.categorias.store');
     Route::get('/categorias/{id}/editar', [AdminController::class, 'editarCategoria'])->name('admin.categorias.edit');
     Route::put('/categorias/{id}', [AdminController::class, 'updateCategoria'])->name('admin.categorias.update');
     Route::delete('/categorias/{id}', [AdminController::class, 'eliminarCategoria'])->name('admin.categorias.destroy');
-
-        // PEDIDOS ADMIN
-    Route::get('/pedidos', [AdminPedidoController::class, 'verPedidos'])->name('admin.pedidos');
-
-    Route::get('/pedidos/{id}', [AdminPedidoController::class, 'detallesPedido'])->name('admin.pedidos.detalles');
-
-    Route::post('/pedidos/{id}/estado', [AdminPedidoController::class, 'actualizarEstado'])->name('admin.pedidos.estado');
-
-
 });
+
