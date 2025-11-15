@@ -9,7 +9,7 @@
 
 <div class="card shadow-sm border-0 rounded-4 overflow-hidden" style="width: 18rem;">
     <img 
-        src="{{ asset('storage/productos/' . $imagen) }}" 
+        src="{{ asset('storage/' . $imagen) }}" 
         class="card-img-top" 
         alt="{{ $nombre }}" 
         style="height: 200px; object-fit: cover;"
