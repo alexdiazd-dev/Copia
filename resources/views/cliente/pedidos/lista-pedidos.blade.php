@@ -71,26 +71,27 @@
     </div>
 <!-- Cards de los pedidos -->
     <div class="row gy-3">
-        @forelse ($pedidos ?? [] as $pedido)
+        @forelse ($pedidos as $pedido)
             <div class="col-12">
-                <x-cards_pedidos 
-                    :image="$pedido->image_url"
-                    :entrega="$pedido->fecha_entrega"
-                    :estado="$pedido->estado"
-                    :product="$pedido->producto_nombre"
-                    :total="$pedido->total"
-                    :modalId="'pedido-' . $pedido->id"
-                    :estadoClass="$pedido->estado_class">
-                    {{-- Slot para datos adicionales desde BD (ej. cantidad, dirección, seguimiento) --}}
-                </x-cards_pedidos>
+
+            <x-card_pedido 
+                :image="$pedido->image_url"
+                :entrega="$pedido->fecha_entrega"
+                :estado="$pedido->estado"
+                :estadoClass="$pedido->estado_class"
+                :product="$pedido->producto_nombre"
+                :total="$pedido->total"
+                :ver="route('cliente.pedidos.detalles', $pedido->id)"
+            >
+                Cantidad: {{ $pedido->cantidad ?? 1 }}
+            </x-cards_pedidos>
+
             </div>
         @empty
-            <div class="col-12">
-                <div class="text-center text-muted py-5">
-                    Aún no tienes pedidos.
-                </div>
+            <div class="text-center text-muted py-5">
+                Aún no tienes pedidos.
             </div>
         @endforelse
-    </div>
+    </div> 
 </div>
 @endsection
