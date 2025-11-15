@@ -15,7 +15,6 @@ class Pedido extends Model
 
     protected $fillable = [
         'id_usuario',
-        'fecha_pedido',
         'estado',
         'total'
     ];

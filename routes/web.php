@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\PasarelaController;
+use App\Http\Controllers\AdminPedidoController;
 
 
 /*
@@ -31,42 +32,53 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // 🧁 RUTAS DE CLIENTE
 // ===========================================================
 Route::prefix('cliente')->group(function () {
+
+    // Catálogo
     Route::get('/catalogo', [ClienteController::class, 'catalogo'])->name('cliente.catalogo');
-        Route::get('/catalogo/{id}', [ClienteController::class, 'detalleProducto'])->name('cliente.catalogo.detalle');
+    Route::get('/catalogo/{id}', [ClienteController::class, 'detalleProducto'])->name('cliente.catalogo.detalle');
+
+    // Personalizados
     Route::get('/personalizados', [ClienteController::class, 'personalizados'])->name('cliente.personalizados');
-        Route::get('/personalizados/nueva', [ClienteController::class, 'nuevaSolicitud'])->name('cliente.personalizados.nueva');
-        Route::post('/personalizados/guardar', [ClienteController::class, 'guardarSolicitud'])->name('cliente.personalizados.guardar');
+    Route::get('/personalizados/nueva', [ClienteController::class, 'nuevaSolicitud'])->name('cliente.personalizados.nueva');
+    Route::post('/personalizados/guardar', [ClienteController::class, 'guardarSolicitud'])->name('cliente.personalizados.guardar');
+
+    // Pedidos
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
-        Route::get('/cliente/pedidos/{id}', [ClienteController::class, 'detallesPedidos'])->name('cliente.pedidos.detalles');
-    Route::get('/pasarela-pago', [ClienteController::class, 'procesarPago'])->name('cliente.pasarelaPago');
+    Route::get('/pedidos/{id}', [ClienteController::class, 'detallesPedidos'])->name('cliente.pedidos.detalles');
 
-    
-    //  RUTAS DEL CARRITO DE COMPRAS (CLIENTE)
-
+    //  Carrito
     Route::get('/carrito/obtener', [CarritoController::class, 'obtenerCarrito'])->name('carrito.obtener');
     Route::post('/carrito/agregar/{id}', [CarritoController::class, 'agregar'])->name('carrito.agregar');
     Route::post('/carrito/actualizar/{id}', [CarritoController::class, 'actualizarCantidad'])->name('carrito.actualizar');
     Route::post('/carrito/eliminar/{id}', [CarritoController::class, 'eliminar'])->name('carrito.eliminar');
     Route::post('/carrito/vaciar', [CarritoController::class, 'vaciar'])->name('carrito.vaciar');
 
-    // Route::get('/pasarela/prueba', function () {
-    // return view('cliente.pasarela.test');})->name('cliente.pasarela.prueba');
-
+    // ================================
     // PASARELA DE PAGO (3 pasos)
+    // ================================
 
-    // 1. Envío (solo mostrar formulario)
-    Route::get('/pasarela/envio', [PasarelaController::class, 'envio'])->name('cliente.pasarela.envio');
-    // 2. Pago (mostrar pantalla de pago)
-    Route::get('/pasarela/pago', [PasarelaController::class, 'pagoVista'])->name('cliente.pasarela.pago');
-    // 2. Pago (procesar el pago)
-    Route::post('/pasarela/pago', [PasarelaController::class, 'procesarPago'])->name('cliente.pasarela.pago.procesar');
-    // 3. Confirmación (solo vista final)
-    Route::get('/pasarela/confirmacion', [PasarelaController::class, 'confirmacion'])->name('cliente.pasarela.confirmacion');
+    // Paso 1: Formulario de envío (GET)
+    Route::get('/pasarela/envio', [PasarelaController::class, 'envio'])
+        ->name('cliente.pasarela.envio');
 
+    // Paso 1: Guardar envío (POST)
+    Route::post('/pasarela/envio', [PasarelaController::class, 'guardarEnvio'])
+        ->name('cliente.pasarela.envio.guardar');
 
+    // Paso 2: Método de pago (GET)
+    Route::get('/pasarela/pago', [PasarelaController::class, 'pago'])
+        ->name('cliente.pasarela.pago');
 
+    // Paso 2: Guardar método de pago (POST)
+    Route::post('/pasarela/pago', [PasarelaController::class, 'guardarPago'])
+        ->name('cliente.pasarela.pago.guardar');
+
+    // Paso 3: Confirmación final (GET)
+    Route::get('/pasarela/confirmacion', [PasarelaController::class, 'confirmacion'])
+        ->name('cliente.pasarela.confirmacion');
 
 });
+
 
 // ===========================================================
 // 🍰 RUTAS DE ADMINISTRADOR
@@ -96,6 +108,13 @@ Route::prefix('admin')->group(function () {
     Route::get('/categorias/{id}/editar', [AdminController::class, 'editarCategoria'])->name('admin.categorias.edit');
     Route::put('/categorias/{id}', [AdminController::class, 'updateCategoria'])->name('admin.categorias.update');
     Route::delete('/categorias/{id}', [AdminController::class, 'eliminarCategoria'])->name('admin.categorias.destroy');
+
+        // PEDIDOS ADMIN
+    Route::get('/pedidos', [AdminPedidoController::class, 'verPedidos'])->name('admin.pedidos');
+
+    Route::get('/pedidos/{id}', [AdminPedidoController::class, 'detallesPedido'])->name('admin.pedidos.detalles');
+
+    Route::post('/pedidos/{id}/estado', [AdminPedidoController::class, 'actualizarEstado'])->name('admin.pedidos.estado');
 
 
 });

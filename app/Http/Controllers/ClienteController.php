@@ -54,17 +54,45 @@ class ClienteController extends Controller
 
         // Traer pedidos del usuario correcto
         $pedidos = Pedido::where('id_usuario', $usuarioId)
-            ->with('items')    // si usas tabla items
-            ->get();
+            ->with(['detalles.producto'])
+            ->get()
+            ->map(function($pedido) {
+
+                $primerItem = $pedido->detalles->first();
+
+                $pedido->image_url = $primerItem && $primerItem->producto->imagen
+                    ? asset('storage/' . $primerItem->producto->imagen)
+                    : asset('images/sin-imagen.png');  // imagen por defecto
+
+                $pedido->producto_nombre = $primerItem ? $primerItem->producto->nombre : 'Producto';
+                $pedido->cantidad = $primerItem ? $primerItem->cantidad : 1;
+
+                // estado_class dinámico
+                $pedido->estado_class = match($pedido->estado) {
+                    'Pendiente'     => 'text-warning',
+                    'Preparación'   => 'text-info',
+                    'Enviado'       => 'text-primary',
+                    'Entregado'     => 'text-success',
+                    'Cancelado'     => 'text-danger',
+                    default         => 'text-secondary',
+                };
+
+                // si no existe fecha de entrega
+                $pedido->fecha_entrega = $pedido->fecha_pedido;
+
+                return $pedido;
+            });
 
         return view('cliente.pedidos.lista-pedidos', compact('pedidos'));
-    }
-    public function detallesPedidos($id)
-    {
-        $pedido = Pedido::with(['items', 'cliente'])->findOrFail($id);
 
-        return view('cliente.pedidos.pedidos-detalles', compact('pedido'));
     }
+    
+    public function detallesPedidos($id){
+    $pedido = Pedido::with(['detalles', 'usuario'])->findOrFail($id);
+
+    return view('cliente.pedidos.pedidos-detalles', compact('pedido'));
+    }
+
 
     // Productos personalizados
     public function personalizados()

@@ -7,12 +7,13 @@
     <h4 class="fw-bold text-brown mb-3">Datos de Envío</h4>
     <p class="text-muted mb-4">Ingresa la información necesaria para procesar tu entrega</p>
 
-    <form action="{{ route('cliente.pasarela.pago') }}" method="GET">
+    {{-- IMPORTANTE: ahora es POST y apunta a guardarEnvio --}}
+    <form action="{{ route('cliente.pasarela.envio.guardar') }}" method="POST">
         @csrf
 
         {{-- Nombre --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Nombres </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Nombres</label>
 
             <input type="text"
                    name="nombre"
@@ -22,29 +23,30 @@
                    required
                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
                    title="Solo se permiten letras"
-                   placeholder="Ej. Ana López">
+                   placeholder="Ej. Ana">
         </div>
+
         {{-- Apellido --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Apellidos </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Apellidos</label>
 
             <input type="text"
-                   name="nombre"
+                   name="apellido"
                    class="form-control rounded-4 border-0"
                    style="background-color:#F7ECE4;"
                    value="{{ session('apellido') }}"
                    required
                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
                    title="Solo se permiten letras"
-                   placeholder="Ej. Ana López">
+                   placeholder="Ej. López">
         </div>
 
         {{-- Email --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Email </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Email</label>
 
             <input type="email"
-                   name="email"
+                   name="correo"
                    class="form-control rounded-4 border-0"
                    style="background-color:#F7ECE4;"
                    value="{{ session('correo') }}"
@@ -54,7 +56,7 @@
 
         {{-- Teléfono --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Teléfono </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Teléfono</label>
 
             <input type="text"
                    name="telefono"
@@ -70,7 +72,7 @@
 
         {{-- Dirección --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Dirección </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Dirección</label>
 
             <input type="text"
                    name="direccion"
@@ -82,7 +84,7 @@
 
         {{-- Ciudad --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Ciudad </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Ciudad</label>
 
             <input type="text"
                    name="ciudad"
@@ -96,7 +98,7 @@
 
         {{-- Departamento --}}
         <div class="mb-3">
-            <label class="form-label fw-semibold" style="color:#4b2307;">Departamento </label>
+            <label class="form-label fw-semibold" style="color:#4b2307;">Departamento</label>
 
             <input type="text"
                    name="departamento"

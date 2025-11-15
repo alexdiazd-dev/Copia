@@ -19,7 +19,6 @@
     </form>
 
     <div class="d-flex align-items-center me-3 position-relative">
-        {{-- Botón del carrito --}}
         <x-button 
             icono="cart3"
             texto=""
@@ -31,7 +30,6 @@
             style="padding: 0.45rem 0.7rem; border-radius: 50%; width: 40px; height: 40px;"
         />
 
-        {{-- Contador de items --}}
         <span 
             id="carritoContador"
             class="position-absolute translate-middle badge rounded-pill"
@@ -48,7 +46,6 @@
 
     @if(session()->has('usuario_id'))
     <div class="d-flex align-items-center gap-3">
-
         <div class="text-end">
             <strong>{{ session('nombre') }}</strong><br>
             <small class="text-muted">{{ session('correo') }}</small>
@@ -69,22 +66,23 @@
         <h3 class="fw-semibold text-brown">Mis Pedidos</h3>
         <p class="text-muted mb-0">Revisa el estado de tus pedidos</p>
     </div>
-<!-- Cards de los pedidos -->
+
+    <!-- Cards de los pedidos -->
     <div class="row gy-3">
         @forelse ($pedidos as $pedido)
             <div class="col-12">
 
-            <x-card_pedido 
-                :image="$pedido->image_url"
-                :entrega="$pedido->fecha_entrega"
-                :estado="$pedido->estado"
-                :estadoClass="$pedido->estado_class"
-                :product="$pedido->producto_nombre"
-                :total="$pedido->total"
-                :ver="route('cliente.pedidos.detalles', $pedido->id)"
-            >
-                Cantidad: {{ $pedido->cantidad ?? 1 }}
-            </x-cards_pedidos>
+                <x-card_pedido 
+                    :image="$pedido->image_url"
+                    :entrega="$pedido->fecha_entrega"
+                    :estado="$pedido->estado"
+                    :estadoClass="$pedido->estado_class"
+                    :product="$pedido->producto_nombre"
+                    :total="$pedido->total"
+                    :ver="route('cliente.pedidos.detalles', $pedido->id_pedido)"
+                >
+                    Cantidad: {{ $pedido->cantidad ?? 1 }}
+                </x-card_pedido>
 
             </div>
         @empty

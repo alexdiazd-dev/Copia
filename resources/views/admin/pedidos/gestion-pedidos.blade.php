@@ -112,7 +112,7 @@
                             </td>
 
                             <td>
-                                <a href="{{ route('admin.pedidos.detalle', $pedido->id_pedido) }}"
+                                <a href="{{ route('admin.pedidos.detalles', $pedido->id_pedido) }}"
                                    class="btn btn-outline-primary btn-sm rounded-pill px-3">
                                     Ver detalles
                                 </a>

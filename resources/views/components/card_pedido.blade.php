@@ -20,7 +20,7 @@
             
             <div>
                 <div class="small fw-semibold {{ $estadoClass }}">{{ $estado }}</div>
-                <div class="fw-semibold text-brown mt-1">Entrega: {{ $entrega }}</div>
+                <div class="fw-semibold text-brown mt-1">Fecha de Pedido: {{ $entrega }}</div>
                 <div class="text-muted" style="font-size: 0.95rem;">{{ $product }}</div>
 
                 {{-- Slot opcional extra --}}

@@ -23,15 +23,23 @@
     <div class="p-4 bg-white rounded shadow-sm mb-4">
         <h5 class="fw-semibold mb-3">Productos del pedido</h5>
 
-        @foreach ($pedido->items as $item)
+        @foreach ($pedido->detalles as $item)
             <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+
                 <div>
-                    <strong>{{ $item->nombre }}</strong><br>
-                    <small class="text-muted">{{ $item->cantidad }} × S/ {{ $item->precio }}</small>
+                    <strong>{{ $item->producto->nombre }}</strong><br>
+                    <small class="text-muted">
+                        {{ $item->cantidad }} x S/ {{ number_format($item->producto->precio, 2) }}
+                    </small>
                 </div>
-                <strong>S/ {{ $item->cantidad * $item->precio }}</strong>
+
+                <div>
+                    <strong>S/ {{ number_format($item->subtotal, 2) }}</strong>
+                </div>
+
             </div>
         @endforeach
+
 
         <div class="d-flex justify-content-between mt-3 fs-5 fw-bold">
             <span>Total</span>
