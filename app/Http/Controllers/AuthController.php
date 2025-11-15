@@ -53,6 +53,7 @@ class AuthController extends Controller
             session([
                 'usuario_id' => $usuario->id_usuario,
                 'nombre' => $usuario->nombre,
+                'correo' => $usuario->correo,
                 'rol' => $usuario->id_rol
             ]);
 

@@ -18,17 +18,43 @@
         <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar pedidos..." aria-label="Buscar">
     </form>
 
-    {{-- Botón del Carrito --}}
-    <x-button 
-        icono="cart3"
-        texto=""
-        color="agregar"     {{-- Puedes cambiarlo por otro color si prefieres --}}
-        size="sm"
-        extraClasses="d-flex align-items-center justify-content-center ms-2"
-        type="button"
-        id="btnCarrito"
-        style="padding: 0.45rem 0.7rem; border-radius: 50%; width: 40px; height: 40px;"
-    />
+    <div class="d-flex align-items-center me-3 position-relative">
+        {{-- Botón del carrito --}}
+        <x-button 
+            icono="cart3"
+            texto=""
+            color="agregar"
+            size="sm"
+            extraClasses="d-flex align-items-center justify-content-center"
+            type="button"
+            id="btnCarrito"
+            style="padding: 0.45rem 0.7rem; border-radius: 50%; width: 40px; height: 40px;"
+        />
+
+        {{-- Contador de items --}}
+        <span 
+            id="carritoContador"
+            class="position-absolute translate-middle badge rounded-pill"
+            style="
+                top: 0;
+                right: -6px;
+                background-color: #ff6f91;
+                color: #fff;
+                font-size: 0.65rem;
+                padding: 0.15rem 0.4rem;
+            "
+        >0</span>
+    </div>
+
+    @if(session()->has('usuario_id'))
+    <div class="d-flex align-items-center gap-3">
+
+        <div class="text-end">
+            <strong>{{ session('nombre') }}</strong><br>
+            <small class="text-muted">{{ session('correo') }}</small>
+        </div>
+    </div>
+    @endif
 
     <x-cerrar_sesion />
 @endsection

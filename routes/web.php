@@ -34,11 +34,11 @@ Route::prefix('cliente')->group(function () {
     Route::get('/catalogo', [ClienteController::class, 'catalogo'])->name('cliente.catalogo');
         Route::get('/catalogo/{id}', [ClienteController::class, 'detalleProducto'])->name('cliente.catalogo.detalle');
     Route::get('/personalizados', [ClienteController::class, 'personalizados'])->name('cliente.personalizados');
+        Route::get('/personalizados/nueva', [ClienteController::class, 'nuevaSolicitud'])->name('cliente.personalizados.nueva');
+        Route::post('/personalizados/guardar', [ClienteController::class, 'guardarSolicitud'])->name('cliente.personalizados.guardar');
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
     Route::get('/pasarela-pago', [ClienteController::class, 'procesarPago'])->name('cliente.pasarelaPago');
 
-    Route::get('/personalizados/nueva', [ClienteController::class, 'nuevaSolicitud'])->name('cliente.personalizados.nueva');
-    Route::post('/personalizados/guardar', [ClienteController::class, 'guardarSolicitud'])->name('cliente.personalizados.guardar');
     
     //  RUTAS DEL CARRITO DE COMPRAS (CLIENTE)
 

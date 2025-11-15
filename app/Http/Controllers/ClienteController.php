@@ -50,7 +50,7 @@ class ClienteController extends Controller
     public function verPedidos()
     {
         // Vista unificada de "Mis pedidos" (solo listado)
-        return view('cliente.pedidos.index');
+        return view('cliente.pedidos.lista-pedidos');
     }
 
     // Productos personalizados
@@ -58,15 +58,15 @@ class ClienteController extends Controller
     {
         return view('cliente.personalizados.lista-personalizado');
     }
-    public function procesarPago()
-    {
-        return view('cliente.pasarela-pagos');
-    }
-
     public function nuevaSolicitud()
     {
         // No requiere datos dinámicos por ahora
-        return view('cliente.personalizados.form-personalizado');
+        return view('cliente.personalizados.personalizado-crear');
+    }
+
+    public function procesarPago()
+    {
+        return view('cliente.pasarela-pagos');
     }
 
     // Simulación de envío del formulario

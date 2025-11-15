@@ -18,6 +18,16 @@
         <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar categoria..." aria-label="Buscar" disabled>
     </form>
 
+    @if(session()->has('usuario_id'))
+    <div class="d-flex align-items-center gap-3">
+
+        <div class="text-end">
+            <strong>{{ session('nombre') }}</strong><br>
+            <small class="text-muted">{{ session('correo') }}</small>
+        </div>
+    </div>
+    @endif
+
     <x-cerrar_sesion />
 @endsection
 

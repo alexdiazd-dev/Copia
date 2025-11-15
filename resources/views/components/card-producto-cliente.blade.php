@@ -1,5 +1,5 @@
 @props([ 
-    'id', {{-- nuevo --}}
+    'id' => null,
     'imagen' => 'default.jpg',
     'nombre' => 'Nombre del producto',
     'descripcion' => 'Descripción del producto',

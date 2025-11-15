@@ -13,10 +13,20 @@
             <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Empleado</small>
         </div>
     </a>
-
+    
     <form class="d-flex ms-auto me-3" role="search">
         <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar proveedor..." aria-label="Buscar">
     </form>
+    
+    @if(session()->has('usuario_id'))
+    <div class="d-flex align-items-center gap-3">
+
+        <div class="text-end">
+            <strong>{{ session('nombre') }}</strong><br>
+            <small class="text-muted">{{ session('correo') }}</small>
+        </div>
+    </div>
+    @endif
 
     <x-cerrar_sesion />
 @endsection

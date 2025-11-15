@@ -18,6 +18,16 @@
         <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar productos..." aria-label="Buscar">
     </form>
 
+    @if(session()->has('usuario_id'))
+    <div class="d-flex align-items-center gap-3">
+
+        <div class="text-end">
+            <strong>{{ session('nombre') }}</strong><br>
+            <small class="text-muted">{{ session('correo') }}</small>
+        </div>
+    </div>
+    @endif
+
     <x-cerrar_sesion />
 @endsection
 
@@ -36,7 +46,7 @@
         </div>
 
         <!-- 🔗 Redirige al formulario -->
-        <a href="{{ route('cliente.personalizados-crear') }}" 
+        <a href="{{ route('cliente.personalizados.nueva') }}" 
            class="btn rounded-pill px-4 d-flex align-items-center shadow-sm"
            style="background-color:#cbb4f6;color:#4b3c3a;font-weight:500;text-decoration:none;">
             <i class="bi bi-plus-circle me-2"></i> Nueva Solicitud
