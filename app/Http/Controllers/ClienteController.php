@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Producto;
 use App\Models\Categoria;
 use App\Models\Pedido;
+use App\Models\Personalizacion;
 
 class ClienteController extends Controller
 {
@@ -97,7 +98,14 @@ class ClienteController extends Controller
     // Productos personalizados
     public function personalizados()
     {
-        return view('cliente.personalizados.lista-personalizado');
+        $id_usuario = session('usuario_id');
+
+        // Obtener los personalizados del cliente
+        $personalizados = Personalizacion::where('id_usuario', $id_usuario)
+            ->orderBy('fecha_solicitud', 'desc')
+            ->get();
+
+        return view('cliente.personalizados.lista-personalizado', compact('personalizados'));
     }
     public function nuevaSolicitud()
     {
@@ -105,29 +113,54 @@ class ClienteController extends Controller
         return view('cliente.personalizados.personalizado-crear');
     }
 
-    public function procesarPago()
-    {
-        return view('cliente.pasarela-pagos');
-    }
 
     // Simulación de envío del formulario
     public function guardarSolicitud(Request $request)
     {
-        // Validamos datos básicos (sin ORM)
+        // Validación
         $request->validate([
             'descripcion' => 'required|string|max:500',
-            'tamano' => 'required|string',
-            'sabor' => 'required|string',
-        ]);
+            'tamano' => 'required|string|max:50',
+            'sabor' => 'required|string|max:50',
+            'ocasion' => 'nullable|string|max:50',
+            'porciones' => 'required|integer|min:1',
+            'imagen_referencia' => 'nullable|image|mimes:jpg,png,jpeg|max:4096',
+            'notas_adicionales' => 'nullable|string|max:500'
+    ]);
 
-        // ⚙️ Simulación de guardado
-        // En un futuro aquí se usará Eloquent -> Personalizacion::create([...])
-        $datos = $request->all();
+        // Subida de imagen (si el cliente envía una)
+        $rutaImagen = null;
+    
+        if ($request->hasFile('imagen_referencia')) {
+            $rutaImagen = $request->file('imagen_referencia')->store('personalizados', 'public');
+        }
 
-        // Mensaje simulado de éxito
+        // Crear registro real en la base de datos
+        Personalizacion::create([
+            'id_usuario' => session('usuario_id'),
+            'descripcion' => $request->descripcion,
+            'tamano' => $request->tamano,
+            'sabor' => $request->sabor,
+            'ocasion' => $request->ocasion,
+            'porciones' => $request->porciones,
+            'imagen_referencia' => $rutaImagen,
+            'notas_adicionales' => $request->notas_adicionales,
+            'costo_estimado' => null, // El admin lo define luego
+            'estado' => 'Pendiente'
+    ]);
+
         return redirect()
             ->route('cliente.personalizados')
-            ->with('success', 'Tu solicitud fue enviada con éxito (simulado).');
+            ->with('success', 'Tu solicitud fue enviada correctamente.');
+    }
+
+    public function detallesPersonalizado($id)
+    {
+        $personalizado = Personalizacion::where('id_personalizacion', $id)
+            ->where('id_usuario', session('usuario_id'))
+            ->firstOrFail();
+
+        return view('cliente.personalizados.personalizado-detalles', compact('personalizado'));
     }
 }
 

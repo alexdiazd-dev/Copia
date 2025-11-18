@@ -41,6 +41,7 @@ Route::prefix('cliente')->group(function () {
     Route::get('/personalizados', [ClienteController::class, 'personalizados'])->name('cliente.personalizados');
     Route::get('/personalizados/nueva', [ClienteController::class, 'nuevaSolicitud'])->name('cliente.personalizados.nueva');
     Route::post('/personalizados/guardar', [ClienteController::class, 'guardarSolicitud'])->name('cliente.personalizados.guardar');
+    Route::get('/personalizados/{id}', [ClienteController::class, 'detallesPersonalizado'])->name('cliente.personalizados.detalles');
 
     // Pedidos
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
@@ -114,6 +115,9 @@ Route::prefix('admin')->group(function () {
     // PERSONALIZADOS
     // =============================
     Route::get('/personalizados', [AdminController::class, 'personalizados'])->name('admin.personalizados');
+    Route::get('/personalizados/{id}',[AdminController::class, 'detallesPersonalizado'])->name('admin.personalizados.detalles');
+    Route::post('/personalizados/{id}/estado', [AdminController::class, 'actualizarEstadoPersonalizado'])->name('admin.personalizados.estado');
+    Route::post('/personalizados/{id}/costo', [AdminController::class, 'actualizarCostoPersonalizado'])->name('admin.personalizados.costo');
 
     // =============================
     // PROVEEDORES
