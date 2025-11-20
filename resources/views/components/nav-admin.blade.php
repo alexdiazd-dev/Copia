@@ -9,13 +9,13 @@
     <div class="admin-brand">
         <div class="avatar">D'N</div>
         <div>
-            <small class="text-uppercase text-muted">Panel</small>
+            <small class="text-uppercase">Panel</small>
             <div class="fw-semibold text-light">D'Nokali</div>
         </div>
     </div>
 
     <nav class="admin-nav">
-        <p class="text-uppercase small mt-2 mb-2 text-muted">Gestión</p>
+        <p class="text-uppercase small mt-2 mb-2">Gestión</p>
         <a href="{{ route('admin.productos') }}" class="{{ $itemClass('productos', $active) }}">
             <i class="bi bi-box-seam me-2"></i> Productos
         </a>
