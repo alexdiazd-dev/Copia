@@ -10,15 +10,10 @@
         </div>
         <div class="lh-1">
             D’Nokali <br>
-            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Empleado</small>
+            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Admin</small>
         </div>
     </a>
 
-    <!-- Barra de búsqueda -->
-    <form class="d-flex ms-auto me-3" role="search">
-        <input class="form-control rounded-pill me-2" type="search" placeholder="Buscar productos..." aria-label="Buscar">
-    </form>
-    
     @if(session()->has('usuario_id'))
     <div class="d-flex align-items-center gap-3">
 

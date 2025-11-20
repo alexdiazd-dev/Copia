@@ -82,7 +82,7 @@
                     id="vaciarCarritoBtn"
                 />
 
-                {{-- Botón Proceder Pago (aún sin funcionalidad real) --}}
+                {{-- Botón Proceder Pago --}}
                 <x-button 
                     texto="Proceder al Pago"
                     color="agregar"
@@ -91,6 +91,26 @@
                 />
             </div>
 
+        </div>
+    </div>
+</div>
+
+{{-- Modal: producto agregado --}}
+<div class="modal fade" id="modalCarritoAgregado" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg border-0">
+            <div class="modal-body p-4 text-center">
+                <div class="mb-3">
+                    <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">Agregado al carrito</span>
+                </div>
+                <img id="modalCarritoImagen" src="" alt="Producto" class="rounded-4 mb-3" style="width: 110px; height: 110px; object-fit: cover;">
+                <h5 id="modalCarritoNombre" class="fw-semibold text-brown mb-1">Producto</h5>
+                <p id="modalCarritoPrecio" class="text-muted mb-3">S/ 0.00</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Seguir comprando</button>
+                    <button type="button" id="btnIrCarrito" class="btn btn-lavanda rounded-pill px-3">Ir al carrito</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -209,6 +229,36 @@
 
 
     /* ============================================================
+        MODAL PRODUCTO AGREGADO
+    ============================================================ */
+
+    const modalCarrito = document.getElementById("modalCarritoAgregado");
+    const modalCarritoImg = document.getElementById("modalCarritoImagen");
+    const modalCarritoNombre = document.getElementById("modalCarritoNombre");
+    const modalCarritoPrecio = document.getElementById("modalCarritoPrecio");
+    const modalInstance = modalCarrito && typeof bootstrap !== "undefined"
+        ? new bootstrap.Modal(modalCarrito)
+        : null;
+
+    const btnIrCarrito = document.getElementById("btnIrCarrito");
+    if (btnIrCarrito) {
+        btnIrCarrito.addEventListener("click", () => {
+            if (modalInstance) modalInstance.hide();
+            abrirCarrito();
+        });
+    }
+
+    function mostrarModalAgregado(item) {
+        if (!modalInstance) return;
+        modalCarritoImg.src = item?.imagen_url || item?.imagen || "";
+        modalCarritoNombre.textContent = item?.nombre || "Producto";
+        const precioNum = Number(item?.precio ?? 0);
+        modalCarritoPrecio.textContent = "S/ " + precioNum.toFixed(2);
+        modalInstance.show();
+    }
+
+
+    /* ============================================================
         AGREGAR AL CARRITO (delegación)
     ============================================================ */
 
@@ -223,6 +273,10 @@
 
         actualizarContadorCarrito(data.carrito);
         renderSidebarCarrito(data.carrito, data.total);
+
+        if (data.carrito && data.carrito[id]) {
+            mostrarModalAgregado(data.carrito[id]);
+        }
     });
 
 
@@ -254,6 +308,3 @@
 
 </script>
 @endpush
-
-
-

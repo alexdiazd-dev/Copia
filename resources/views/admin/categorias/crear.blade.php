@@ -10,7 +10,7 @@
         </div>
         <div class="lh-1">
             D'Nokali <br>
-            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Empleado</small>
+            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Admin</small>
         </div>
     </a>
 
@@ -44,7 +44,7 @@
                             <a href="{{ route('admin.categorias') }}" class="btn btn-outline-secondary rounded-pill px-4">
                                 Cancelar
                             </a>
-                            <button type="submit" class="btn rounded-pill px-4 text-white" style="background-color:#cbb4f6;">
+                            <button type="submit" class="btn btn-lavanda rounded-pill px-4 text-white">
                                 Guardar categoria
                             </button>
                         </div>
@@ -55,3 +55,4 @@
     </div>
 </div>
 @endsection
+

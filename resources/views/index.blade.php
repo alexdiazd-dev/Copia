@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('titulo')
 
@@ -9,7 +9,7 @@
                 D'N
         </div>
         <div class="lh-1">
-            D’Nokali <br>
+            D'Nokali <br>
             <small class="text-muted mt-0" style="font-size: 0.8rem;">Repostería Premium</small>
         </div>
     </a>

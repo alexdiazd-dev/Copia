@@ -9,7 +9,7 @@
             D'N
         </div>
         <div class="lh-1">
-            D’Nokali <br>
+            D'Nokali <br>
             <small class="text-muted mt-0" style="font-size: 0.8rem;">Portal Cliente</small>
         </div>
     </a>
@@ -62,9 +62,18 @@
 
 @section('contenido')
 <div class="container my-5">
-    <div class="mb-4">
-        <h3 class="fw-semibold text-brown">Mis Pedidos</h3>
-        <p class="text-muted mb-0">Revisa el estado de tus pedidos</p>
+    <div class="p-4 rounded-4 mb-4 shadow-sm" style="background: linear-gradient(135deg, #f8edff, #fef6ec);">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h3 class="fw-semibold text-brown mb-1">Mis Pedidos</h3>
+                <p class="text-muted mb-0">Revisa el estado de tus pedidos y pagos de un vistazo</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 text-muted small flex-wrap">
+                <span class="badge status-success px-3 py-2">Pagado / Entregado</span>
+                <span class="badge status-warning px-3 py-2">Pendiente</span>
+                <span class="badge status-danger px-3 py-2">Cancelado</span>
+            </div>
+        </div>
     </div>
 
     <!-- Cards de los pedidos -->

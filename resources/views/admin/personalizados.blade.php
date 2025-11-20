@@ -10,7 +10,7 @@
         </div>
         <div class="lh-1">
             D’Nokali <br>
-            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Empleado</small>
+            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Admin</small>
         </div>
     </a>
 
@@ -81,4 +81,5 @@
     </div>
 </div>
 @endsection
+
 

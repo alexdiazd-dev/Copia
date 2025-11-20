@@ -198,7 +198,10 @@ class AdminController extends Controller
 
 
     public function categorias() {
-        $categorias = Categoria::withCount('productos')
+        $categorias = Categoria::with([
+                'productos:id_producto,id_categoria,nombre'
+            ])
+            ->withCount('productos')
             ->orderBy('nombre')
             ->get();
 
@@ -208,7 +211,7 @@ class AdminController extends Controller
             'productos_asociados' => $categorias->sum('productos_count'),
         ];
 
-        return view('admin.categorias', compact('categorias', 'totales'));
+        return view('admin.categorias.categorias', compact('categorias', 'totales'));
     }
 
     public function crearCategoria()

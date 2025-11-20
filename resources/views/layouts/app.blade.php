@@ -15,18 +15,45 @@
 
     <!-- Estilos generales -->
     <style>
+        :root {
+            --crema: #fcefe6;
+            --lavanda: #a89cf3;
+            --lavanda-oscuro: #8c7bd8;
+            --marron: #4b3c3a;
+            --gris-fondo: #f6f7fb;
+            --gris-borde: #ececf3;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
         body {
-            background-color: #FCEFE6;
+            background: radial-gradient(circle at 20% 20%, #fff3ea, #fcefe6 35%, #f8f2ff 80%);
             color: #4c4444ff;
             font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Modo admin: fondo plano para que el sidebar no deje franjas */
+        body.admin-mode {
+            background: var(--gris-fondo);
+            padding: 0;
+            margin: 0;
+        }
+        /* Ocultar barra superior en admin para que la franja lateral cubra todo */
+        body.admin-mode header {
+            display: none;
         }
 
         header {
-            background-color: #fff;
+            background: linear-gradient(90deg, rgba(255,255,255,0.9), #fff);
             border-bottom: 1px solid #eee;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
         }
         .text-brown {
-        color: #4b3c3a;
+            color: #4b3c3a;
         }
 
         .navbar-brand {
@@ -36,16 +63,54 @@
 
         .btn-lavanda {
             background-color: #A89CF3;
-            color: #4b3c3a;
-            font-weight: 500;
+            color: #fff !important;
+            font-weight: 600;
             border: none;
             transition: 0.3s;
         }
 
         .btn-lavanda:hover {
-            background-color: #A89CF3;
+            background-color: #8f82e4;
             box-shadow: 0 4px 12px rgba(168, 156, 243, 0.4);
-            color: #4b3c3a;
+            color: #fff !important;
+        }
+
+        .pill {
+            border-radius: 999px;
+        }
+
+        /* --- Layout Admin estilo dashboard --- */
+        .admin-shell {
+            padding: 0;
+            min-height: 100vh;
+            background: var(--gris-fondo);
+        }
+        .admin-wrapper {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 0;
+            background: #fff;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            background: linear-gradient(180deg, #2d2525, #231d1d);
+            color: #fff;
+            padding: 20px 18px;
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+        .admin-content {
+            background: #f8f9fd;
+            padding: 22px 22px 28px;
+        }
+        @media (max-width: 992px) {
+            .admin-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .admin-sidebar {
+                border-right: none;
+            }
         }
 
         footer {
@@ -67,14 +132,14 @@
         @hasSection('nav_bar')
             @yield('nav_bar')
         @else
-            <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
-                <div class="rounded-circle bg-light border text-center me-2" 
-                    style="width:35px;height:35px;line-height:35px;">
-                    D'N
+                        <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
+                <div class="me-2 rounded-3 overflow-hidden" style="width:40px;height:40px;">
+                    <!-- Aca agrega tu imagen -->
+                    <img src="C:\Users\Harry\Desktop\proyecto_dnokali\recursos" alt="Logo" style="width:100%;height:100%;object-fit:cover;border:1px solid #eee;">
                 </div>
                 <div class="lh-1">
-                    D’Nokali <br>
-                    <small class="text-muted mt-0" style="font-size: 0.8rem;">Repostería Premium</small>
+                    D'Nokali <br>
+                    <small class="text-muted mt-0" style="font-size: 0.8rem;">Reposteria Premium</small>
                 </div>
             </a>
         @endif
@@ -82,13 +147,26 @@
     </header>
 
     <!-- Contenido dinámico -->
-    <main class="container my-4">
-        @yield('barra_navegacion')
-        @yield('contenido')
-    </main>
+    @if(request()->is('admin*'))
+        <main class="admin-shell">
+            <div class="admin-wrapper">
+                <aside class="admin-sidebar">
+                    @yield('barra_navegacion')
+                </aside>
+                <section class="admin-content">
+                    @yield('contenido')
+                </section>
+            </div>
+        </main>
+    @else
+        <main class="container my-4">
+            @yield('barra_navegacion')
+            @yield('contenido')
+        </main>
+    @endif
 
-    <!-- Footer -->
-    @if (!View::hasSection('no_footer'))
+    <!-- Footer (oculto en admin) -->
+    @if (!request()->is('admin*') && !View::hasSection('no_footer'))
     <footer class="bg-white border-top mt-5 py-5">
     <div class="container">
         <div class="row align-items-start text-center text-md-start">
@@ -153,6 +231,77 @@
     @endif
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    {{-- Modal Detalle de Producto (reutilizable) --}}
+    <div class="modal fade" id="productoDetalleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h4 id="detalleTitulo" class="fw-semibold text-brown mb-1">Producto</h4>
+                            <small id="detalleCategoria" class="badge bg-lavanda text-white pill px-3 py-2">Categoría</small>
+                        </div>
+                        <button type="button" class="btn btn-light rounded-circle" data-bs-dismiss="modal" aria-label="Cerrar">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <img id="detalleImagen" src="" alt="" class="w-100 rounded-4 shadow-sm" style="object-fit: cover; height: 240px;">
+                        </div>
+                        <div class="col-md-7 d-flex flex-column">
+                            <p id="detalleDescripcion" class="text-muted mb-3"></p>
+                            <div class="mb-3">
+                                <span class="badge bg-success-subtle text-success pill px-3 py-2">Disponible</span>
+                            </div>
+                            <div class="h4 text-brown mb-4">S/ <span id="detallePrecio">0.00</span></div>
+                            <div class="mt-auto d-flex gap-2">
+                                <button type="button" class="btn btn-lavanda rounded-pill px-4" id="detalleAgregar">Agregar al carrito</button>
+                                <a href="#" id="detalleVerRuta" class="btn btn-outline-secondary rounded-pill px-4" target="_blank">Ver ficha</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-ver-detalle");
+            if (!btn) return;
+
+            const modal = document.getElementById("productoDetalleModal");
+            const modalInstance = modal ? new bootstrap.Modal(modal) : null;
+            if (!modalInstance) return;
+
+            const titulo = btn.dataset.nombre || "Producto";
+            const descripcion = btn.dataset.descripcion || "";
+            const precio = Number(btn.dataset.precio || 0).toFixed(2);
+            const categoria = btn.dataset.categoria || "General";
+            const imagen = btn.dataset.imagen ? (btn.dataset.imagen.includes('http') ? btn.dataset.imagen : btn.dataset.imagen) : '';
+            const ruta = btn.dataset.ver || "#";
+
+            document.getElementById("detalleTitulo").textContent = titulo;
+            document.getElementById("detalleDescripcion").textContent = descripcion;
+            document.getElementById("detallePrecio").textContent = precio;
+            document.getElementById("detalleCategoria").textContent = categoria;
+            document.getElementById("detalleImagen").src = imagen ? (imagen.startsWith('http') ? imagen : `${window.location.origin}/storage/${imagen}`) : '';
+            document.getElementById("detalleVerRuta").href = ruta;
+
+            const agregarBtn = document.getElementById("detalleAgregar");
+            if (agregarBtn) {
+                agregarBtn.onclick = () => {
+                    const trigger = document.querySelector(`.btn-agregar-carrito[data-id="${btn.dataset.id}"]`);
+                    if (trigger) trigger.click();
+                    modalInstance.hide();
+                };
+            }
+
+            modalInstance.show();
+        });
+    </script>
 
     <x-carrito_compras />
 

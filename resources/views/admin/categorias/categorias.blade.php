@@ -10,7 +10,7 @@
         </div>
         <div class="lh-1">
             D'Nokali <br>
-            <small class="text-muted" style="font-size: 0.8rem;">Panel Empleado</small>
+            <small class="text-muted" style="font-size: 0.8rem;">Panel Admin</small>
         </div>
     </a>
 
@@ -44,8 +44,8 @@
         </div>
 
         <a href="{{ route('admin.categorias.create') }}"
-           class="btn rounded-pill px-4 d-flex align-items-center shadow-sm"
-           style="background-color:#cbb4f6;color:#4b3c3a;font-weight:500;">
+           class="btn btn-lavanda rounded-pill px-4 d-flex align-items-center shadow-sm text-white"
+           style="font-weight:600;">
             <i class="bi bi-plus-circle me-2"></i> Agregar Categoria
         </a>
     </div>
@@ -127,6 +127,7 @@
                             <tr class="text-muted small">
                                 <th>Nombre</th>
                                 <th class="text-center">Productos asociados</th>
+                                <th style="min-width:280px;">Productos</th>
                                 <th class="text-end">Acciones</th>
                             </tr>
                         </thead>
@@ -134,7 +135,24 @@
                             @foreach ($categorias as $categoria)
                                 <tr>
                                     <td class="fw-semibold text-brown">{{ $categoria->nombre }}</td>
-                                    <td class="text-center">{{ $categoria->productos_count }}</td>
+                                    <td class="text-center">
+                                        <span class="badge {{ $categoria->productos_count ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} px-3 py-2 rounded-pill">
+                                            {{ $categoria->productos_count }} {{ \Illuminate\Support\Str::plural('producto', $categoria->productos_count) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if($categoria->productos_count === 0)
+                                            <span class="text-muted small">Sin productos vinculados</span>
+                                        @else
+                                            <div class="d-flex flex-wrap gap-2">
+                                                @foreach ($categoria->productos as $producto)
+                                                    <span class="badge rounded-pill" style="background-color:#f2ecff;color:#4b3c3a;">
+                                                        <i class="bi bi-cupcake me-1"></i>{{ $producto->nombre }}
+                                                    </span>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </td>
                                     <td class="text-end">
                                         <a href="{{ route('admin.categorias.edit', $categoria->id_categoria) }}" class="btn btn-sm btn-outline-secondary me-2">
                                             <i class="bi bi-pencil"></i> Editar
@@ -157,3 +175,4 @@
     </div>
 </div>
 @endsection
+

@@ -8,7 +8,7 @@
             style="width:35px;height:35px;line-height:35px;">D'N</div>
         <div class="lh-1">
             D’Nokali <br>
-            <small class="text-muted" style="font-size:.8rem;">Panel Empleado</small>
+            <small class="text-muted" style="font-size:.8rem;">Panel Admin</small>
         </div>
     </a>
 
@@ -106,4 +106,5 @@
 
 </div>
 @endsection
+
 

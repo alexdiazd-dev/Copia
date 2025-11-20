@@ -10,7 +10,7 @@
         </div>
         <div class="lh-1">
             D'Nokali <br>
-            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Empleado</small>
+            <small class="text-muted mt-0" style="font-size: 0.8rem;">Panel Admin</small>
         </div>
     </a>
     
@@ -44,8 +44,8 @@
         </div>
 
         <a href="{{ route('admin.proveedores.create') }}"
-           class="btn rounded-pill px-4 d-flex align-items-center shadow-sm"
-           style="background-color:#cbb4f6;color:#4b3c3a;font-weight:500;">
+           class="btn btn-lavanda rounded-pill px-4 d-flex align-items-center shadow-sm text-white"
+           style="font-weight:600;">
             <i class="bi bi-plus-circle me-2"></i> Agregar Proveedor
         </a>
     </div>
@@ -152,3 +152,4 @@
     </div>
 </div>
 @endsection
+
