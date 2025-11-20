@@ -150,9 +150,54 @@ class AdminController extends Controller
     }
 
     public function personalizados() {
-        $personalizados = Personalizacion::with(['usuario'])->get();
-        return view('admin.personalizados', compact('personalizados'));
+        $personalizados = Personalizacion::with('usuario')
+            ->orderBy('fecha_solicitud', 'desc')
+            ->get();
+
+        return view('admin.personalizados.lista-personalizados', compact('personalizados'));
     }
+
+    public function detallesPersonalizado($id)
+    {
+        $personalizado = Personalizacion::with('usuario')
+            ->findOrFail($id);
+
+        return view('admin.personalizados.detalles-personalizacion', compact('personalizado'));
+    
+    
+    }
+
+    public function actualizarEstadoPersonalizado(Request $request, $id)
+    {
+        $request->validate([
+            'estado' => 'required|in:Pendiente,En Diseño,Aprobado,Rechazado,Entregado'
+        ]);
+
+        $personalizado = Personalizacion::findOrFail($id);
+        $personalizado->estado = $request->estado;
+        $personalizado->save();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Estado actualizado correctamente.');
+    }
+
+    public function actualizarCostoPersonalizado(Request $request, $id)
+    {
+        $request->validate([
+            'costo_estimado' => 'required|numeric|min:1'
+        ]);
+
+        $personalizado = Personalizacion::findOrFail($id);
+        $personalizado->costo_estimado = $request->costo_estimado;
+        $personalizado->save();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Costo estimado actualizado correctamente.');
+    }
+
+
     
     public function verPedidos(Request $request)
     {

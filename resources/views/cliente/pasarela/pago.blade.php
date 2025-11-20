@@ -67,7 +67,7 @@
 
         <div class="text-center mb-3">
             <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=YAPE-PLIN"
-                 width="200" alt="QR Yape">
+                 width="200">
         </div>
 
         <p class="fw-bold text-brown fs-5 text-center">
