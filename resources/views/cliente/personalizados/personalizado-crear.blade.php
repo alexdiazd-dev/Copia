@@ -62,95 +62,146 @@
             <p class="text-muted mb-4">Describe tu producto ideal y nuestros pasteleros te ayudarán a crearlo</p>
 
             <form method="POST" action="{{ route('cliente.personalizados.guardar') }}" enctype="multipart/form-data">
-                @csrf
+            @csrf
 
-                <!-- Descripción -->
-                <div class="mb-4">
-                    <label class="form-label fw-semibold" style="color:#4b3c3a;">Descripción del Producto *</label>
-                    <textarea class="form-control rounded-4 border-0 shadow-sm" rows="3" required
-                        placeholder="Describe detalladamente cómo quieres tu producto personalizado..."
-                        style="background-color:#fdf8f4;"></textarea>
+            <!-- Descripción -->
+            <div class="mb-4">
+            <label class="form-label fw-semibold" style="color:#4b3c3a;">Descripción del Producto *</label>
+            <textarea
+                name="descripcion"
+                class="form-control rounded-4 border-0 shadow-sm @error('descripcion') is-invalid @enderror"
+                rows="3"
+                required
+                placeholder="Describe detalladamente cómo quieres tu producto personalizado..."
+                style="background-color:#fdf8f4;"
+            >{{ old('descripcion') }}</textarea>
+            @error('descripcion')
+                <div class="invalid-feedback d-block">{{ $message }}</div>
+            @enderror
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                <label class="form-label fw-semibold" style="color:#4b3c3a;">Tamaño *</label>
+                <select
+                    name="tamano"
+                    class="form-select rounded-4 border-0 shadow-sm @error('tamano') is-invalid @enderror"
+                    required
+                    style="background-color:#fdf8f4;"
+                >
+                    <option value="">Selecciona el tamaño</option>
+                    <option value="Pequeño (15cm)" {{ old('tamano') == 'Pequeño (15cm)' ? 'selected' : '' }}>Pequeño (15cm)</option>
+                    <option value="Mediano (20cm)" {{ old('tamano') == 'Mediano (20cm)' ? 'selected' : '' }}>Mediano (20cm)</option>
+                    <option value="Grande (3 pisos)" {{ old('tamano') == 'Grande (3 pisos)' ? 'selected' : '' }}>Grande (3 pisos)</option>
+                </select>
+                @error('tamano')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" style="color:#4b3c3a;">Sabor *</label>
+                <select
+                    name="sabor"
+                    class="form-select rounded-4 border-0 shadow-sm @error('sabor') is-invalid @enderror"
+                    required
+                    style="background-color:#fdf8f4;"
+                >
+                <option value="">Selecciona el sabor</option>
+                    @foreach(['Vainilla','Chocolate','Red Velvet','Fresa','Combinado'] as $sabor)
+                        <option value="{{ $sabor }}" {{ old('sabor') == $sabor ? 'selected' : '' }}>{{ $sabor }}</option>
+                    @endforeach
+                </select>
+                @error('sabor')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+            </div>
+
+            <div class="row g-4 mt-1">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" style="color:#4b3c3a;">Número de Porciones *</label>
+                <input
+                    type="number"
+                    name="porciones"
+                    min="1"
+                    class="form-control rounded-4 border-0 shadow-sm @error('porciones') is-invalid @enderror"
+                    placeholder="Ej. 20"
+                    value="{{ old('porciones') }}"
+                    style="background-color:#fdf8f4;"
+                >
+                @error('porciones')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" style="color:#4b3c3a;">Ocasión</label>
+                <select
+                    name="ocasion"
+                    class="form-select rounded-4 border-0 shadow-sm @error('ocasion') is-invalid @enderror"
+                    style="background-color:#fdf8f4;"
+                >
+                <option value="">Selecciona la ocasión</option>
+                    @foreach(['Cumpleaños','Boda','Aniversario','Corporativo','Otro'] as $oc)
+                        <option value="{{ $oc }}" {{ old('ocasion') == $oc ? 'selected' : '' }}>{{ $oc }}</option>
+                    @endforeach
+                </select>
+                @error('ocasion')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+            </div>
+
+            <!-- Imagen -->
+            <div class="mt-4">
+            <label class="form-label fw-semibold" style="color:#4b3c3a;">Imagen de Referencia</label>
+                <div class="input-group rounded-4 shadow-sm" style="background-color:#fdf8f4;">
+                <span class="input-group-text border-0" style="background-color:#fdf8f4;">
+                    <i class="bi bi-upload"></i>
+                </span>
+                <input
+                    type="file"
+                    name="imagen_referencia"
+                    class="form-control border-0 @error('imagen_referencia') is-invalid @enderror"
+                    accept="image/*"
+                >
                 </div>
+                @error('imagen_referencia')
+                <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+                <small class="text-muted">Opcional: Sube una imagen para inspirar tu diseño.</small>
+            </div>
 
-                <div class="row g-4">
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold" style="color:#4b3c3a;">Tamaño *</label>
-                        <select class="form-select rounded-4 border-0 shadow-sm" required
-                                style="background-color:#fdf8f4;">
-                            <option value="">Selecciona el tamaño</option>
-                            <option>Pequeño (15cm)</option>
-                            <option>Mediano (20cm)</option>
-                            <option>Grande (3 pisos)</option>
-                        </select>
-                    </div>
+            <!-- Notas -->
+            <div class="mt-4">
+            <label class="form-label fw-semibold" style="color:#4b3c3a;">Notas Adicionales</label>
+                <textarea
+                name="notas_adicionales"
+                class="form-control rounded-4 border-0 shadow-sm @error('notas_adicionales') is-invalid @enderror"
+                rows="3"
+                placeholder="Alergias, preferencias especiales, detalles importantes..."
+                style="background-color:#fdf8f4;"
+                >{{ old('notas_adicionales') }}</textarea>
+            @error('notas_adicionales')
+                <div class="invalid-feedback d-block">{{ $message }}</div>
+            @enderror
+            </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold" style="color:#4b3c3a;">Sabor *</label>
-                        <select class="form-select rounded-4 border-0 shadow-sm" required
-                                style="background-color:#fdf8f4;">
-                            <option value="">Selecciona el sabor</option>
-                            <option>Vainilla</option>
-                            <option>Chocolate</option>
-                            <option>Red Velvet</option>
-                            <option>Fresa</option>
-                            <option>Combinado</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="row g-4 mt-1">
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold" style="color:#4b3c3a;">Número de Porciones</label>
-                        <input type="number" min="1" class="form-control rounded-4 border-0 shadow-sm" 
-                               placeholder="Ej. 20" style="background-color:#fdf8f4;">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold" style="color:#4b3c3a;">Ocasión</label>
-                        <select class="form-select rounded-4 border-0 shadow-sm" style="background-color:#fdf8f4;">
-                            <option value="">Selecciona la ocasión</option>
-                            <option>Cumpleaños</option>
-                            <option>Boda</option>
-                            <option>Aniversario</option>
-                            <option>Corporativo</option>
-                            <option>Otro</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Imagen -->
-                <div class="mt-4">
-                    <label class="form-label fw-semibold" style="color:#4b3c3a;">Imagen de Referencia</label>
-                    <div class="input-group rounded-4 shadow-sm" style="background-color:#fdf8f4;">
-                        <span class="input-group-text border-0" style="background-color:#fdf8f4;">
-                            <i class="bi bi-upload"></i>
-                        </span>
-                        <input type="file" class="form-control border-0" accept="image/*">
-                    </div>
-                    <small class="text-muted">Opcional: Sube una imagen o ingresa una URL para inspirar tu diseño.</small>
-                </div>
-
-                <!-- Notas -->
-                <div class="mt-4">
-                    <label class="form-label fw-semibold" style="color:#4b3c3a;">Notas Adicionales</label>
-                    <textarea class="form-control rounded-4 border-0 shadow-sm" rows="3"
-                        placeholder="Alergias, preferencias especiales, detalles importantes..."
-                        style="background-color:#fdf8f4;"></textarea>
-                </div>
-
-                <!-- Botones -->
-                <div class="d-flex justify-content-end mt-4 gap-3">
-                    <button type="submit" class="btn rounded-pill px-4 py-2"
-                            style="background-color:#a58de3;color:white;font-weight:500;">
-                        Enviar Solicitud
-                    </button>
-                    <a href="{{ route('cliente.personalizados') }}" 
-                       class="btn rounded-pill px-4 py-2 shadow-sm"
-                       style="background-color:#f8e8db;color:#4b3c3a;font-weight:500;">
-                        Cancelar
-                    </a>
-                </div>
+            <!-- Botones -->
+            <div class="d-flex justify-content-end mt-4 gap-3">
+            <button type="submit" class="btn rounded-pill px-4 py-2"
+                style="background-color:#a58de3;color:white;font-weight:500;">
+                Enviar Solicitud
+            </button>
+            <a href="{{ route('cliente.personalizados') }}" 
+                class="btn rounded-pill px-4 py-2 shadow-sm"
+                style="background-color:#f8e8db;color:#4b3c3a;font-weight:500;">
+                Cancelar
+            </a>
+            </div>
             </form>
+
         </div>
     </div>
 </div>

@@ -115,17 +115,79 @@
     </div>
 
     <!-- Cards reservados -->
-    <div class="row gy-4">
-        {{-- Aquí se mostrarán las solicitudes personalizadas del usuario --}}
-        <div class="col-12">
-            <div class="p-4 text-center bg-white rounded-4 shadow-sm border" style="border-color:#f2e8ff !important;">
-                <i class="bi bi-clipboard-heart text-lavanda fs-1 d-block mb-2"></i>
-                <p class="mb-1 fw-semibold text-brown">Aún no tienes solicitudes personalizadas.</p>
-                <p class="text-muted small">Empieza una nueva y cuéntanos qué pastel imaginaste.</p>
-                <a href="{{ route('cliente.personalizados.nueva') }}" class="btn btn-lavanda rounded-pill px-4 mt-2">Crear solicitud</a>
+        <!-- Listado de solicitudes -->
+    @if($personalizados->count() > 0)
+        <div class="row gy-4">
+            @foreach($personalizados as $pers)
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100" style="background: #fffdf9;">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <div class="fw-semibold text-brown">
+                                        {{ $pers->ocasion ? $pers->ocasion : 'Solicitud personalizada' }}
+                                    </div>
+                                    <small class="text-muted">
+                                        {{ $pers->fecha_solicitud->format('d/m/Y H:i') }}
+                                    </small>
+                                </div>
+
+                                @php
+                                    $badgeClass = match($pers->estado) {
+                                        'Pendiente'   => 'bg-warning-subtle text-warning-emphasis',
+                                        'En Diseño'   => 'bg-info-subtle text-info-emphasis',
+                                        'Aprobado'    => 'bg-success-subtle text-success-emphasis',
+                                        'Rechazado'   => 'bg-danger-subtle text-danger-emphasis',
+                                        'Entregado'   => 'bg-secondary-subtle text-secondary-emphasis',
+                                        default       => 'bg-light text-brown',
+                                    };
+                                @endphp
+
+                                <span class="badge {{ $badgeClass }} rounded-pill px-3 py-1">
+                                    {{ $pers->estado }}
+                                </span>
+                            </div>
+
+                            <p class="text-muted small flex-grow-1">
+                                {{ Str::limit($pers->descripcion, 120) }}
+                            </p>
+
+                            @if($pers->costo_estimado)
+                                <p class="mb-1">
+                                    <strong>Costo estimado: </strong>
+                                    <span class="text-lavanda">S/ {{ number_format($pers->costo_estimado, 2) }}</span>
+                                </p>
+                            @else
+                                <p class="mb-1 small text-muted">
+                                    Costo estimado: <em>En revisión</em>
+                                </p>
+                            @endif
+
+                            <a href="{{ route('cliente.personalizados.detalles', $pers->id_personalizacion) }}"
+                               class="btn btn-lavanda rounded-pill mt-3 w-100 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-eye me-2"></i> Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <!-- Estado vacío (el que ya tenías) -->
+        <div class="row gy-4">
+            <div class="col-12">
+                <div class="p-4 text-center bg-white rounded-4 shadow-sm border" style="border-color:#f2e8ff !important;">
+                    <i class="bi bi-clipboard-heart text-lavanda fs-1 d-block mb-2"></i>
+                    <p class="mb-1 fw-semibold text-brown">Aún no tienes solicitudes personalizadas.</p>
+                    <p class="text-muted small">Empieza una nueva y cuéntanos qué pastel imaginaste.</p>
+                    <a href="{{ route('cliente.personalizados.nueva') }}" class="btn btn-lavanda rounded-pill px-4 mt-2">
+                        Crear solicitud
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
+    @endif
+
 
 </div>
 

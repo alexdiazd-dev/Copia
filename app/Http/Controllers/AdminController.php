@@ -162,7 +162,7 @@ class AdminController extends Controller
         $personalizado = Personalizacion::with('usuario')
             ->findOrFail($id);
 
-        return view('admin.personalizados.detalles-personalizacion', compact('personalizado'));
+        return view('admin.personalizados.detalles-personalizado', compact('personalizado'));
     
     
     }

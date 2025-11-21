@@ -162,5 +162,53 @@ class ClienteController extends Controller
 
         return view('cliente.personalizados.personalizado-detalles', compact('personalizado'));
     }
+
+    public function editarPersonalizado($id)
+    {
+        $personalizado = Personalizacion::where('id_personalizacion', $id)
+            ->where('id_usuario', session('usuario_id'))
+            ->firstOrFail();
+
+        return view('cliente.personalizados.personalizado-editar', compact('personalizado'));
+    }
+
+    public function actualizarPersonalizado(Request $request, $id)
+    {
+        $personalizado = Personalizacion::where('id_personalizacion', $id)
+            ->where('id_usuario', session('usuario_id'))
+            ->firstOrFail();
+
+        if (!in_array($personalizado->estado, ['Pendiente', 'En Diseño'])) {
+            return back()->with('error', 'No puedes modificar una solicitud en este estado.');
+        }
+
+        $request->validate([
+            'descripcion' => 'required|string|max:500',
+            'tamano' => 'required|string|max:50',
+            'sabor' => 'required|string|max:50',
+            'porciones' => 'required|integer|min:1',
+        ]);
+
+        $personalizado->update($request->all());
+
+        return redirect()->route('cliente.personalizados.detalles', $id)
+            ->with('success', 'Solicitud actualizada correctamente.');
+    }
+
+    public function eliminarPersonalizado($id)
+    {
+        $personalizado = Personalizacion::where('id_personalizacion', $id)
+            ->where('id_usuario', session('usuario_id'))
+            ->firstOrFail();
+
+        if (!in_array($personalizado->estado, ['Pendiente', 'Rechazado'])) {
+            return back()->with('error', 'No puedes eliminar una solicitud procesada o aprobada.');
+        }
+
+        $personalizado->delete();
+
+        return redirect()->route('cliente.personalizados')
+            ->with('success', 'Solicitud eliminada correctamente.');
+    }
 }
 
