@@ -17,6 +17,10 @@ use App\Http\Controllers\AdminPedidoController;
 */
 
 // 🟢 Página principal (vista pública)
+Route::get('/', function () {
+    return redirect()->route('index');
+});
+
 Route::get('/inicio', [IndexController::class, 'inicio'])->name('index');
 Route::get('/inicio/{id}', [IndexController::class, 'detalleProducto'])->name('index.detalleProducto');
 

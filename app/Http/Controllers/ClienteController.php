@@ -141,7 +141,6 @@ class ClienteController extends Controller
             'tamano' => $request->tamano,
             'sabor' => $request->sabor,
             'ocasion' => $request->ocasion,
-            'porciones' => 0,
             'imagen_referencia' => $rutaImagen,
             'notas_adicionales' => $request->notas_adicionales,
             'costo_estimado' => null, // El admin lo define luego
@@ -159,7 +158,7 @@ class ClienteController extends Controller
             ->where('id_usuario', session('usuario_id'))
             ->firstOrFail();
 
-        return view('cliente.personalizados.personalizado-detalles', compact('personalizado'));
+        return view('cliente.personalizados.personalizado-detalle', compact('personalizado'));
     }
 
     public function editarPersonalizado($id)

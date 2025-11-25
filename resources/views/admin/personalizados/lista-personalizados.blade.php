@@ -42,8 +42,7 @@
 
                     <p><strong>Tamaño:</strong> {{ $p->tamano }}</p>
                     <p><strong>Sabor:</strong> {{ $p->sabor }}</p>
-                    <p><strong>Porciones:</strong> {{ $p->porciones }}</p>
-
+                    
                     <a href="{{ route('admin.personalizados.detalles', $p->id_personalizacion) }}"
                         class="btn btn-lavanda rounded-pill mt-3 w-100 d-flex align-items-center justify-content-center shadow-sm">
                         <i class="bi bi-eye me-2"></i> Ver Detalles

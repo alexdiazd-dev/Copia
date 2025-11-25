@@ -19,15 +19,7 @@
     </div>
 
     <div class="d-flex align-items-center gap-2">
-        <div class="icono-sello">
-            <i class="bi bi-heart-fill"></i>
-        </div>
-        <div class="small text-muted">Receta hecha a tu medida</div>
     </div>
-
-    <button class="btn btn-lavanda rounded-pill mt-3 w-100 d-flex align-items-center justify-content-center shadow-sm">
-        <i class="bi bi-eye me-2"></i> Ver Detalles
-    </button>
 </div>
 
 @once

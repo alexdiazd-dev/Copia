@@ -20,7 +20,6 @@ class Personalizacion extends Model
         'tamano',
         'sabor',
         'ocasion',
-        'porciones',
         'imagen_referencia',
         'notas_adicionales',
         'costo_estimado',

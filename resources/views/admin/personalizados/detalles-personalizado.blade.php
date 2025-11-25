@@ -32,7 +32,6 @@
         <p><strong>Descripción:</strong> {{ $personalizado->descripcion }}</p>
         <p><strong>Tamaño:</strong> {{ $personalizado->tamano }}</p>
         <p><strong>Sabor:</strong> {{ $personalizado->sabor }}</p>
-        <p><strong>Porciones:</strong> {{ $personalizado->porciones }}</p>
 
         @if($personalizado->imagen_referencia)
         <div class="text-center my-4">
@@ -49,7 +48,7 @@
 
             <label class="fw-semibold">Estado:</label>
             <select name="estado" class="form-select rounded-pill w-50 mb-3">
-                @foreach(['Pendiente','En Diseño','Aprobado','Rechazado','Entregado'] as $estado)
+                @foreach(['Pendiente','Aprobado','Rechazado','En Producción','Entregado'] as $estado)
                     <option value="{{ $estado }}" {{ $personalizado->estado === $estado ? 'selected' : '' }}>
                         {{ $estado }}
                     </option>
