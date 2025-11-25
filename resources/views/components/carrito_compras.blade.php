@@ -1,4 +1,44 @@
 {{-- COMPONENTE: Carrito de Compras (Sidebar) --}}
+<style>
+    .cart-qty, .qty-bubble {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #f4f0ff;
+        border-radius: 999px;
+        padding: 6px 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .cart-qty .icon-btn, .qty-bubble .icon-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #a89cf3;
+        color: #fff;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+    .cart-qty .icon-btn:hover, .qty-bubble .icon-btn:hover {
+        background: #8c7bd8;
+    }
+    .cart-qty .btn-carrito-remove, .qty-bubble .btn-card-remove {
+        background: #a89cf3;
+        color: #fff;
+    }
+    .cart-qty .btn-carrito-remove:hover, .qty-bubble .btn-card-remove:hover {
+        background: #8c7bd8;
+    }
+    .cart-qty .qty-number, .qty-bubble .qty-number {
+        min-width: 18px;
+        text-align: center;
+        font-weight: 600;
+        color: #4b3c3a;
+    }
+</style>
+
 <div 
     id="carritoSidebar"
     class="carrito-sidebar shadow-lg"
@@ -137,6 +177,9 @@
     if (btnCarrito) {
         btnCarrito.addEventListener('click', abrirCarrito);
     }
+    document.querySelectorAll('.btn-open-carrito').forEach(el => {
+        el.addEventListener('click', abrirCarrito);
+    });
 
     const cerrarBtn = document.getElementById('cerrarCarritoBtn');
     if (cerrarBtn) {
@@ -170,7 +213,64 @@
     }
 
     const checkoutUrl = "{{ route('cliente.pasarela.envio') }}";
-    const registroUrl = "{{ route('registro') }}";
+    const loginUrl = "{{ route('login') }}";
+    let carritoState = {};
+
+    async function setCantidad(id, cantidad) {
+        const data = await postData(`/cliente/carrito/actualizar/${id}`, { cantidad });
+        setCarritoState(data.carrito, data.total);
+    }
+
+    async function eliminarItem(id) {
+        const data = await postData(`/cliente/carrito/eliminar/${id}`);
+        setCarritoState(data.carrito, data.total);
+    }
+
+    async function agregarItem(id) {
+        const data = await postData(`/cliente/carrito/agregar/${id}`);
+        setCarritoState(data.carrito, data.total);
+    }
+
+    function setCarritoState(carrito, total) {
+        carritoState = carrito || {};
+        actualizarContadorCarrito(carritoState);
+        renderSidebarCarrito(carritoState, total);
+        syncCardControls();
+    }
+
+    function syncCardControls() {
+        document.querySelectorAll('.qty-bubble[data-product-id]').forEach(el => {
+            const id = el.dataset.productId;
+            const data = carritoState[id];
+            const qty = data ? data.cantidad : 0;
+            const card = el.closest('.product-card');
+            const qtySpan = el.querySelector('.qty-number');
+            const addBtn = el.parentElement.querySelector('.btn-agregar-carrito');
+            const pill = document.getElementById(`pill-${id}`);
+            const hasHover = card && card.matches(':hover');
+
+            const shouldShowControls = qty > 0 && hasHover;
+
+            if (shouldShowControls) {
+                el.classList.remove('d-none');
+                if (qtySpan) qtySpan.textContent = qty;
+                if (addBtn) addBtn.classList.add('d-none');
+            } else {
+                el.classList.add('d-none');
+                if (addBtn) addBtn.classList.remove('d-none');
+            }
+
+            if (pill) {
+                if (qty > 0 && hasHover) {
+                    pill.classList.remove('d-none');
+                    pill.textContent = qty;
+                } else {
+                    pill.classList.add('d-none');
+                }
+            }
+        });
+    }
+
 
 
     /* ============================================================
@@ -185,8 +285,13 @@
         });
 
         const contador = document.getElementById("carritoContador");
+        const contadorHeader = document.getElementById("carritoContadorHeader");
         if (contador) {
             contador.innerText = total;
+        }
+        if (contadorHeader) {
+            contadorHeader.innerText = total;
+            contadorHeader.style.display = total > 0 ? 'inline-block' : 'none';
         }
     }
 
@@ -216,14 +321,33 @@
         lista.innerHTML = "";
 
         Object.values(carrito).forEach(item => {
+            const subtotal = (Number(item.precio) * Number(item.cantidad)).toFixed(2);
             lista.innerHTML += `
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div>
-                        <strong>${item.nombre}</strong><br>
-                        <small>S/ ${item.precio}</small>
+                <div class="d-flex align-items-center gap-3 mb-3 carrito-item" data-id="${item.id}">
+                    <img src="${item.imagen_url || ''}" alt="${item.nombre}" style="width:68px;height:68px;object-fit:cover;border-radius:14px;">
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong>${item.nombre}</strong><br>
+                                <small class="text-muted">S/ ${Number(item.precio).toFixed(2)}</small>
+                            </div>
+                            <button class="btn icon-btn btn-carrito-remove" data-id="${item.id}" aria-label="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                            <div class="cart-qty" data-id="${item.id}">
+                                <button class="btn icon-btn btn-carrito-minus" data-id="${item.id}" aria-label="Reducir">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <span class="qty-number" id="qty-cart-${item.id}">${item.cantidad}</span>
+                                <button class="btn icon-btn btn-carrito-plus" data-id="${item.id}" aria-label="Aumentar">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                            <div class="ms-auto text-brown fw-semibold">Total productos: S/ ${subtotal}</div>
+                        </div>
                     </div>
-
-                    <span class="badge bg-secondary rounded-pill">${item.cantidad}</span>
                 </div>
             `;
         });
@@ -232,36 +356,14 @@
     }
 
 
+
+
     /* ============================================================
         MODAL PRODUCTO AGREGADO
     ============================================================ */
 
-    const modalCarrito = document.getElementById("modalCarritoAgregado");
-    const modalCarritoImg = document.getElementById("modalCarritoImagen");
-    const modalCarritoNombre = document.getElementById("modalCarritoNombre");
-    const modalCarritoPrecio = document.getElementById("modalCarritoPrecio");
-    const modalInstance = modalCarrito && typeof bootstrap !== "undefined"
-        ? new bootstrap.Modal(modalCarrito)
-        : null;
-
-    const btnIrCarrito = document.getElementById("btnIrCarrito");
-    if (btnIrCarrito) {
-        btnIrCarrito.addEventListener("click", () => {
-            if (modalInstance) modalInstance.hide();
-            abrirCarrito();
-        });
-    }
-
-    function mostrarModalAgregado(item) {
-        if (!modalInstance) return;
-        const imagen = item?.imagen_url 
-            || (item?.imagen ? `${window.location.origin}/storage/${item.imagen}` : "");
-        modalCarritoImg.src = imagen;
-        modalCarritoNombre.textContent = item?.nombre || "Producto";
-        const precioNum = Number(item?.precio ?? 0);
-        modalCarritoPrecio.textContent = "S/ " + precioNum.toFixed(2);
-        modalInstance.show();
-    }
+    // Deshabilitamos el modal de agregado
+    function mostrarModalAgregado(item) { return; }
 
 
     /* ============================================================
@@ -270,37 +372,71 @@
 
     document.addEventListener("click", async (e) => {
 
-        const boton = e.target.closest(".btn-agregar-carrito");
-        if (!boton) return;
+        const addBtn = e.target.closest(".btn-agregar-carrito");
+        if (addBtn) {
+            const id = addBtn.dataset.id;
+            const data = await postData(`/cliente/carrito/agregar/${id}`);
+            setCarritoState(data.carrito, data.total);
+            return;
+        }
 
-        const id = boton.dataset.id;
+        const plusCard = e.target.closest('.btn-card-plus');
+        if (plusCard) {
+            const id = plusCard.dataset.id;
+            const current = carritoState[id]?.cantidad || 0;
+            await setCantidad(id, current + 1);
+            return;
+        }
 
-        const data = await postData(`/cliente/carrito/agregar/${id}`);
+        const minusCard = e.target.closest('.btn-card-minus');
+        if (minusCard) {
+            const id = minusCard.dataset.id;
+            const current = carritoState[id]?.cantidad || 0;
+            if (current <= 1) {
+                await eliminarItem(id);
+            } else {
+                await setCantidad(id, current - 1);
+            }
+            return;
+        }
 
-        actualizarContadorCarrito(data.carrito);
-        renderSidebarCarrito(data.carrito, data.total);
+        const removeCard = e.target.closest('.btn-card-remove');
+        if (removeCard) {
+            const id = removeCard.dataset.id;
+            await eliminarItem(id);
+            return;
+        }
 
-        if (data.carrito && data.carrito[id]) {
-            mostrarModalAgregado(data.carrito[id]);
+        const plusCart = e.target.closest('.btn-carrito-plus');
+        if (plusCart) {
+            const id = plusCart.dataset.id;
+            const current = carritoState[id]?.cantidad || 0;
+            await setCantidad(id, current + 1);
+            return;
+        }
+
+        const minusCart = e.target.closest('.btn-carrito-minus');
+        if (minusCart) {
+            const id = minusCart.dataset.id;
+            const current = carritoState[id]?.cantidad || 0;
+            if (current <= 1) {
+                await eliminarItem(id);
+            } else {
+                await setCantidad(id, current - 1);
+            }
+            return;
+        }
+
+        const removeCart = e.target.closest('.btn-carrito-remove');
+        if (removeCart) {
+            const id = removeCart.dataset.id;
+            await eliminarItem(id);
+            return;
         }
     });
 
 
-    /* ============================================================
-        PROCESAR PAGO: REQUIERE REGISTRO
-    ============================================================ */
-    const btnProcederPago = document.getElementById("btnProcederPago");
-    if (btnProcederPago) {
-        btnProcederPago.addEventListener("click", (e) => {
-            e.preventDefault();
-            const isAuth = window.appConfig?.isAuth;
-            if (!isAuth) {
-                window.location.href = registroUrl;
-                return;
-            }
-            window.location.href = checkoutUrl;
-        });
-    }
+
 
 
     /* ============================================================
@@ -310,11 +446,8 @@
     const vaciarBtn = document.getElementById("vaciarCarritoBtn");
     if (vaciarBtn) {
         vaciarBtn.addEventListener("click", async () => {
-
             const data = await postData("/cliente/carrito/vaciar");
-
-            actualizarContadorCarrito({});
-            renderSidebarCarrito({}, 0);
+            setCarritoState(data.carrito || {}, data.total || 0);
         });
     }
 
@@ -325,8 +458,9 @@
 
     (async () => {
         const data = await obtenerCarritoServidor();
-        actualizarContadorCarrito(data.carrito);
-        renderSidebarCarrito(data.carrito, data.total);
+        setCarritoState(data.carrito, data.total);
+        // re-sincronizar en hover inicial para ocultar controles si no hay hover
+        syncCardControls();
     })();
 
 </script>

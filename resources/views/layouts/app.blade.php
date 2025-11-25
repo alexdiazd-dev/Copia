@@ -173,9 +173,10 @@
                     <a href="{{ route('login') }}" class="d-flex align-items-center gap-1 text-secondary text-decoration-none">
                         <i class="bi bi-person"></i><span>Cuenta</span>
                     </a>
-                    <a href="{{ route('cliente.catalogo') }}" class="text-secondary text-decoration-none fs-5">
-                        <i class="bi bi-cart3"></i>
-                    </a>
+                    <button type="button" id="btnCarrito" class="btn btn-light border rounded-circle position-relative d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
+                        <i class="bi bi-cart3 fs-6 text-secondary"></i>
+                        <span id="carritoContadorHeader" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.65rem; display:none;">0</span>
+                    </button>
                 </div>
             </div>
             <div class="d-flex justify-content-center gap-4 mt-3 nav-secondary">
@@ -200,7 +201,7 @@
             </div>
         </main>
     @else
-        <main class="container my-4">
+        <main class="container my-4 @yield('main_class')">
             @yield('barra_navegacion')
             @yield('contenido')
         </main>

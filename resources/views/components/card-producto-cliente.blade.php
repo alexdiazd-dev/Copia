@@ -20,6 +20,7 @@
         <div class="price-chip shadow-sm">
             <i class="bi bi-tag me-1"></i> S/ {{ number_format($precio, 2) }}
         </div>
+        <span class="qty-pill d-none" id="pill-{{ $id }}">0</span>
     </div>
 
     <div class="card-body pb-2">
@@ -34,7 +35,7 @@
         </div>
     </div>
 
-    <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3 px-3 mt-auto">
+        <div class="card-footer bg-white border-0 d-flex align-items-center gap-2 pb-3 px-3 mt-auto">
         <button 
             type="button"
             class="btn btn-detalle rounded-pill btn-sm px-3 btn-ver-detalle"
@@ -49,18 +50,33 @@
             Ver detalles
         </button>
 
-        <!-- Botón de carrito conserva funcionalidad -->
-        <button 
-            type="button"
-            class="btn btn-agregar-carrito rounded-pill btn-sm px-3"
-            data-id="{{ $id }}"
-            data-nombre="{{ $nombre }}"
-            data-precio="{{ $precio }}"
-            data-imagen="{{ $imagen }}"
-        >
-            <i class="bi bi-bag-heart me-1"></i> Agregar
-        </button>
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <div class="qty-bubble d-none" data-product-id="{{ $id }}">
+                <button class="btn icon-btn btn-card-remove" data-id="{{ $id }}" aria-label="Eliminar del carrito">
+                    <i class="bi bi-trash"></i>
+                </button>
+                <button class="btn icon-btn btn-card-minus" data-id="{{ $id }}" aria-label="Reducir cantidad">
+                    <i class="bi bi-dash"></i>
+                </button>
+                <span class="qty-number" id="qty-card-{{ $id }}">1</span>
+                <button class="btn icon-btn btn-card-plus" data-id="{{ $id }}" aria-label="Aumentar cantidad">
+                    <i class="bi bi-plus"></i>
+                </button>
+            </div>
+
+            <button 
+                type="button"
+                class="btn btn-agregar-carrito rounded-pill btn-sm px-3"
+                data-id="{{ $id }}"
+                data-nombre="{{ $nombre }}"
+                data-precio="{{ $precio }}"
+                data-imagen="{{ $imagen }}"
+            >
+                <i class="bi bi-bag-heart me-1"></i> Agregar
+            </button>
+        </div>
     </div>
+
 </div>
 
 @once
@@ -109,6 +125,60 @@
             .btn-agregar-carrito:hover {
                 background-color: #8888f3ff;
                 color: #fff;
+            }
+
+            .qty-bubble {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: #f4f0ff;
+                border-radius: 999px;
+                padding: 6px 10px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            }
+            .qty-bubble .icon-btn {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: #a89cf3;
+                color: #fff;
+                border: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+            }
+            .qty-bubble .icon-btn:hover {
+                background: #8c7bd8;
+            }
+            .qty-bubble .btn-card-remove {
+                background: #a89cf3;
+                color: #fff;
+            }
+            .qty-bubble .btn-card-remove:hover {
+                background: #8c7bd8;
+            }
+            .qty-number {
+                min-width: 18px;
+                text-align: center;
+                font-weight: 600;
+                color: #4b3c3a;
+            }
+
+            .qty-pill {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: #a89cf3;
+                color: #fff;
+                border-radius: 999px;
+                min-width: 32px;
+                height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.12);
             }
         </style>
     @endpush

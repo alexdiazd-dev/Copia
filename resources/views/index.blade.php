@@ -12,8 +12,13 @@
         margin-left: -50vw;
         margin-right: -50vw;
     }
+    .home-main {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
 </style>
 @endpush
+@section('main_class', 'home-main')
 
 @section('contenido')
     @php
@@ -22,7 +27,14 @@
     @endphp
     <div class="edge-to-edge px-0 mb-5">
         <a href="{{ $linkBodas }}" class="d-block">
-            <img src="{{ asset('images/mi-gif-bodas.gif') }}" alt="Categoria Bodas" class="w-100" style="display:block;object-fit:cover;max-height:420px;">
+            <img 
+                src="{{ asset('imagenes/boda-carrusel.png') }}" 
+                alt="Categoria Bodas" 
+                class="w-100" 
+                style="display:block;object-fit:contain;width:100%;height:auto;max-height:80vh;" 
+                loading="lazy" 
+                decoding="async" 
+                fetchpriority="low">
 
         </a>
     </div>
@@ -31,15 +43,22 @@
         <h3 class="fw-semibold text-center mb-4">Explora por ocasión</h3>
         <div class="row g-4">
             @foreach($categorias->take(3) as $cat)
+            @php
+                $categoryImages = [
+                    'Tortas' => 'imagenes/categorias/tortas.jpg',
+                    'Cupcakes' => 'imagenes/categorias/cupcakes.jpg',
+                    'Galletas' => 'imagenes/categorias/galletas.jpg',
+                ];
+                $imgSrc = $categoryImages[$cat->nombre] ?? 'imagenes/categorias/default.jpg';
+            @endphp
             <div class="col-md-4">
                 <a href="{{ route('cliente.catalogo', ['categoria' => $cat->id_categoria]) }}" class="text-decoration-none">
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
                         <div class="ratio ratio-16x9">
-                            <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=1200&q=80" class="w-100 h-100" style="object-fit:cover;" alt="{{ $cat->nombre }}">
+                            <img src="{{ asset($imgSrc) }}" class="w-100 h-100" style="object-fit:cover;" alt="{{ $cat->nombre }}">
                         </div>
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown mb-1">{{ $cat->nombre }}</h5>
-                            <p class="text-muted small mb-0">Ver catálogo filtrado por esta categoría</p>
                         </div>
                     </div>
                 </a>
