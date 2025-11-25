@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.cliente')
 
 @section('titulo', "Iniciar sesión | D'Nokali")
 

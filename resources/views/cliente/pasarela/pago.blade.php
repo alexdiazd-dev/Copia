@@ -1,4 +1,4 @@
-@extends('layouts.pasarela')
+@extends('layouts.cliente')
 
 @section('contenido')
 

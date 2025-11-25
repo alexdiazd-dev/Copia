@@ -1,0 +1,162 @@
+/* =========================================
+   VARIABLES DE COLOR Y PALETA PASTEL
+   ========================================= */
+:root {
+    --crema: #fcefe6;
+    --lavanda: #a89cf3;
+    --lavanda-oscuro: #8c7bd8;
+    --marron: #4b3c3a;
+    --gris-fondo: #f6f7fb;
+    --gris-borde: #ececf3;
+    --header-light: #f5f5f7;
+}
+
+/* =========================================
+   ESTILOS GENERALES DEL SITIO
+   ========================================= */
+html, body {
+    height: 100%;
+}
+
+body {
+    background: #ffffff;
+    color: #4c4444ff;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* =========================================
+   MODO ADMIN
+   ========================================= */
+body.admin-mode {
+    background: var(--gris-fondo);
+    padding: 0;
+    margin: 0;
+}
+
+body.admin-mode header {
+    display: none;
+}
+
+/* =========================================
+   HEADER PRINCIPAL (CLIENTE)
+   ========================================= */
+header.main-header {
+    background: linear-gradient(180deg, #f7f7f9, #ededf1);
+    border-bottom: 1px solid #e7e7ef;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+.text-brown {
+    color: var(--marron);
+}
+
+.navbar-brand,
+.brand-title {
+    font-weight: 600;
+    color: #6c5ce7 !important;
+}
+
+.search-pill {
+    border-radius: 999px;
+    background: #f1f3f6;
+    border: 1px solid #dcdfe6;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+    height: 42px;
+}
+
+.pill {
+    border-radius: 999px;
+}
+
+.nav-secondary {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.nav-secondary a {
+    color: #2c2c2c;
+    text-decoration: none;
+    padding: 0.35rem 0.6rem;
+}
+
+.nav-secondary a:hover {
+    color: #6c5ce7;
+}
+
+/* =========================================
+   BOTONES PRINCIPALES
+   ========================================= */
+.btn-lavanda {
+    background-color: var(--lavanda);
+    color: #fff !important;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-lavanda:hover {
+    background-color: #8f82e4;
+    box-shadow: 0 4px 12px rgba(168, 156, 243, 0.4);
+    color: #fff !important;
+}
+
+/* =========================================
+   LAYOUT ADMIN – DASHBOARD
+   ========================================= */
+.admin-shell {
+    padding: 0;
+    min-height: 100vh;
+    background: var(--gris-fondo);
+}
+
+.admin-wrapper {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    background: #fff;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    background: linear-gradient(180deg, #2d2525, #231d1d);
+    color: #fff;
+    padding: 20px 18px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.admin-content {
+    background: #f8f9fd;
+    padding: 22px 22px 28px;
+}
+
+@media (max-width: 992px) {
+    .admin-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   FOOTER (CLIENTE)
+   ========================================= */
+footer {
+    background-color: #fff;
+    color: #5a4b43;
+    border-top: 1px solid #eee;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* =========================================
+   MODAL — DETALLE DE PRODUCTO
+   ========================================= */
+.modal-content {
+    border-radius: 1.2rem !important;
+}
+
+#detalleCategoria {
+    background: var(--lavanda);
+    color: white;
+}

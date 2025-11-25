@@ -11,13 +11,22 @@ class CarritoController extends Controller
        OBTENER EL CARRITO ACTUAL
     ============================================================ */
     public function obtenerCarrito()
-    {
-        $carrito = session()->get('carrito', []);
-        return response()->json([
-            'carrito' => $carrito,
-            'total' => $this->calcularTotal($carrito)
-        ]);
+{
+    $carrito = session()->get('carrito', []);
+
+    foreach ($carrito as &$item) {
+        // Si no existe o viene vacío, regenerarlo
+        if (!isset($item['imagen_url']) || empty($item['imagen_url'])) {
+            $item['imagen_url'] = asset('storage/productos/' . $item['imagen']);
+        }
     }
+
+    return response()->json([
+        'carrito' => $carrito,
+        'total' => $this->calcularTotal($carrito)
+    ]);
+}
+
 
     /* ============================================================
        AGREGAR PRODUCTO AL CARRITO

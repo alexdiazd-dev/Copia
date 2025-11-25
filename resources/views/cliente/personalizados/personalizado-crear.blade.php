@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.cliente')
 
 @section('titulo', "Nueva Solicitud de Producto Personalizado")
 

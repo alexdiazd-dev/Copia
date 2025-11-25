@@ -324,7 +324,10 @@
             const subtotal = (Number(item.precio) * Number(item.cantidad)).toFixed(2);
             lista.innerHTML += `
                 <div class="d-flex align-items-center gap-3 mb-3 carrito-item" data-id="${item.id}">
-                    <img src="${item.imagen_url || ''}" alt="${item.nombre}" style="width:68px;height:68px;object-fit:cover;border-radius:14px;">
+                    <img src="${item.imagen ? '/storage/' + item.imagen : ''}" 
+                        alt="${item.nombre}" 
+                        style="width:68px;height:68px;object-fit:cover;border-radius:14px;">
+
                     <div class="flex-grow-1">
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
