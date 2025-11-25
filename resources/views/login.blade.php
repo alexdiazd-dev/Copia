@@ -8,11 +8,13 @@
             border-color: #191b1eff;
             color: #2b2f37ff;
         }
-        .btn-google:hoover{
+        .btn-google:hover{
             background-color: #191b1eff;
             color: #2b2f37ff;
         }
     </style>
+@endpush
+
 @section('contenido')
 <div class="container py-5">
     <div class="row justify-content-center">

@@ -58,21 +58,3 @@
 </div>
 @endsection
 
-@push('scripts')
-<script>
-    const password = document.getElementById('password');
-    const toggle = document.getElementById('togglePassword');
-    const icon = toggle.querySelector('i');
-
-    toggle.addEventListener('click', () => {
-        const isHidden = password.type === 'password';
-        password.type = isHidden ? 'text' : 'password';
-
-        // Alterna el icono del ojo
-        icon.classList.toggle('bi-eye', !isHidden);
-        icon.classList.toggle('bi-eye-slash', isHidden);
-
-        // Cambia el tooltip (opcional)
-        toggle.title = isHidden ? 'Ocultar contraseña' : 'Mostrar contraseña';
-    });
-</script>

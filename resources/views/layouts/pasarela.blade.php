@@ -107,7 +107,7 @@
     
     {{-- Paso 1 --}}
     <div class="paso">
-        <div class="paso-num {{ request()->routeIs('cliente.pago.envio') ? 'paso-activo' : 'paso-inactivo' }}">
+        <div class="paso-num {{ request()->routeIs('cliente.pasarela.envio') ? 'paso-activo' : 'paso-inactivo' }}">
             1
         </div>
         Envío
@@ -115,7 +115,7 @@
 
     {{-- Paso 2 --}}
     <div class="paso">
-        <div class="paso-num {{ request()->routeIs('cliente.pago.pago') ? 'paso-activo' : 'paso-inactivo' }}">
+        <div class="paso-num {{ request()->routeIs('cliente.pasarela.pago') ? 'paso-activo' : 'paso-inactivo' }}">
             2
         </div>
         Pago
@@ -123,7 +123,7 @@
 
     {{-- Paso 3 --}}
     <div class="paso">
-        <div class="paso-num {{ request()->routeIs('cliente.pago.confirmacion') ? 'paso-activo' : 'paso-inactivo' }}">
+        <div class="paso-num {{ request()->routeIs('cliente.pasarela.confirmacion') ? 'paso-activo' : 'paso-inactivo' }}">
             3
         </div>
         Confirmación

@@ -89,6 +89,9 @@ Route::prefix('cliente')->group(function () {
     Route::get('/pasarela/confirmacion', [PasarelaController::class, 'confirmacion'])
         ->name('cliente.pasarela.confirmacion');
 
+    Route::get('/nosotros', function () {return view('cliente.nosotros');})->name('cliente.nosotros');
+
+
 });
 
 

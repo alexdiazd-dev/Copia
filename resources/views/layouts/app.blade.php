@@ -181,7 +181,7 @@
             </div>
             <div class="d-flex justify-content-center gap-4 mt-3 nav-secondary">
                 <a href="{{ route('index') }}">Inicio</a>
-                <a href="{{ url('/inicio#nosotros') }}">Nosotros</a>
+                <a href="{{ route('cliente.nosotros') }}">Nosotros</a>
                 <a href="{{ route('cliente.catalogo') }}">Catalogo</a>
             </div>
             @endif
