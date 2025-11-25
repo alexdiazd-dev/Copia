@@ -47,47 +47,47 @@
         <style>
             /* Botón Ver Detalle */
             .btn-detalle {
-                background-color: #9f9fef;
-                color: #fff4f4;
+                background-color: #A89CF3;
+                color: #fff;
             }
             .btn-detalle:hover {
-                background-color: #9cccd2;
+                background-color: #8c7bd8;
             }
 
             /* Botón Editar */
             .btn-editar {
-                background-color: #F7ECE4;
+                background-color: #f0eaff;
                 color: #000;
             }
             .btn-editar:hover {
-                background-color: #bdd2e6;
+                background-color: #e2d8ff;
             }
 
             /* Botón Eliminar */
             .btn-eliminar {
-                background-color: #E87D99;
+                background-color: #b7a4f7;
                 color: #fff;
             }
             .btn-eliminar:hover {
-                background-color: #d96a88;
+                background-color: #9d8be8;
             }
 
             /* Botón Guardar / Actualizar */
             .btn-guardar {
-                background-color: #9f9fef;
+                background-color: #A89CF3;
                 color: #fff;
             }
             .btn-guardar:hover {
-                background-color: #8b8bdf;
+                background-color: #8c7bd8;
             }
 
             /* Botón Cancelar */
             .btn-cancelar {
-                background-color: #f2e6dc;
+                background-color: #f5f0ff;
                 color: #4b3c3a;
             }
             .btn-cancelar:hover {
-                background-color: #e6d3c4;
+                background-color: #e8ddff;
             }
 
             /* Botón Agregar */

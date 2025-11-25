@@ -2,65 +2,29 @@
 
 @section('titulo', "Inicio")
 
-@section('nav_bar')
-    <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
-        <div class="rounded-circle bg-light border text-center me-2" 
-            style="width:35px;height:35px;line-height:35px;">
-                D'N
-        </div>
-        <div class="lh-1">
-            D'Nokali <br>
-            <small class="text-muted mt-0" style="font-size: 0.8rem;">Repostería Premium</small>
-        </div>
-    </a>
-
-    <x-barra_busque />
-
-    <div class="ms-auto">
-        <a href="{{ route('login') }}" class="btn btn-lavanda rounded-pill px-4 text-white">
-            Iniciar sesión
-        </a>
-    </div>
-@endsection
+@push('styles')
+<style>
+    .edge-to-edge {
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+    }
+</style>
+@endpush
 
 @section('contenido')
-    <div class="container-fluid px-0">
-        <div id="homeCarousel" class="carousel slide w-100 overflow-hidden shadow-sm mb-5" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="row g-0 align-items-center" style="background:linear-gradient(120deg,#f7e8ff,#fdeedf);">
-                        <div class="col-md-6 p-5">
-                            <h2 class="fw-bold text-brown mb-3">Dulces momentos</h2>
-                            <p class="text-muted">Pasteles frescos, diseños únicos y sabores premium listos para tus celebraciones.</p>
-                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-lavanda text-white rounded-pill px-4 mt-2">Ver catálogo</a>
-                        </div>
-                        <div class="col-md-6">
-                            <img src="https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" style="object-fit:cover;height:320px;" alt="Pasteles">
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <div class="row g-0 align-items-center" style="background:linear-gradient(120deg,#fff3e0,#f1e8ff);">
-                        <div class="col-md-6 p-5">
-                            <h2 class="fw-bold text-brown mb-3">Personaliza tu pedido</h2>
-                            <p class="text-muted">Diseña tu pastel ideal junto a nuestros pasteleros.</p>
-                            <a href="{{ route('cliente.personalizados.nueva') }}" class="btn btn-lavanda text-white rounded-pill px-4 mt-2">Crear solicitud</a>
-                        </div>
-                        <div class="col-md-6">
-                            <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" style="object-fit:cover;height:320px;" alt="Personalizados">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
+    @php
+        $categoriaBodas = $categorias->firstWhere('nombre', 'Bodas');
+        $linkBodas = $categoriaBodas ? route('cliente.catalogo', ['categoria' => $categoriaBodas->id_categoria]) : route('cliente.catalogo');
+    @endphp
+    <div class="edge-to-edge px-0 mb-5">
+        <a href="{{ $linkBodas }}" class="d-block">
+            <img src="{{ asset('images/mi-gif-bodas.gif') }}" alt="Categoria Bodas" class="w-100" style="display:block;object-fit:cover;max-height:420px;">
+
+        </a>
     </div>
 
     <div class="container my-4">
@@ -94,7 +58,7 @@
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown">Catering</h5>
                             <p class="text-muted mb-3">Celebra cada momento con mesas dulces y tortas a medida.</p>
-                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-danger rounded-pill px-4">Coordina tu evento</a>
+                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Coordina tu evento</a>
                         </div>
                     </div>
                 </div>
@@ -106,7 +70,7 @@
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown">Pedidos Corporativos</h5>
                             <p class="text-muted mb-3">Sorprende a tu equipo con detalles personalizados para cada ocasión.</p>
-                            <a href="{{ route('cliente.personalizados.nueva') }}" class="btn btn-danger rounded-pill px-4">Coordina tu pedido</a>
+                            <a href="{{ route('cliente.personalizados.nueva') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Coordina tu pedido</a>
                         </div>
                     </div>
                 </div>

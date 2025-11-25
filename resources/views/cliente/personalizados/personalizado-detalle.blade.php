@@ -2,20 +2,6 @@
 
 @section('titulo', "Detalle de Personalización")
 
-@section('nav_bar')
-    <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
-        <div class="rounded-circle bg-light border text-center me-2" 
-             style="width:35px;height:35px;line-height:35px;">
-            D'N
-        </div>
-        <div class="lh-1">
-            D’Nokali <br>
-            <small class="text-muted mt-0" style="font-size: 0.8rem;">Portal Cliente</small>
-        </div>
-    </a>
-
-    <x-cerrar_sesion />
-@endsection
 
 @section('barra_navegacion')
     <x-nav-cliente active="personalizados" />
@@ -127,7 +113,7 @@
             <form method="POST" action="{{ route('cliente.personalizados.eliminar', $personalizado->id_personalizacion) }}">
                 @csrf
                 @method('DELETE')
-                <button class="btn btn-danger rounded-pill px-4"
+                <button class="btn btn-lavanda rounded-pill px-4 text-white"
                     onclick="return confirm('¿Seguro que deseas eliminar esta solicitud?')">
                     <i class="bi bi-trash me-2"></i> Eliminar
                 </button>
@@ -145,4 +131,3 @@
 </div>
 
 @endsection
-

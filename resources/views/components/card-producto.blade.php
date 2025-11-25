@@ -65,31 +65,31 @@
     @push('styles')
         <style>
             .btn-detalle {
-                background-color: #9f9fef;
-                color: #fff4f4;
+                background-color: #A89CF3;
+                color: #fff;
             }
             .btn-detalle:hover {
-                background-color: #8888f3ff;
+                background-color: #8c7bd8;
                 color: #fff;
             }
 
             /* Botón Editar */
             .btn-editar {
-                background-color: #F7ECE4;
+                background-color: #f0eaff;
                 color: #000;
             }
             .btn-editar:hover {
-                background-color: #f9e6d9ff;
+                background-color: #e2d8ff;
                 color: #000;
             }
 
             /* Botón Eliminar */
             .btn-eliminar {
-                background-color: #E87D99;
+                background-color: #b7a4f7;
                 color: #fff;
             }
             .btn-eliminar:hover {
-                background-color: #d96a88;
+                background-color: #9d8be8;
                 color: #fff;
             }
         </style>

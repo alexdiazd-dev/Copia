@@ -88,6 +88,7 @@
                     color="agregar"
                     size="md"
                     ruta="{{ route('cliente.pasarela.envio') }}"
+                    id="btnProcederPago"
                 />
             </div>
 
@@ -167,6 +168,9 @@
         const res = await fetch("/cliente/carrito/obtener");
         return await res.json();
     }
+
+    const checkoutUrl = "{{ route('cliente.pasarela.envio') }}";
+    const registroUrl = "{{ route('registro') }}";
 
 
     /* ============================================================
@@ -269,11 +273,6 @@
         const boton = e.target.closest(".btn-agregar-carrito");
         if (!boton) return;
 
-        if (window.appConfig && !window.appConfig.isAuth) {
-            window.location.href = window.appConfig.loginUrl;
-            return;
-        }
-
         const id = boton.dataset.id;
 
         const data = await postData(`/cliente/carrito/agregar/${id}`);
@@ -285,6 +284,23 @@
             mostrarModalAgregado(data.carrito[id]);
         }
     });
+
+
+    /* ============================================================
+        PROCESAR PAGO: REQUIERE REGISTRO
+    ============================================================ */
+    const btnProcederPago = document.getElementById("btnProcederPago");
+    if (btnProcederPago) {
+        btnProcederPago.addEventListener("click", (e) => {
+            e.preventDefault();
+            const isAuth = window.appConfig?.isAuth;
+            if (!isAuth) {
+                window.location.href = registroUrl;
+                return;
+            }
+            window.location.href = checkoutUrl;
+        });
+    }
 
 
     /* ============================================================

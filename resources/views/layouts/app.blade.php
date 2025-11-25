@@ -22,6 +22,7 @@
             --marron: #4b3c3a;
             --gris-fondo: #f6f7fb;
             --gris-borde: #ececf3;
+            --header-light: #f5f5f7;
         }
 
         html, body {
@@ -29,7 +30,7 @@
         }
 
         body {
-            background: radial-gradient(circle at 20% 20%, #fff3ea, #fcefe6 35%, #f8f2ff 80%);
+            background: #ffffff;
             color: #4c4444ff;
             font-family: 'Poppins', sans-serif;
             min-height: 100vh;
@@ -47,10 +48,10 @@
             display: none;
         }
 
-        header {
-            background: linear-gradient(90deg, rgba(255,255,255,0.9), #fff);
-            border-bottom: 1px solid #eee;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        header.main-header {
+            background: linear-gradient(180deg, #f7f7f9, #ededf1);
+            border-bottom: 1px solid #e7e7ef;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.08);
         }
         .text-brown {
             color: #4b3c3a;
@@ -77,6 +78,35 @@
 
         .pill {
             border-radius: 999px;
+        }
+
+        .brand-title {
+            color: #6c5ce7;
+            font-size: 1.05rem;
+        }
+
+        .search-pill {
+            border-radius: 999px;
+            background: #f1f3f6;
+            border: 1px solid #dcdfe6;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+            height: 42px;
+        }
+
+        .nav-secondary {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-secondary a {
+            color: #2c2c2c;
+            text-decoration: none;
+            padding: 0.35rem 0.6rem;
+        }
+
+        .nav-secondary a:hover {
+            color: #6c5ce7;
+            text-decoration: none;
         }
 
         /* --- Layout Admin estilo dashboard --- */
@@ -127,23 +157,34 @@
 <body>
 
     <!-- Encabezado -->
-    <header>
-        <nav class="navbar navbar-expand-lg px-4">
-        @hasSection('nav_bar')
-            @yield('nav_bar')
-        @else
-                        <a class="navbar-brand d-flex align-items-center" href="{{ route('index') }}">
-                <div class="me-2 rounded-3 overflow-hidden" style="width:40px;height:40px;">
-                    <!-- Aca agrega tu imagen -->
-                    <img src="C:\Users\Harry\Desktop\proyecto_dnokali\recursos" alt="Logo" style="width:100%;height:100%;object-fit:cover;border:1px solid #eee;">
+    <header class="main-header">
+        <div class="container-fluid px-4 py-3">
+            @hasSection('nav_bar')
+                @yield('nav_bar')
+            @else
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <a class="brand-title fw-semibold text-decoration-none" href="{{ route('index') }}">Pasteleria D'Nokali</a>
+
+                <form class="d-flex flex-grow-1" role="search">
+                    <input class="form-control search-pill w-100" type="search" placeholder="Buscar productos..." aria-label="Buscar">
+                </form>
+
+                <div class="d-flex align-items-center gap-3 text-secondary small">
+                    <a href="{{ route('login') }}" class="d-flex align-items-center gap-1 text-secondary text-decoration-none">
+                        <i class="bi bi-person"></i><span>Cuenta</span>
+                    </a>
+                    <a href="{{ route('cliente.catalogo') }}" class="text-secondary text-decoration-none fs-5">
+                        <i class="bi bi-cart3"></i>
+                    </a>
                 </div>
-                <div class="lh-1">
-                    D'Nokali <br>
-                    <small class="text-muted mt-0" style="font-size: 0.8rem;">Reposteria Premium</small>
-                </div>
-            </a>
-        @endif
-    </nav>
+            </div>
+            <div class="d-flex justify-content-center gap-4 mt-3 nav-secondary">
+                <a href="{{ route('index') }}">Inicio</a>
+                <a href="{{ url('/inicio#nosotros') }}">Nosotros</a>
+                <a href="{{ route('cliente.catalogo') }}">Catalogo</a>
+            </div>
+            @endif
+        </div>
     </header>
 
     <!-- Contenido dinámico -->
