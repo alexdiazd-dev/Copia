@@ -128,7 +128,7 @@
                                         {{ $pers->ocasion ? $pers->ocasion : 'Solicitud personalizada' }}
                                     </div>
                                     <small class="text-muted">
-                                        {{ $pers->fecha_solicitud->format('d/m/Y H:i') }}
+                                        {{ $pers->fecha_solicitud ? \Carbon\Carbon::parse($pers->fecha_solicitud)->format('d/m/Y H:i') : 'Sin fecha' }}
                                     </small>
                                 </div>
 

@@ -250,7 +250,9 @@
 
     function mostrarModalAgregado(item) {
         if (!modalInstance) return;
-        modalCarritoImg.src = item?.imagen_url || item?.imagen || "";
+        const imagen = item?.imagen_url 
+            || (item?.imagen ? `${window.location.origin}/storage/${item.imagen}` : "");
+        modalCarritoImg.src = imagen;
         modalCarritoNombre.textContent = item?.nombre || "Producto";
         const precioNum = Number(item?.precio ?? 0);
         modalCarritoPrecio.textContent = "S/ " + precioNum.toFixed(2);
@@ -266,6 +268,11 @@
 
         const boton = e.target.closest(".btn-agregar-carrito");
         if (!boton) return;
+
+        if (window.appConfig && !window.appConfig.isAuth) {
+            window.location.href = window.appConfig.loginUrl;
+            return;
+        }
 
         const id = boton.dataset.id;
 

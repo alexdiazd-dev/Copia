@@ -232,6 +232,13 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script>
+        window.appConfig = {
+            isAuth: {{ session()->has('usuario_id') ? 'true' : 'false' }},
+            loginUrl: "{{ route('login') }}"
+        };
+    </script>
+
     {{-- Modal Detalle de Producto (reutilizable) --}}
     <div class="modal fade" id="productoDetalleModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">

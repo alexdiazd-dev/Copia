@@ -123,10 +123,9 @@ class ClienteController extends Controller
             'tamano' => 'required|string|max:50',
             'sabor' => 'required|string|max:50',
             'ocasion' => 'nullable|string|max:50',
-            'porciones' => 'required|integer|min:1',
             'imagen_referencia' => 'nullable|image|mimes:jpg,png,jpeg|max:4096',
             'notas_adicionales' => 'nullable|string|max:500'
-    ]);
+        ]);
 
         // Subida de imagen (si el cliente envía una)
         $rutaImagen = null;
@@ -142,7 +141,7 @@ class ClienteController extends Controller
             'tamano' => $request->tamano,
             'sabor' => $request->sabor,
             'ocasion' => $request->ocasion,
-            'porciones' => $request->porciones,
+            'porciones' => 0,
             'imagen_referencia' => $rutaImagen,
             'notas_adicionales' => $request->notas_adicionales,
             'costo_estimado' => null, // El admin lo define luego
@@ -151,7 +150,7 @@ class ClienteController extends Controller
 
         return redirect()
             ->route('cliente.personalizados')
-            ->with('success', 'Tu solicitud fue enviada correctamente.');
+            ->with('success', 'Pedido a espera de confirmación');
     }
 
     public function detallesPersonalizado($id)
@@ -186,10 +185,15 @@ class ClienteController extends Controller
             'descripcion' => 'required|string|max:500',
             'tamano' => 'required|string|max:50',
             'sabor' => 'required|string|max:50',
-            'porciones' => 'required|integer|min:1',
-        ]);
+            ]);
 
-        $personalizado->update($request->all());
+        $personalizado->update([
+            'descripcion' => $request->descripcion,
+            'tamano' => $request->tamano,
+            'sabor' => $request->sabor,
+            'ocasion' => $request->ocasion ?? $personalizado->ocasion,
+            'notas_adicionales' => $request->notas_adicionales ?? $personalizado->notas_adicionales,
+        ]);
 
         return redirect()->route('cliente.personalizados.detalles', $id)
             ->with('success', 'Solicitud actualizada correctamente.');
@@ -211,4 +215,6 @@ class ClienteController extends Controller
             ->with('success', 'Solicitud eliminada correctamente.');
     }
 }
+
+
 

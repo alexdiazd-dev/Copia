@@ -44,12 +44,8 @@
 
         <hr class="my-4">
 
-        {{-- =============================
-            🔹 FORMULARIO: ACTUALIZAR ESTADO
-        ============================== --}}
         <form method="POST" action="{{ route('admin.personalizados.estado', $personalizado->id_personalizacion) }}">
             @csrf
-            @method('PUT')
 
             <label class="fw-semibold">Estado:</label>
             <select name="estado" class="form-select rounded-pill w-50 mb-3">
@@ -72,7 +68,6 @@
         ============================== --}}
         <form method="POST" action="{{ route('admin.personalizados.costo', $personalizado->id_personalizacion) }}">
             @csrf
-            @method('PUT')
 
             <label class="fw-semibold">Costo estimado (S/):</label>
             <input type="number" step="0.1" name="costo_estimado" 
@@ -88,4 +83,3 @@
 
 </div>
 @endsection
-

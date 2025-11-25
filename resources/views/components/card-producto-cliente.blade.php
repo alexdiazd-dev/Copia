@@ -8,7 +8,7 @@
     'categoria' => 'Repostería'
 ])
 
-<div class="card shadow-sm border-0 rounded-4 overflow-hidden product-card h-100 d-flex flex-column">
+<div {{ $attributes->merge(['class' => 'card shadow-sm border-0 rounded-4 overflow-hidden product-card h-100 d-flex flex-column w-100']) }}>
     <div class="position-relative">
         <img 
             src="{{ asset('storage/' . $imagen) }}" 
@@ -42,7 +42,7 @@
             data-nombre="{{ $nombre }}"
             data-descripcion="{{ $descripcion }}"
             data-precio="{{ $precio }}"
-            data-imagen="{{ $imagen }}"
+            data-imagen="{{ asset('storage/' . $imagen) }}"
             data-categoria="{{ $categoria }}"
             data-ver="{{ $ver }}"
         >
