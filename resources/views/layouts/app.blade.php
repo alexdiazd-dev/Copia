@@ -170,7 +170,8 @@
                 </form>
 
                 <div class="d-flex align-items-center gap-3 text-secondary small">
-                    <a href="{{ route('login') }}" class="d-flex align-items-center gap-1 text-secondary text-decoration-none">
+                    @php($currentUrl = request()->fullUrl())
+                    <a href="{{ route('login') }}?back={{ urlencode($currentUrl) }}" class="d-flex align-items-center gap-1 text-secondary text-decoration-none">
                         <i class="bi bi-person"></i><span>Cuenta</span>
                     </a>
                     <button type="button" id="btnCarrito" class="btn btn-light border rounded-circle position-relative d-flex align-items-center justify-content-center" style="width:40px;height:40px;">

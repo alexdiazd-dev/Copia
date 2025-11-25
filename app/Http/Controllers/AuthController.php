@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use App\Models\Usuario;
 
 class AuthController extends Controller
@@ -35,8 +36,27 @@ class AuthController extends Controller
         return redirect()->route('login')->with('success', 'Cuenta creada correctamente. Ahora puedes iniciar sesión.');
     }
 
-    public function showLogin()
+    public function showLogin(Request $request)
     {
+        // Solo registrar URL previa si el usuario no está autenticado
+        if (!session()->has('usuario_id')) {
+            $back = $request->query('back');
+
+            // Si viene codificada (urlencode) la dejamos tal cual; validamos que no sea la misma página de login
+            if ($back) {
+                $decoded = urldecode($back);
+                // Evitar almacenar la página de login o rutas potencialmente vacías
+                if ($decoded && !str_contains($decoded, '/login')) {
+                    session(['return_to' => $decoded]);
+                }
+            } else {
+                // Fallback: usar la URL previa del navegador si es distinta del login
+                $prev = url()->previous();
+                if ($prev && !str_contains($prev, '/login')) {
+                    session(['return_to' => $prev]);
+                }
+            }
+        }
         return view('login');
     }
 
@@ -58,12 +78,28 @@ class AuthController extends Controller
                 'rol' => $usuario->id_rol
             ]);
 
-            // Redirección según rol
+            // Redirección según rol y URL almacenada
             if ($usuario->id_rol == 1) {
+                // Administrador siempre al panel
                 return redirect()->route('admin.productos')->with('success', 'Bienvenido administrador.');
-            } else {
-                return redirect()->route('cliente.catalogo')->with('success', 'Bienvenido a D’Nokali.');
             }
+
+            // Cliente: intentar volver a la URL almacenada
+            $returnTo = session('return_to');
+            session()->forget('return_to');
+
+            // Validar que la URL de retorno no sea login ni vacía
+            if ($returnTo && !str_contains($returnTo, '/login')) {
+                // Permitir sólo rutas internas (mismo host) o paths relativos
+                $host = $request->getSchemeAndHttpHost();
+                $isSameHost = Str::startsWith($returnTo, $host);
+                $isRelative = Str::startsWith($returnTo, '/');
+                if ($isSameHost || $isRelative) {
+                    return redirect()->to($returnTo)->with('success', 'Bienvenido de nuevo.');
+                }
+            }
+            // Fallback catálogo
+            return redirect()->route('cliente.catalogo')->with('success', 'Bienvenido a D’Nokali.');
         }
 
         return back()->withErrors(['correo' => 'Credenciales incorrectas'])->withInput();
