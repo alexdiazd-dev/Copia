@@ -1,124 +1,136 @@
 @extends('layouts.cliente')
 
-@section('franja')
-    <x-franja 
-        titulo="Completa Tu Pedido"
-        subtitulo="Ingresa la información de entrega"
-    />
-@endsection
-
 @section('contenido')
+    <x-franja titulo="Completa Tu Pedido" subtitulo="Ingresa la información de entrega" />
 
-<div class="container py-4">
+<div class="card-pasarela">
 
-    <div class="row g-4">
+    <h4 class="fw-bold text-brown mb-3">Datos de Envío</h4>
+    <p class="text-muted mb-4">Ingresa la información necesaria para procesar tu entrega</p>
 
-        {{-- ===============================================
-             COLUMNA IZQUIERDA – FORMULARIO
-        =============================================== --}}
-        <div class="col-lg-7">
+    {{-- IMPORTANTE: ahora es POST y apunta a guardarEnvio --}}
+    <form action="{{ route('cliente.pasarela.envio.guardar') }}" method="POST">
+        @csrf
 
-            <h4 class="pasarela-section-title mb-1">Datos de Envío</h4>
-            <p class="pasarela-section-sub mb-4">Ingresa la información necesaria para procesar tu entrega</p>
+        {{-- Nombre --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Nombres</label>
 
-            <form id="form-envio" action="{{ route('cliente.pasarela.envio.guardar') }}" method="POST" class="pasarela-form mb-0">
-                @csrf
-
-                <div class="mb-3">
-                    <input type="text"
-                        name="nombre"
-                        placeholder="Nombres"
-                        value="{{ session('nombre') }}"
-                        required
-                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}"
-                        title="Solo letras y espacios, mínimo 2 caracteres.">
-                </div>
-
-                <div class="mb-3">
-                    <input type="text"
-                        name="apellido"
-                        placeholder="Apellidos"
-                        value="{{ session('apellido') }}"
-                        required
-                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}"
-                        title="Solo letras y espacios, mínimo 2 caracteres.">
-                </div>
-
-                <div class="mb-3">
-                    <input type="email"
-                        name="correo"
-                        placeholder="Correo electrónico"
-                        value="{{ session('correo') }}"
-                        required
-                        autocomplete="email"
-                        title="Ingresa un correo válido.">
-                </div>
-
-                <div class="mb-3">
-                    <input type="text"
-                        name="telefono"
-                        placeholder="Teléfono"
-                        value="{{ session('telefono') }}"
-                        required
-                        pattern="[0-9]{9}"
-                        maxlength="9"
-                        inputmode="numeric"
-                        title="Debe contener exactamente 9 números.">
-                </div>
-
-                <div class="mb-3">
-                    <input type="text"
-                        name="direccion"
-                        placeholder="Dirección"
-                        required
-                        minlength="5"
-                        maxlength="100"
-                        title="Ingresa una dirección válida.">
-                </div>
-
-                <div class="mb-3">
-                    <input type="text"
-                        name="ciudad"
-                        placeholder="Ciudad"
-                        required
-                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}"
-                        title="Solo letras y espacios.">
-                </div>
-
-                <div class="mb-3">
-                    <input type="text"
-                        name="departamento"
-                        placeholder="Departamento"
-                        required
-                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}"
-                        title="Solo letras y espacios.">
-                </div>
-
-                <div class="mb-4">
-                    <textarea name="notas"
-                        placeholder="Notas de entrega (opcional)"
-                        rows="2"
-                        maxlength="200"
-                        title="Máximo 200 caracteres."></textarea>
-                </div>
-
-
-            </form>
-
+            <input type="text"
+                   name="nombre"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   value="{{ session('nombre') }}"
+                   required
+                   pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+                   title="Solo se permiten letras"
+                   placeholder="Ej. Ana">
         </div>
 
+        {{-- Apellido --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Apellidos</label>
 
-
-        {{-- ===============================================
-             COLUMNA DERECHA – RESUMEN DEL PEDIDO
-        =============================================== --}}
-        <div class="col-lg-5">
-            <x-resumen-pedido :carrito="$carrito" :total="$total" />
+            <input type="text"
+                   name="apellido"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   value="{{ session('apellido') }}"
+                   required
+                   pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+                   title="Solo se permiten letras"
+                   placeholder="Ej. López">
         </div>
 
-    </div>
+        {{-- Email --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Email</label>
 
+            <input type="email"
+                   name="correo"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   value="{{ session('correo') }}"
+                   required
+                   placeholder="ejemplo@correo.com">
+        </div>
 
+        {{-- Teléfono --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Teléfono</label>
+
+            <input type="text"
+                   name="telefono"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   value="{{ session('telefono') }}"
+                   required
+                   pattern="[0-9]{9}"
+                   maxlength="9"
+                   title="Debe contener 9 dígitos numéricos"
+                   placeholder="Ej. 987654321">
+        </div>
+
+        {{-- Dirección --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Dirección</label>
+
+            <input type="text"
+                   name="direccion"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   required
+                   placeholder="Ej. Av. Siempre Viva 742">
+        </div>
+
+        {{-- Ciudad --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Ciudad</label>
+
+            <input type="text"
+                   name="ciudad"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   required
+                   pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+                   title="Solo se permiten letras"
+                   placeholder="Ej. Lima">
+        </div>
+
+        {{-- Departamento --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Departamento</label>
+
+            <input type="text"
+                   name="departamento"
+                   class="form-control rounded-4 border-0"
+                   style="background-color:#F7ECE4;"
+                   required
+                   pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+                   title="Solo se permiten letras"
+                   placeholder="Ej. Lima">
+        </div>
+
+        {{-- Notas --}}
+        <div class="mb-3">
+            <label class="form-label fw-semibold" style="color:#4b2307;">Notas de entrega (Opcional)</label>
+
+            <textarea name="notas"
+                      class="form-control rounded-4 border-0"
+                      style="background-color:#F7ECE4;"
+                      rows="2"
+                      placeholder="Ej. Tocar el timbre, dejar con el portero..."></textarea>
+        </div>
+
+        {{-- Botón continuar --}}
+        <div class="mt-4 text-end">
+            <button class="btn btn-lg text-white rounded-pill px-4"
+                    style="background-color:#A89CF3;">
+                Continuar a método de pago
+            </button>
+        </div>
+
+    </form>
 
 </div>
 

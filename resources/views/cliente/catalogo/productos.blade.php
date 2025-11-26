@@ -7,15 +7,8 @@
     <x-nav-cliente active="catalogo" />
 @endsection
 
-@section('franja')
-    <x-franja 
-        titulo="Explora Nuestros Sabores"
-        subtitulo="Explora todos nuestros productos"
-    />
-@endsection
-
 @section('contenido')
-    
+    <x-franja titulo="Explora Nuestros Sabores" subtitulo="Explora todos nuestros productos" />
 <div class="container my-4">
     <div class="catalogo-header mb-4">
         <h3 class="fw-semibold text-brown d-flex align-items-center">

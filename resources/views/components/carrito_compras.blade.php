@@ -53,10 +53,6 @@
         z-index: 9999;
         padding: 1.5rem;
         font-family: 'Poppins', sans-serif;
-
-        display: flex;
-        flex-direction: column;
-
     "
 >
     {{-- ENCABEZADO --}}
@@ -74,16 +70,19 @@
 
     <hr>
 
-    {{-- CONTENEDOR PRINCIPAL DEL CARRITO (SCROLL) --}}
-<div id="carritoContenido" class="mt-3" style="flex: 1; overflow-y: auto;">
+    {{-- CONTENEDOR PRINCIPAL DEL CARRITO --}}
+    <div id="carritoContenido" class="mt-3">
 
-    {{-- ESTADO VACÍO --}}
-    <div id="carritoVacio" class="text-center text-muted" style="display: block;">
-        <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png"
-             width="90"
-             class="mb-3 opacity-75">
-        <h6 class="fw-semibold text-brown">Tu carrito está vacío</h6>
-        <p class="text-muted small">Agrega productos desde el catálogo</p>
+        {{-- --- ESTADO VACÍO (solo visible cuando no hay productos) --- --}}
+        <div id="carritoVacio" class="text-center text-muted" style="display: block;">
+            <img 
+                src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png"
+                {{-- src="{{ asset('imagenes/denokali.png') }}" --}}
+                width="90"
+                class="mb-3 opacity-75"
+            >
+            <h6 class="fw-semibold text-brown">Tu carrito está vacío</h6>
+            <p class="text-muted small">Agrega productos desde el catálogo</p>
 
             <x-button 
                 texto="Ver Catálogo"
@@ -134,53 +133,7 @@
             </div>
 
         </div>
-        <x-button 
-            texto="Ver Catálogo"
-            color="agregar"
-            size="md"
-            ruta="{{ route('cliente.catalogo') }}"
-            extraClasses="mt-2"
-        />
     </div>
-
-    {{-- ESTADO CON PRODUCTOS --}}
-    <div id="carritoConProductos" style="display: none;">
-        <div id="listaProductosCarrito" class="mb-4"></div>
-    </div>
-
-</div>
-
-{{-- FOOTER FIJO AL FINAL --}}
-<div id="carritoFooter" style="
-    border-top: 1px solid #e0d8d3;
-    padding-top: 12px;
-    padding-bottom: 10px;
-">
-    <div class="d-flex justify-content-between mb-3">
-        <span class="fw-semibold text-brown">Total</span>
-        <span id="carritoTotal" class="fw-bold" style="color:#4b3c3a;">S/ 0.00</span>
-    </div>
-
-    <div class="d-flex flex-column gap-2">
-        <x-button 
-            texto="Vaciar Carrito"
-            color="cancelar"
-            size="md"
-            type="button"
-            id="vaciarCarritoBtn"
-        />
-
-        <x-button 
-            texto="Proceder al Pago"
-            color="agregar"
-            size="md"
-            ruta="{{ route('cliente.pasarela.envio') }}"
-            id="btnProcederPago"
-        />
-    </div>
-
-</div>
-
 </div>
 
 {{-- Modal: producto agregado --}}

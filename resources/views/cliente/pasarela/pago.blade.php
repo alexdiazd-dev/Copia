@@ -1,14 +1,9 @@
 @extends('layouts.cliente')
 
 @section('titulo', 'Finalizar compra')
-@section('franja')
-    <x-franja 
-        titulo="Completa Tu Pedido"
-        subtitulo="Selecciona la forma de pago que prefieras"
-    />
-@endsection
 
 @section('contenido')
+    <x-franja titulo="Completa Tu Pedido" subtitulo="Selecciona la forma de pago que prefieras" />
 
     <form action="{{ route('cliente.pasarela.pago.guardar') }}" method="POST">
         @csrf
