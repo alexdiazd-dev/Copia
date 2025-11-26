@@ -18,7 +18,7 @@
         <div class="card-body text-center py-4">
             {{-- TÍTULO SEGÚN MÉTODO --}}
             @if($metodo === 'Tarjeta')
-                <h4 class="fw-bold text-brown mb-2">¡Pago realizado con Éxito!</h4>
+                <h4 class="fw-bold text-brown mb-2">!Pago realizado con Éxito!</h4>
                 <p class="text-muted mb-0">Tu pago fue procesado correctamente. Estamos preparando tu pedido.</p>
             @elseif($metodo === 'Yape' || $metodo === 'Plin')
                 <h4 class="fw-bold text-brown mb-2">¡Pedido registrado!</h4>
