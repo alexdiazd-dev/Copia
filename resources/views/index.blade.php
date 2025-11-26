@@ -84,9 +84,9 @@
             @foreach($categorias->take(3) as $cat)
             @php
                 $categoryImages = [
-                    'Tortas' => 'imagenes/categorias/tortas.jpg',
-                    'Cupcakes' => 'imagenes/categorias/cupcakes.jpg',
-                    'Galletas' => 'imagenes/categorias/galletas.jpg',
+                    'Tortas' => 'imagenes/tortas_filtro.jpg',
+                    'Cupcakes' => 'imagenes/cupcakes_filtro.jpg',
+                    'Galletas' => 'imagenes/galletas_filtro.jpg',
                 ];
                 $imgSrc = $categoryImages[$cat->nombre] ?? 'imagenes/categorias/default.jpg';
             @endphp
@@ -126,7 +126,7 @@
                             <img src="https://images.unsplash.com/photo-1541976844346-f18aeac57e04?auto=format&fit=crop&w=1200&q=80" class="w-100 h-100" style="object-fit:cover;" alt="Corporativos">
                         </div>
                         <div class="card-body">
-                            <h5 class="fw-semibold text-brown">Pedidos Corporativos</h5>
+                            <h5 class="fw-semibold text-brown">Pedidos Personalizados</h5>
                             <p class="text-muted mb-3">Sorprende a tu equipo con detalles personalizados para cada ocasión.</p>
                             <a href="{{ route('cliente.personalizados.nueva') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Coordina tu pedido</a>
                         </div>
