@@ -204,7 +204,7 @@ class AdminController extends Controller
         $estado = $request->get('estado');
         $pago   = $request->get('pago');
 
-        $query = Pedido::with('usuario');
+        $query = Pedido::with(['usuario', 'pago']);
 
         // FILTRO DE ESTADO
         if ($estado && $estado !== 'Todos') {
@@ -213,8 +213,11 @@ class AdminController extends Controller
 
         // FILTRO DE PAGO (si más adelante agregas el campo pago)
         if ($pago && $pago !== 'Todos') {
-            $query->where('pago', $pago);
-        }
+            $query->whereHas('pago', function ($q) use ($pago) {
+            $q->where('metodo_pago', $pago);
+        });
+}
+
 
         $pedidos = $query->orderBy('id_pedido', 'DESC')->get();
 
