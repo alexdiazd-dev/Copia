@@ -1,7 +1,7 @@
 <header class="main-header">
     <div class="container-fluid px-4 py-3">
 
-        <!-- FILA SUPERIOR: LOGO + BUSCADOR + CUENTA + CARRITO -->
+        <!-- FILA SUPERIOR -->
         <div class="d-flex align-items-center gap-3 flex-wrap">
 
             <!-- Logo -->
@@ -17,20 +17,40 @@
                        aria-label="Buscar">
             </form>
 
-            <!-- Área de usuario + carrito -->
+            <!-- Usuario + Carrito -->
             <div class="d-flex align-items-center gap-3 text-secondary small">
 
                 @php($currentUrl = request()->fullUrl())
 
-                {{-- Si está logeado, mostrar nombre --}}
-                @if(auth()->check())
-                    <span class="d-flex align-items-center gap-1 text-secondary">
-                        <i class="bi bi-person-fill"></i>
-                        {{ explode(' ', auth()->user()->nombres)[0] }}
-                        {{ explode(' ', auth()->user()->apellidos)[0] }}
-                    </span>
+                {{-- ================================
+                     USUARIO LOGEADO (rol = 2)
+                ================================= --}}
+                @if(session('usuario_id') && session('rol') == 2)
 
-                {{-- Si NO está logeado, mostrar "Cuenta" --}}
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center gap-1 text-secondary text-decoration-none dropdown-toggle"
+                           role="button" data-bs-toggle="dropdown">
+
+                            <i class="bi bi-person-fill"></i>
+                            <span>{{ session('nombre') }} {{ session('apellido') }}</span>
+
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}" class="m-0">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Salir
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+
+                {{-- ================================
+                     USUARIO NO LOGEADO
+                ================================= --}}
                 @else
                     <a href="{{ route('login') }}?back={{ urlencode($currentUrl) }}"
                        class="d-flex align-items-center gap-1 text-secondary text-decoration-none">
@@ -46,7 +66,6 @@
                         style="width:40px;height:40px;">
                     <i class="bi bi-cart3 fs-6 text-secondary"></i>
 
-                    <!-- Contador del carrito -->
                     <span id="carritoContadorHeader"
                           class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                           style="font-size:0.65rem; display:none;">
@@ -57,7 +76,7 @@
             </div>
         </div>
 
-        <!-- FILA INFERIOR: Navegación -->
+        <!-- NAV -->
         <div class="d-flex justify-content-center gap-4 mt-3 nav-secondary">
             <a href="{{ route('index') }}">Inicio</a>
             <a href="{{ route('cliente.nosotros') }}">Nosotros</a>

@@ -45,6 +45,10 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     @stack('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ho+k8DoV5r/PKf0us9rbAiSlzZlZTa3YL6hFLaeL5MIbkAvPPQgPN002SkkKQ0YO"
+        crossorigin="anonymous"></script>
+
 
 </body>
 </html>

@@ -370,6 +370,25 @@
 
 
     /* ============================================================
+        VALIDACIÓN BOTÓN PROCEDER AL PAGO
+    ============================================================ */
+
+    const btnProcederPago = document.getElementById('btnProcederPago');
+    if (btnProcederPago) {
+        btnProcederPago.addEventListener('click', function(e) {
+            const isAuth = {{ session()->has('usuario_id') ? 'true' : 'false' }};
+            
+            if (!isAuth) {
+                e.preventDefault();
+                const currentUrl = window.location.href;
+                const loginUrlWithBack = "{{ route('login') }}?back=" + encodeURIComponent("{{ route('cliente.pasarela.envio') }}");
+                window.location.href = loginUrlWithBack;
+            }
+        });
+    }
+
+
+    /* ============================================================
         AGREGAR AL CARRITO (delegación)
     ============================================================ */
 
