@@ -2,11 +2,11 @@
 
 @section('titulo', 'Nosotros — Pastelería D’Nokali')
 
-
+@section('franja')
+    <x-franja titulo="Pasión por lo Dulce" subtitulo="Conoce más sobre D’Nokali" />
+@endsection
 
 @section('contenido')
-    <x-franja titulo="Pasión por lo Dulce" subtitulo="Conoce más sobre D’Nokali" />
-
 
 <div class="container my-5">
 
