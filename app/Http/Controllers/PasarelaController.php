@@ -45,10 +45,15 @@ class PasarelaController extends Controller
         // Renderizar el paso de pago con el total actual
         $carrito = session('carrito', []);
         $total = 0;
+        $subtotal = 0;
+        $envio = 'Delivery';
+        $usuarioNombre = session('nombre');
+        $usuarioCorreo = session('correo');
         foreach ($carrito as $item) {
             $total += $item['precio'] * $item['cantidad'];
+            $subtotal += $item['precio'] * $item['cantidad'];
         }
-        return view('cliente.pasarela.pago', compact('total'));
+        return view('cliente.pasarela.pago', compact('carrito', 'total', 'subtotal', 'envio', 'usuarioNombre', 'usuarioCorreo'));
     }
 
     /* ============================================================
@@ -101,8 +106,12 @@ class PasarelaController extends Controller
     ============================================================ */
     public function confirmacion()
     {
-        if (!session()->has('envio') || !session()->has('metodo_pago')) {
-            return redirect()->route('cliente.pasarela.envio');
+        // Si no se pasó por el formulario de envío, inicializar datos mínimos para no regresar al paso anterior
+        if (!session()->has('envio')) {
+            session(['envio' => ['tipo' => 'delivery']]);
+        }
+        if (!session()->has('metodo_pago')) {
+            return redirect()->route('cliente.pasarela.pago');
         }
 
         $carrito = session('carrito', []);
