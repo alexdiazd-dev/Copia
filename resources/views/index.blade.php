@@ -26,17 +26,56 @@
         $linkBodas = $categoriaBodas ? route('cliente.catalogo', ['categoria' => $categoriaBodas->id_categoria]) : route('cliente.catalogo');
     @endphp
     <div class="edge-to-edge px-0 mb-5">
-        <a href="{{ $linkBodas }}" class="d-block">
-            <img 
-                src="{{ asset('imagenes/boda-carrusel.png') }}" 
-                alt="Categoria Bodas" 
-                class="w-100" 
-                style="display:block;object-fit:contain;width:100%;height:auto;max-height:80vh;" 
-                loading="lazy" 
-                decoding="async" 
-                fetchpriority="low">
-
-        </a>
+        <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <a href="{{ $linkBodas }}" class="d-block">
+                        <img 
+                            src="{{ asset('imagenes/boda-carrusel.png') }}" 
+                            alt="Categoria Bodas" 
+                            class="w-100" 
+                            style="display:block;object-fit:cover;width:100%;height:70vh;" 
+                            loading="lazy" 
+                            decoding="async">
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="{{ route('cliente.catalogo') }}" class="d-block">
+                        <img 
+                            src="{{ asset('imagenes/carrusel-2.jpg') }}" 
+                            alt="Catálogo" 
+                            class="w-100" 
+                            style="display:block;object-fit:cover;width:100%;height:70vh;" 
+                            loading="lazy" 
+                            decoding="async">
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="{{ route('cliente.personalizados.nueva') }}" class="d-block">
+                        <img 
+                            src="{{ asset('imagenes/carrusel-3.jpg') }}" 
+                            alt="Personalizados" 
+                            class="w-100" 
+                            style="display:block;object-fit:cover;width:100%;height:70vh;" 
+                            loading="lazy" 
+                            decoding="async">
+                    </a>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
     </div>
 
     <div class="container my-4">

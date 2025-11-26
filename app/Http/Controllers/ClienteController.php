@@ -231,6 +231,7 @@ class ClienteController extends Controller
             'descripcion' => 'required|string|max:500',
             'tamano' => 'required|string|max:50',
             'sabor' => 'required|string|max:50',
+            'imagen_referencia' => 'nullable|image|mimes:jpg,png,jpeg|max:4096',
             ]);
 
         $personalizado->update([
@@ -240,6 +241,13 @@ class ClienteController extends Controller
             'ocasion' => $request->ocasion ?? $personalizado->ocasion,
             'notas_adicionales' => $request->notas_adicionales ?? $personalizado->notas_adicionales,
         ]);
+
+        if ($request->hasFile('imagen_referencia')) {
+            $rutaImagen = $request->file('imagen_referencia')->store('personalizados', 'public');
+            $personalizado->update([
+                'imagen_referencia' => $rutaImagen
+            ]);
+        }
 
         return redirect()->route('cliente.personalizados.detalles', $id)
             ->with('success', 'Solicitud actualizada correctamente.');
@@ -261,6 +269,5 @@ class ClienteController extends Controller
             ->with('success', 'Solicitud eliminada correctamente.');
     }
 }
-
 
 
