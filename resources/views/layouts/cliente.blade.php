@@ -49,6 +49,11 @@
         integrity="sha384-ho+k8DoV5r/PKf0us9rbAiSlzZlZTa3YL6hFLaeL5MIbkAvPPQgPN002SkkKQ0YO"
         crossorigin="anonymous"></script>
 
+<style>
+    main {
+        padding-top: 10px;
+    }
+</style>
 
 </body>
 </html>

@@ -7,6 +7,7 @@
 @endsection
 
 @section('contenido')
+    <x-franja titulo="Diseña tu Postre Ideal" subtitulo="Creamos tu dulce a medida" />
 <div class="container my-4">
 
     <!-- Encabezado -->

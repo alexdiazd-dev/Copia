@@ -1,6 +1,7 @@
 @extends('layouts.cliente')
 
 @section('contenido')
+    <x-franja titulo="Completa Tu Pedido" subtitulo="Ingresa la información de entrega" />
 
 <div class="card-pasarela">
 

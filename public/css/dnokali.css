@@ -43,10 +43,15 @@ body.admin-mode header {
    HEADER PRINCIPAL (CLIENTE)
    ========================================= */
 header.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
     background: linear-gradient(180deg, #f7f7f9, #ededf1);
     border-bottom: 1px solid #e7e7ef;
     box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
+
 
 main {
     min-height: 70vh;
@@ -88,6 +93,90 @@ main {
 .nav-secondary a:hover {
     color: #6c5ce7;
 }
+
+/* ===============================
+   HEADER ESTILO PREMIUM
+================================ */
+
+.logo-dnokali {
+    font-size: 2rem;
+    color: var(--lavanda-oscuro) !important;
+}
+
+.search-wrapper .search-bar {
+    border-radius: 40px;
+    background: #f4f4f6;
+    border: 1px solid #ddd;
+    height: 45px;
+    padding-left: 20px;
+}
+
+.icon-circle {
+    width: 42px;
+    height: 42px;
+}
+
+.text-brown {
+    color: var(--marron) !important;
+}
+
+/* NAV SECUNDARIO */
+.nav-secondary {
+    background: #ffffff;
+    border-top: 1px solid #eee;
+    font-weight: 600;
+}
+
+.nav-secondary .sec-item {
+    color: var(--marron);
+    text-decoration: none;
+    padding: 4px 8px;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+.nav-secondary .sec-item.active {
+    color: var(--lavanda-oscuro);
+}
+
+.nav-secondary .sec-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--lavanda-oscuro);
+    border-radius: 10px;
+}
+
+.franja-superior {
+    width: 100%;
+    background: #e3ddb4 !important;   /* color igual al de la imagen */
+    padding: 45px 0;
+    border-radius: 0 50px 50px 0;     /* borde redondo derecha */
+    margin-top: 20px;
+}
+
+/* Estrella decorativa */
+.estrella-franja {
+    right: -30px;                     /* sobresale hacia afuera */
+    width: 60px;
+    height: 60px;
+    background: #ff6f61;              /* color coral como en la imagen */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.estrella-franja::before {
+    content: "✦";
+    font-size: 26px;
+    color: white;
+}
+
+
 
 /* =========================================
    BOTONES PRINCIPALES
