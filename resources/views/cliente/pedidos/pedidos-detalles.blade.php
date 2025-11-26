@@ -17,7 +17,7 @@
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
         <div>
-            <h3 class="fw-semibold text-brown mb-1">Pedido #{{ $pedido->id }}</h3>
+            <h3 class="fw-semibold text-brown mb-1">Pedido #{{ $pedido->id_pedido }}</h3>
             <p class="text-muted mb-0">Revisa toda la información de tu pedido</p>
         </div>
         <a href="{{ route('cliente.pedidos') }}" class="btn btn-outline-secondary rounded-pill px-4">
@@ -29,7 +29,6 @@
     <div class="p-4 bg-white rounded-4 shadow-sm mb-4 border" style="border-color:#f2e8ff !important;">
         <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
             <span class="badge estado-pill {{ $estadoTone }}">{{ $pedido->estado }}</span>
-            <span class="badge bg-light text-brown rounded-pill px-3">Entrega: {{ $pedido->fecha_entrega }}</span>
         </div>
         <p class="mb-1"><strong>Método de pago:</strong> 
             <span class="badge {{ $pedido->metodo_pago === 'Contra Entrega' ? 'status-warning' : 'status-success' }} estado-pill">

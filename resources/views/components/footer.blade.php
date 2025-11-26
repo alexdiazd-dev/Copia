@@ -38,14 +38,14 @@
             <div class="col-md-4">
                 <h6 class="fw-semibold mb-3">Síguenos</h6>
                 <div class="d-flex justify-content-center justify-content-md-start gap-3 mb-2">
-                    <a href="#" class="text-decoration-none text-secondary fs-5">
+                    <a href="https://www.facebook.com/p/Dnokali-100063601676638/" class="text-decoration-none text-secondary fs-5">
                         <i class="bi bi-facebook"></i>
                     </a>
-                    <a href="#" class="text-decoration-none text-secondary fs-5">
+                    <a href="https://www.instagram.com/dnokali/" class="text-decoration-none text-secondary fs-5">
                         <i class="bi bi-instagram"></i>
                     </a>
-                    <a href="#" class="text-decoration-none text-secondary fs-5">
-                        <i class="bi bi-telegram"></i>
+                    <a href="https://www.tiktok.com/@dnokali.artcake" class="text-decoration-none text-secondary fs-5">
+                        <i class="bi bi-tiktok"></i>
                     </a>
                 </div>
 
