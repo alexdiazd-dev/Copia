@@ -67,7 +67,7 @@
         <p class="text-muted">Escanea este código QR</p>
 
         <div class="text-center mb-3">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=YAPE-PLIN"
+            <img src="{{ asset('imagenes/qr_pago.jpeg') }}" alt="QR de Yape"
                  width="200">
         </div>
 
