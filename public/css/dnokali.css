@@ -45,7 +45,11 @@ body.admin-mode header {
 header.main-header {
     background: linear-gradient(180deg, #f7f7f9, #ededf1);
     border-bottom: 1px solid #e7e7ef;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+main {
+    min-height: 70vh;
 }
 
 .text-brown {

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.cliente')
 
 @section('titulo', 'Nosotros — Pastelería D’Nokali')
 
@@ -6,7 +6,7 @@
 
 @section('contenido')
 
-<div class="container py-5">
+<div class="container my-5">
 
     {{-- FOTO PRINCIPAL --}}
     <div class="text-center mb-5">

@@ -2,13 +2,12 @@
 
 @section('titulo', "Productos Personalizados")
 
-
 @section('barra_navegacion')
     <x-nav-cliente active="personalizados" />
 @endsection
 
 @section('contenido')
-<div class="container my-5">
+<div class="container my-4">
 
     <!-- Encabezado -->
     <div class="p-4 rounded-4 mb-4 shadow-sm" style="background: linear-gradient(120deg, #f7e8ff, #fdeedf);">
@@ -59,7 +58,6 @@
     </div>
 
     <!-- Cards reservados -->
-        <!-- Listado de solicitudes -->
     @if($personalizados->count() > 0)
         <div class="row gy-4">
             @foreach($personalizados as $pers)
@@ -117,7 +115,7 @@
             @endforeach
         </div>
     @else
-        <!-- Estado vacío (el que ya tenías) -->
+        <!-- Estado vacío -->
         <div class="row gy-4">
             <div class="col-12">
                 <div class="p-4 text-center bg-white rounded-4 shadow-sm border" style="border-color:#f2e8ff !important;">
@@ -132,8 +130,8 @@
         </div>
     @endif
 
-
 </div>
+@endsection
 
 @once
     @push('styles')
@@ -149,4 +147,3 @@
         </style>
     @endpush
 @endonce
-@endsection

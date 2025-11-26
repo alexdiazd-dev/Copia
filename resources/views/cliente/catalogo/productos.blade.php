@@ -8,7 +8,7 @@
 @endsection
 
 @section('contenido')
-<div class="container my-5">
+<div class="container my-4">
     <div class="catalogo-header mb-4">
         <h3 class="fw-semibold text-brown d-flex align-items-center">
             Catálogo de Productos
