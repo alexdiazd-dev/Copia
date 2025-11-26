@@ -1,6 +1,15 @@
 @extends('layouts.cliente')
 
+@section('franja')
+    <x-franja 
+        titulo="Proceso finalizado"
+        subtitulo="Tu compra ha sido procesada con éxito."
+    />
+@endsection
+
 @section('contenido')
+    
+
 @php
     $metodo = session('metodo_pago');
 @endphp

@@ -12,10 +12,20 @@ class PasarelaController extends Controller
     /* ============================================================
        PASO 1: FORMULARIO DE ENVÍO (GET)
     ============================================================ */
-    public function envio()
-    {
-        return view('cliente.pasarela.envio');
+    public function envio(){
+        // Obtener carrito desde sesión
+        $carrito = session('carrito', []);
+
+        // Calcular total
+        $total = 0;
+        foreach ($carrito as $item) {
+            $total += $item['precio'] * $item['cantidad'];
+        }
+
+        // Enviar datos a la vista
+        return view('cliente.pasarela.envio', compact('carrito', 'total'));
     }
+
 
     /* ============================================================
        PASO 1: GUARDAR DATOS DE ENVÍO (POST)

@@ -22,12 +22,16 @@
 
     <!-- HEADER MODULAR -->
     <x-header />
+    @yield('franja')
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="container my-4">
-        @yield('barra_navegacion')
-        @yield('contenido')
+    <main class="content-wrapper py-4">
+        <div class="container @yield('main_class')">
+            @yield('barra_navegacion')
+            @yield('contenido')
+        </div>
     </main>
+
 
     <!-- FOOTER (en todas las vistas cliente, excepto donde se desactive) -->
     @if (!View::hasSection('no_footer'))
