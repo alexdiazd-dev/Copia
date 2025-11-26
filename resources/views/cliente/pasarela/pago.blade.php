@@ -3,7 +3,7 @@
 @section('contenido')
     <x-franja titulo="Completa Tu Pedido" subtitulo="Selecciona la forma de pago que prefieras" />
 
-<form action="{{ route('cliente.pasarela.pago.guardar') }}" method="POST">
+<form action="{{ route('cliente.pasarela.guardarPago') }}" method="POST">
     @csrf
 
 <div class="card-pasarela">
