@@ -3,17 +3,14 @@
 @section('titulo', 'Finalizar compra')
 
 @section('contenido')
-@php
-    $carrito = session('carrito', []);
-    $subtotal = 0;
-    foreach($carrito as $item){
-        $subtotal += $item['precio'] * $item['cantidad'];
-    }
-    $envio = 'Delivery';
-@endphp
+    <x-franja titulo="Completa Tu Pedido" subtitulo="Selecciona la forma de pago que prefieras" />
 
-<div class="checkout-hero mb-4">
-    <div class="container py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+<form action="{{ route('cliente.pasarela.pago.guardar') }}" method="POST">
+    @csrf
+
+<div class="card-pasarela">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <div>
             <div class="small text-muted">Inicio</div>
             <h3 class="fw-bold text-brown mb-0">Finalizar compra</h3>
