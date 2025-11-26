@@ -42,11 +42,7 @@ class PasarelaController extends Controller
        PASO 2: MÉTODO DE PAGO (GET)
     ============================================================ */
     public function pago(){
-        if (!session()->has('envio')) {
-            return redirect()->route('cliente.pasarela.envio');
-        }
-
-        // Calcular total
+        // Renderizar el paso de pago con el total actual
         $carrito = session('carrito', []);
         $total = 0;
         foreach ($carrito as $item) {

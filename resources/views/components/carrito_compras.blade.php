@@ -127,7 +127,7 @@
                     texto="Proceder al Pago"
                     color="agregar"
                     size="md"
-                    ruta="{{ route('cliente.pasarela.envio') }}"
+                    ruta="{{ route('cliente.pasarela.pago') }}"
                     id="btnProcederPago"
                 />
             </div>
@@ -212,7 +212,7 @@
         return await res.json();
     }
 
-    const checkoutUrl = "{{ route('cliente.pasarela.envio') }}";
+    const checkoutUrl = "{{ route('cliente.pasarela.pago') }}";
     const loginUrl = "{{ route('login') }}";
     let carritoState = {};
 
@@ -381,7 +381,7 @@
             if (!isAuth) {
                 e.preventDefault();
                 const currentUrl = window.location.href;
-                const loginUrlWithBack = "{{ route('login') }}?back=" + encodeURIComponent("{{ route('cliente.pasarela.envio') }}");
+                const loginUrlWithBack = "{{ route('login') }}?back=" + encodeURIComponent("{{ route('cliente.pasarela.pago') }}");
                 window.location.href = loginUrlWithBack;
             }
         });
