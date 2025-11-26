@@ -6,8 +6,10 @@
     <x-franja titulo="Pasión por lo Dulce" subtitulo="Conoce más sobre D’Nokali" />
 @endsection
 
+
 @section('contenido')
 
+    
 <div class="container my-5">
 
     {{-- FOTO PRINCIPAL --}}
