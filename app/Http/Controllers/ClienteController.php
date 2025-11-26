@@ -16,12 +16,19 @@ class ClienteController extends Controller
     {
         $categoria = $request->input('categoria', 'todas');
         $orden = $request->input('orden', 'nombre_asc');
+        $buscar = $request->input('buscar');
 
 
         $query = Producto::with('categoria');
 
         if ($categoria !== 'todas') {
             $query->where('id_categoria', $categoria);
+        }
+        if ($buscar) {
+            $query->where(function($q) use ($buscar) {
+                $q->where('nombre', 'LIKE', "%{$buscar}%")
+                ->orWhere('descripcion', 'LIKE', "%{$buscar}%");
+            });
         }
 
         switch ($orden) {

@@ -8,9 +8,20 @@
 
         <!-- BUSCADOR CENTRAL -->
         <div class="flex-grow-1 d-flex justify-content-center">
-            <form class="search-wrapper w-75">
-                <input class="form-control search-bar" type="search" placeholder="Buscar productos..." aria-label="Buscar">
+            <form class="d-flex flex-grow-1"
+                action="{{ route('cliente.catalogo') }}"
+                method="GET"
+                role="search">
+
+                <input
+                    class="form-control search-pill w-100"
+                    type="search"
+                    name="buscar"
+                    value="{{ request('buscar') }}"
+                    placeholder="Buscar productos..."
+                    aria-label="Buscar">
             </form>
+
         </div>
 
         <!-- CUENTA + CARRITO -->

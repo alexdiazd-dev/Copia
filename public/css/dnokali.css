@@ -39,6 +39,14 @@ body.admin-mode header {
     display: none;
 }
 
+.main-content-area {
+    background-color: #fff8f2; /* crema pastel */
+    min-height: 100vh;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+
 /* =========================================
    HEADER PRINCIPAL (CLIENTE)
    ========================================= */
