@@ -22,7 +22,7 @@
 
     <!-- HEADER MODULAR -->
     <x-header />
-
+    @yield('franja')
     <!-- CONTENIDO PRINCIPAL -->
     <main class="container my-4">
         @yield('barra_navegacion')
