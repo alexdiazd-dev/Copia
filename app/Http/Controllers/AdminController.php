@@ -200,30 +200,29 @@ class AdminController extends Controller
 
     
     public function verPedidos(Request $request)
-    {
-        $estado = $request->get('estado');
-        $pago   = $request->get('pago');
+{
+    $estado = $request->get('estado');
+    $pago   = $request->get('pago');
 
-        $query = Pedido::with(['usuario', 'pago']);
+    $query = Pedido::with(['usuario', 'pago']);
 
-        // FILTRO DE ESTADO
-        if ($estado && $estado !== 'Todos') {
-            $query->where('estado', $estado);
-        }
+    // Filtro por estado
+    if ($estado && $estado !== 'Todos') {
+        $query->where('estado', $estado);
+    }
 
-        // FILTRO DE PAGO (si más adelante agregas el campo pago)
-        if ($pago && $pago !== 'Todos') {
-            $query->whereHas('pago', function ($q) use ($pago) {
+    // Filtro por método de pago
+    if ($pago && $pago !== 'Todos') {
+        $query->whereHas('pago', function ($q) use ($pago) {
             $q->where('metodo_pago', $pago);
         });
+    }
+
+    $pedidos = $query->orderBy('id_pedido', 'DESC')->get();
+
+    return view('admin.pedidos.gestion-pedidos', compact('pedidos', 'estado', 'pago'));
 }
 
-
-        $pedidos = $query->orderBy('id_pedido', 'DESC')->get();
-
-        return view('admin.pedidos.gestion-pedidos', compact('pedidos', 'estado', 'pago'));
-
-    }
 
     public function detallesPedido($id)
     {
