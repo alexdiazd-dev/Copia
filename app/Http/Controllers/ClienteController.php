@@ -141,6 +141,46 @@ class ClienteController extends Controller
             $rutaImagen = $request->file('imagen_referencia')->store('personalizados', 'public');
         }
 
+        // === ALGORITMO DE ESTIMACIÓN DE PRECIO ===
+
+        // Precios por tamaño
+        $preciosTamano = [
+            'Pequeño (15cm)' => 35,
+            'Mediano (20cm)' => 55,
+            'Grande (3 pisos)' => 120
+        ];
+
+        // Adicionales por sabor
+        $preciosSabor = [
+            'Vainilla' => 0,
+            'Chocolate' => 5,
+            'Red Velvet' => 10,
+            'Fresa' => 5,
+            'Combinado' => 12,
+        ];
+
+        // Adicionales por ocasión
+        $preciosOcasion = [
+            'Cumpleaños' => 0,
+            'Boda' => 25,
+            'Aniversario' => 10,
+            'Corporativo' => 15,
+            'Otro' => 5,
+        ];
+
+        $costo = 0;
+
+        $costo += $preciosTamano[$request->tamano] ?? 0;
+        $costo += $preciosSabor[$request->sabor] ?? 0;
+        $costo += $preciosOcasion[$request->ocasion] ?? 0;
+
+        // Puedes aplicar margen si quieres
+        // $costo *= 1.15; // +15% utilidad
+        // $costo = round($costo, 2);
+
+        // ==========================================
+
+
         // Crear registro real en la base de datos
         Personalizacion::create([
             'id_usuario' => session('usuario_id'),
@@ -150,7 +190,7 @@ class ClienteController extends Controller
             'ocasion' => $request->ocasion,
             'imagen_referencia' => $rutaImagen,
             'notas_adicionales' => $request->notas_adicionales,
-            'costo_estimado' => null, // El admin lo define luego
+            'costo_estimado' => $costo, // El admin lo define luego
             'estado' => 'Pendiente'
     ]);
 
