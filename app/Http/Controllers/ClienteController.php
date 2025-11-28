@@ -101,6 +101,19 @@ class ClienteController extends Controller
     return view('cliente.pedidos.pedidos-detalles', compact('pedido'));
     }
 
+    public function detalleInline($id)
+{
+    $usuarioId = session('usuario_id');
+
+    $pedido = Pedido::where('id_usuario', $usuarioId)
+        ->with(['detalles.producto', 'envio'])
+        ->findOrFail($id);
+
+    return view('cliente.pedidos._detalle-inline', compact('pedido'));
+}
+
+
+
 
     // Productos personalizados
     public function personalizados()

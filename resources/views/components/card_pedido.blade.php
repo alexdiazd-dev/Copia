@@ -1,11 +1,12 @@
 @props([
+    'id' => null,      {{-- ID del pedido --}}
     'image' => null,
     'entrega' => null,
     'estado' => null,
     'estadoClass' => 'text-secondary',
     'product' => null,
     'total' => null,
-    'ver' => null,   {{-- URL a detalles --}}
+    'ver' => null,   {{-- URL a detalles completos --}}
 ])
 
 @php
@@ -35,7 +36,9 @@
                     <span class="small text-muted">Fecha del pedido: {{ $entrega }}</span>
                 </div>
                 <div class="fw-semibold text-brown mt-1">{{ $product }}</div>
-                <div class="small text-muted">Total: <strong class="text-brown">S/ {{ number_format($total, 2) }}</strong></div>
+                <div class="small text-muted">
+                    Total: <strong class="text-brown">S/ {{ number_format($total, 2) }}</strong>
+                </div>
 
                 {{-- Slot opcional extra --}}
                 @if(trim($slot) !== '')
@@ -46,11 +49,24 @@
             </div>
         </div>
 
-        {{-- Botón ver detalles --}}
+        {{-- Acciones --}}
         <div class="text-end">
-            <a href="{{ $ver }}" class="btn btn-lavanda rounded-3 px-4 shadow-sm">
+
+            {{-- BOTÓN INLINE --}}
+            <button 
+                type="button"
+                class="btn btn-lavanda rounded-3 px-4 shadow-sm btn-ver-detalles mb-2"
+                data-id="{{ $id }}"
+                data-url="{{ route('cliente.pedidos.detalle.inline', $id) }}">
                 Ver detalles
+            </button>
+
+            {{-- BOTÓN DETALLE COMPLETO --}}
+            <a href="{{ $ver }}" 
+               class="btn btn-outline-secondary rounded-3 px-4 shadow-sm">
+                Ver página
             </a>
+
         </div>
     </div>
 </div>
@@ -58,9 +74,7 @@
 @once
     @push('styles')
         <style>
-            .pedido-card {
-                border: 1px solid #f2e8ff;
-            }
+            .pedido-card { border: 1px solid #f2e8ff; }
             .estado-pill {
                 border-radius: 999px;
                 padding: 0.35rem 0.75rem;

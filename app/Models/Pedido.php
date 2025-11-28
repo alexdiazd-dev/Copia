@@ -13,11 +13,24 @@ class Pedido extends Model
     protected $primaryKey = 'id_pedido';
     public $timestamps = false;
 
+    // ← IMPORTANTE: agregar fecha_pedido aquí
     protected $fillable = [
         'id_usuario',
         'estado',
-        'total'
+        'total',
+        'fecha_pedido',
     ];
+
+    // ← Permite que Laravel trate fecha_pedido como fecha real
+    protected $dates = ['fecha_pedido'];
+
+    // ← OPCIONAL PERO RECOMENDADO: ordenar siempre los pedidos más nuevos primero
+    protected static function booted()
+    {
+        static::addGlobalScope('orden_fecha', function ($query) {
+            $query->orderBy('fecha_pedido', 'DESC');
+        });
+    }
 
     public function usuario()
     {
@@ -32,5 +45,10 @@ class Pedido extends Model
     public function pagos()
     {
         return $this->hasMany(Pago::class, 'id_pedido', 'id_pedido');
+    }
+
+    public function envio()
+    {
+        return $this->hasOne(Envio::class, 'id_pedido', 'id_pedido');
     }
 }
