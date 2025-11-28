@@ -56,7 +56,15 @@ Route::prefix('cliente')->group(function () {
     Route::get('/nosotros', function () {
         return view('cliente.nosotros');
     })->name('cliente.nosotros');
-    
+
+    Route::get('/pedidos/{id}/inline',
+    [ClienteController::class, 'detalleInline'])
+    ->name('cliente.pedidos.detalle.inline');
+
+
+
+
+
     // Pedidos
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
     Route::get('/pedidos/{id}', [ClienteController::class, 'detallesPedidos'])->name('cliente.pedidos.detalles');
