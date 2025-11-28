@@ -17,16 +17,16 @@
                             <h5 class="fw-semibold text-brown mb-3">Datos de contacto</h5>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <input type="text" name="nombre" class="form-control rounded-4 border-0 shadow-sm" placeholder="Nombres Completos *" style="background:#fdfaf6;" value="{{ old('nombre', $usuarioNombre) }}" required>
+                                    <input type="text" name="nombre" class="form-control rounded-4 border-0 shadow-sm" placeholder="Nombres Completos *" style="background:#fdfaf6;" value="{{ old('nombre', session('nombre')) }}" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" name="apellidos" class="form-control rounded-4 border-0 shadow-sm" placeholder="Apellidos Completos *" style="background:#fdfaf6;" value="{{ old('apellidos') }}" required>
+                                    <input type="text" name="apellidos" class="form-control rounded-4 border-0 shadow-sm" placeholder="Apellidos Completos *" style="background:#fdfaf6;" value="{{ old('apellidos', session('apellido')) }}"required>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" name="telefono" class="form-control rounded-4 border-0 shadow-sm" placeholder="Teléfono *" style="background:#fdfaf6;" pattern="[0-9]{9}" maxlength="9" value="{{ old('telefono') }}" required>
+                                    <input type="text" name="telefono" class="form-control rounded-4 border-0 shadow-sm" placeholder="Teléfono *" style="background:#fdfaf6;" pattern="[0-9]{9}" maxlength="9" value="{{ old('telefono', session('telefono')) }}" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="email" name="correo" class="form-control rounded-4 border-0 shadow-sm" placeholder="Correo electrónico" style="background:#fdfaf6;" value="{{ old('correo', $usuarioCorreo) }}" required>
+                                    <input type="email" name="correo" class="form-control rounded-4 border-0 shadow-sm" placeholder="Correo electrónico" style="background:#fdfaf6;" value="{{ old('correo', session('correo')) }}" required>
                                 </div>
                             </div>
                         </div>

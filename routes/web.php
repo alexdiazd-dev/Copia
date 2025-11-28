@@ -53,7 +53,10 @@ Route::prefix('cliente')->group(function () {
     Route::delete('/cliente/personalizados/{id}/eliminar', [ClienteController::class, 'eliminarPersonalizado'])
         ->name('cliente.personalizados.eliminar');
 
-
+    Route::get('/nosotros', function () {
+        return view('cliente.nosotros');
+    })->name('cliente.nosotros');
+    
     // Pedidos
     Route::get('/pedidos', [ClienteController::class, 'verPedidos'])->name('cliente.pedidos');
     Route::get('/pedidos/{id}', [ClienteController::class, 'detallesPedidos'])->name('cliente.pedidos.detalles');
@@ -69,27 +72,22 @@ Route::prefix('cliente')->group(function () {
     // PASARELA DE PAGO (3 pasos)
     // ================================
 
-    // Paso 1: Formulario de envío (GET)
-    Route::get('/pasarela/envio', [PasarelaController::class, 'envio'])
-        ->name('cliente.pasarela.envio');
+    // ================================
+    // PASARELA DE PAGO (Checkout)
+    // ================================
 
-    // Paso 1: Guardar envío (POST)
-    Route::post('/pasarela/envio', [PasarelaController::class, 'guardarEnvio'])
-        ->name('cliente.pasarela.envio.guardar');
-
-    // Paso 2: Método de pago (GET)
+    // Vista única del checkout (carrito + datos + pago)
     Route::get('/pasarela/pago', [PasarelaController::class, 'pago'])
         ->name('cliente.pasarela.pago');
 
-    // Paso 2: Guardar método de pago (POST)
+    // Guardar todo (datos + pago + pedido)
     Route::post('/pasarela/pago', [PasarelaController::class, 'guardarPago'])
         ->name('cliente.pasarela.pago.guardar');
 
-    // Paso 3: Confirmación final (GET)
+    // Confirmación final
     Route::get('/pasarela/confirmacion', [PasarelaController::class, 'confirmacion'])
         ->name('cliente.pasarela.confirmacion');
 
-    Route::get('/nosotros', function () {return view('cliente.nosotros');})->name('cliente.nosotros');
 
 
 });

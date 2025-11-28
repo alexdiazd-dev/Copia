@@ -33,24 +33,21 @@ class AuthController extends Controller
         $usuario->contraseña = Hash::make($validated['contraseña']);
         $usuario->save();
 
-        return redirect()->route('login')->with('success', 'Cuenta creada correctamente. Ahora puedes iniciar sesión.');
+        return redirect()->route('login')
+               ->with('success', 'Cuenta creada correctamente. Ahora puedes iniciar sesión.');
     }
 
     public function showLogin(Request $request)
     {
-        // Solo registrar URL previa si el usuario no está autenticado
         if (!session()->has('usuario_id')) {
             $back = $request->query('back');
 
-            // Si viene codificada (urlencode) la dejamos tal cual; validamos que no sea la misma página de login
             if ($back) {
                 $decoded = urldecode($back);
-                // Evitar almacenar la página de login o rutas potencialmente vacías
                 if ($decoded && !str_contains($decoded, '/login')) {
                     session(['return_to' => $decoded]);
                 }
             } else {
-                // Fallback: usar la URL previa del navegador si es distinta del login
                 $prev = url()->previous();
                 if ($prev && !str_contains($prev, '/login')) {
                     session(['return_to' => $prev]);
@@ -70,42 +67,46 @@ class AuthController extends Controller
         $usuario = Usuario::where('correo', $validated['correo'])->first();
 
         if ($usuario && Hash::check($validated['contraseña'], $usuario->contraseña)) {
+
+            // Guardar todos los datos que usarás más adelante
             session([
                 'usuario_id' => $usuario->id_usuario,
                 'nombre' => $usuario->nombre,
                 'apellido' => $usuario->apellido,
                 'correo' => $usuario->correo,
+                'telefono' => $usuario->telefono,   // ← AÑADIDO
                 'rol' => $usuario->id_rol
             ]);
 
-            // Redirección según rol y URL almacenada
+            // Si es admin
             if ($usuario->id_rol == 1) {
-                // Administrador siempre al panel
-                return redirect()->route('admin.productos')->with('success', 'Bienvenido administrador.');
+                return redirect()->route('admin.productos')
+                    ->with('success', 'Bienvenido administrador.');
             }
 
-            // Cliente: intentar volver a la URL almacenada
+            // Cliente
             $returnTo = session('return_to');
             session()->forget('return_to');
 
-            // Validar que la URL de retorno no sea login ni vacía
             if ($returnTo && !str_contains($returnTo, '/login')) {
-                // Permitir sólo rutas internas (mismo host) o paths relativos
                 $host = $request->getSchemeAndHttpHost();
                 $isSameHost = Str::startsWith($returnTo, $host);
                 $isRelative = Str::startsWith($returnTo, '/');
+
                 if ($isSameHost || $isRelative) {
                     return redirect()->to($returnTo)->with('success', 'Bienvenido de nuevo.');
                 }
             }
-            // Fallback catálogo
-            return redirect()->route('cliente.catalogo')->with('success', 'Bienvenido a D’Nokali.');
+
+            return redirect()->route('cliente.catalogo')
+                ->with('success', 'Bienvenido a D’Nokali.');
         }
 
-        return back()->withErrors(['correo' => 'Credenciales incorrectas'])->withInput();
+        return back()
+            ->withErrors(['correo' => 'Credenciales incorrectas'])
+            ->withInput();
     }
 
-    // 🔹 Cerrar sesión
     public function logout(Request $request)
     {
         $request->session()->flush();         
