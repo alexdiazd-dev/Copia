@@ -14,7 +14,7 @@ class AdminPedidoController extends Controller
     public function verPedidos()
     {
         // Traer pedidos con usuario y su primer producto
-        $pedidos = Pedido::with(['usuario', 'detalles.producto'])
+        $pedidos = Pedido::with(['usuario', 'detalles.producto', 'pago'])
             ->orderBy('id_pedido', 'DESC')
             ->get();
 
@@ -41,7 +41,7 @@ class AdminPedidoController extends Controller
     public function detallesPedido($id)
     {
         // Obtener pedido + usuario + detalles + productos
-        $pedido = Pedido::with(['usuario', 'detalles.producto', 'envio', 'pago'])
+        $pedido = Pedido::with(['usuario', 'detalles.producto', 'pago'])
             ->findOrFail($id);
 
         return view('admin.pedidos.detalles-pedido', compact('pedido'));
