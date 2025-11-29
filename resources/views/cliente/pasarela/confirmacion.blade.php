@@ -69,8 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </style>
     @endpush
 @endonce
-">
-            Volver al Catálogo
         </a>
     </div>
 

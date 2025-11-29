@@ -169,7 +169,7 @@
                             </div>
 
                             <div class="mt-4">
-                                <button type="submit" class="btn btn-lg text-white rounded-pill px-4 shadow-sm w-100" style="background-color:#c79d77;">
+                                <button type="submit" class="btn btn-lg text-white rounded-pill px-4 shadow-sm w-100" style="background-color:#a89cf3;">
                                     Realizar el pedido
                                 </button>
                             </div>
