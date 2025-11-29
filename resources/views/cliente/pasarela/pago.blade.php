@@ -181,14 +181,18 @@
                             </div>
                             <div class="border-top pt-2">
                                 @forelse($carrito as $item)
-                                    @php
-                                        $img = $item['imagen_url'] ?? ($item['imagen'] ?? null);
-                                        if ($img && !str_starts_with($img, 'http')) {
-                                            $img = asset('storage/'.$img);
-                                        } elseif (!$img) {
+                                     @php
+                                        if (!empty($item['imagen_url'])) {
+                                            // URL completa generada en CarritoController
+                                            $img = $item['imagen_url'];
+                                        } elseif (!empty($item['imagen'])) {
+                                            // imagen guardada (solo el nombre)
+                                            $img = asset('storage/' . $item['imagen']);
+                                        } else {
                                             $img = asset('images/sin-imagen.png');
                                         }
                                     @endphp
+
                                     <div class="d-flex align-items-center gap-3 py-2 border-bottom">
                                         <img src="{{ $img }}" alt="{{ $item['nombre'] }}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
                                         <div class="flex-grow-1">
