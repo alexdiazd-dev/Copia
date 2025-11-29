@@ -51,7 +51,7 @@ class CarritoController extends Controller
                 'id'       => $producto->id_producto,
                 'nombre'   => $producto->nombre,
                 'precio'   => $producto->precio,
-                'imagen_url' => asset('storage/productos/' . $producto->imagen),
+                'imagen_url' => asset('storage/' . $producto->imagen),
                 'imagen'   => $producto->imagen,
                 'cantidad' => 1
             ];
