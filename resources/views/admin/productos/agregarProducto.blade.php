@@ -64,15 +64,6 @@
         @enderror
     </div>
 
-    {{-- STOCK --}}
-    <div class="mb-3">
-        <label class="form-label fw-semibold">Stock inicial</label>
-        <input type="number" name="stock" min="0" class="form-control" value="{{ old('stock', 0) }}" required>
-        @error('stock')
-            <div class="text-danger small">{{ $message }}</div>
-        @enderror
-    </div>
-
     {{-- ESTADO --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Estado</label>

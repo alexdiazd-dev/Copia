@@ -67,7 +67,6 @@ class AdminController extends Controller
                 'descripcion' => 'nullable|string|min:0|max:500',
                 'precio' => 'required|numeric|min:0.1',
                 'imagen' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
-                'stock' => 'required|integer|min:0',
                 'estado' => 'required|in:Disponible,Agotado'
             ]);
 
@@ -76,7 +75,6 @@ class AdminController extends Controller
             $producto->nombre = $validatedData['nombre'];
             $producto->descripcion = $validatedData['descripcion'] ?? null;
             $producto->precio = $validatedData['precio'];
-            $producto->stock = $validatedData['stock'];
             $producto->estado = $validatedData['estado'];
 
             if ($request->hasFile('imagen')) {
@@ -126,7 +124,6 @@ class AdminController extends Controller
                 'descripcion' => 'nullable|string|min:0|max:500',
                 'precio' => 'required|numeric|min:0.1',
                 'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-                'stock' => 'required|integer|min:0',
                 'estado' => 'required|in:Disponible,Agotado'
             ]);
 
@@ -134,7 +131,6 @@ class AdminController extends Controller
             $producto->nombre = $validatedData['nombre'];
             $producto->descripcion = $validatedData['descripcion'] ?? null;
             $producto->precio = $validatedData['precio'];
-            $producto->stock = $validatedData['stock'];
             $producto->estado = $validatedData['estado'];
 
             if ($request->hasFile('imagen')) {

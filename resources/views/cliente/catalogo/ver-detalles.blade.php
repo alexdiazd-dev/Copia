@@ -42,12 +42,6 @@
         <div class="form-control-plaintext bg-light rounded-3 p-3">S/ {{ number_format($producto->precio, 2) }}</div>
     </div>
 
-    {{-- STOCK (solo lectura) --}}
-    <div class="mb-3">
-        <label class="form-label fw-semibold">Stock</label>
-        <div class="form-control-plaintext bg-light rounded-3 p-3">{{ $producto->stock }}</div>
-    </div>
-
     {{-- ESTADO (solo lectura) --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Estado</label>

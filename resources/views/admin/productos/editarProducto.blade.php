@@ -72,12 +72,6 @@
         <small class="text-muted">Deja vacío si no deseas cambiar la imagen</small>
     </div>
 
-    {{-- STOCK --}}
-    <div class="mb-3">
-        <label class="form-label fw-semibold">Stock</label>
-        <input type="number" name="stock" min="0" class="form-control" value="{{ $producto->stock }}" required>
-    </div>
-
     {{-- ESTADO --}}
     <div class="mb-3">
         <label class="form-label fw-semibold">Estado</label>
