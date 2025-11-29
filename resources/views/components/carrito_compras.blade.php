@@ -1,5 +1,8 @@
 {{-- COMPONENTE: Carrito de Compras (Sidebar) --}}
 <style>
+    .carrito-sidebar {
+        box-sizing: border-box;
+    }
     .cart-qty, .qty-bubble {
         display: inline-flex;
         align-items: center;
@@ -37,6 +40,59 @@
         font-weight: 600;
         color: #4b3c3a;
     }
+    /* Responsivo carrito y sticky de acciones */
+    #carritoSidebar {
+        width: 100%;
+        max-width: 420px;
+        right: -100%;
+    }
+    #carritoConProductos {
+        display: none;
+        flex-direction: column;
+        min-height: 0;
+        gap: 0.75rem;
+    }
+    .carrito-lista-scroll {
+        max-height: 45vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 4px;
+    }
+    .carrito-item .flex-grow-1 {
+        min-width: 0;
+    }
+    .carrito-actions {
+        position: sticky;
+        bottom: 0;
+        background: #fffaf8;
+        padding-top: 0.75rem;
+    }
+    @media (max-width: 768px) {
+        #carritoSidebar {
+            padding: 1.1rem;
+        }
+        .carrito-lista-scroll {
+            max-height: 50vh;
+        }
+    }
+    @media (max-width: 576px) {
+        #carritoSidebar {
+            max-width: 100%;
+            right: -100%;
+        }
+        .carrito-item img {
+            width: 60px !important;
+            height: 60px !important;
+        }
+        .cart-qty, .qty-bubble {
+            gap: 6px;
+            padding: 6px 8px;
+        }
+        .cart-qty .icon-btn, .qty-bubble .icon-btn {
+            width: 28px;
+            height: 28px;
+        }
+    }
 </style>
 
 <div 
@@ -45,14 +101,17 @@
     style="
         position: fixed;
         top: 0;
-        right: -420px; 
-        width: 420px;
+        right: -100%; 
+        width: 100%;
+        max-width: 420px;
         height: 100vh;
         background-color: #fffaf8;
         transition: right 0.35s ease;
         z-index: 9999;
         padding: 1.5rem;
         font-family: 'Poppins', sans-serif;
+        display: flex;
+        flex-direction: column;
     "
 >
     {{-- ENCABEZADO --}}
@@ -71,9 +130,9 @@
     <hr>
 
     {{-- CONTENEDOR PRINCIPAL DEL CARRITO --}}
-    <div id="carritoContenido" class="mt-3">
+    <div id="carritoContenido" class="mt-3 d-flex flex-column flex-grow-1">
 
-        {{-- --- ESTADO VACÍO (solo visible cuando no hay productos) --- --}}
+        {{-- --- ESTADO VACÍO --- --}}
         <div id="carritoVacio" class="text-center text-muted" style="display: block;">
             <img 
                 src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png"
@@ -93,57 +152,59 @@
             />
         </div>
 
-        {{-- --- ESTADO CON PRODUCTOS (placeholder por ahora) --- --}}
+        {{-- --- ESTADO CON PRODUCTOS --- --}}
         <div id="carritoConProductos" style="display: none;">
             
             {{-- LISTA DE PRODUCTOS --}}
-            <div id="listaProductosCarrito" class="mb-4">
+            <div id="listaProductosCarrito" class="mb-3 carrito-lista-scroll">
                 {{-- Aquí luego se insertarán los productos reales --}}
                 <p class="text-muted">Aquí irán los productos del carrito...</p>
             </div>
 
-            <hr>
+            <div class="carrito-actions">
+                <hr>
 
-            {{-- SUBTOTAL --}}
-            <div class="d-flex justify-content-between mb-2">
-                <span class="text-brown">Subtotal</span>
-                <span id="carritoSubtotal" class="text-brown">S/ 0.00</span>
-            </div>
+                {{-- SUBTOTAL --}}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-brown">Subtotal</span>
+                    <span id="carritoSubtotal" class="text-brown">S/ 0.00</span>
+                </div>
 
-            {{-- DELIVERY --}}
-            <div class="d-flex justify-content-between mb-2">
-                <span class="text-brown">Delivery</span>
-                <span class="text-brown">S/ 6.00</span>
-            </div>
+                {{-- DELIVERY --}}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-brown">Delivery</span>
+                    <span class="text-brown">S/ 6.00</span>
+                </div>
 
-            <hr>
+                <hr>
 
-            {{-- TOTAL --}}
-            <div class="d-flex justify-content-between mb-3">
-                <span class="fw-semibold text-brown">Total</span>
-                <span id="carritoTotal" class="fw-bold" style="color:#4b3c3a;">S/ 0.00</span>
-            </div>
+                {{-- TOTAL --}}
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-semibold text-brown">Total</span>
+                    <span id="carritoTotal" class="fw-bold" style="color:#4b3c3a;">S/ 0.00</span>
+                </div>
 
-            {{-- BOTONES FINALES --}}
-            <div class="d-flex flex-column gap-2 mt-3">
+                {{-- BOTONES FINALES --}}
+                <div class="d-flex flex-column gap-2 mt-3">
 
-                {{-- Botón Vaciar Carrito --}}
-                <x-button 
-                    texto="Vaciar Carrito"
-                    color="cancelar"
-                    size="md"
-                    type="button"
-                    id="vaciarCarritoBtn"
-                />
+                    {{-- Botón Vaciar Carrito --}}
+                    <x-button 
+                        texto="Vaciar Carrito"
+                        color="cancelar"
+                        size="md"
+                        type="button"
+                        id="vaciarCarritoBtn"
+                    />
 
-                {{-- Botón Proceder Pago --}}
-                <x-button 
-                    texto="Proceder al Pago"
-                    color="agregar"
-                    size="md"
-                    ruta="{{ route('cliente.pasarela.pago') }}"
-                    id="btnProcederPago"
-                />
+                    {{-- Botón Proceder Pago --}}
+                    <x-button 
+                        texto="Proceder al Pago"
+                        color="agregar"
+                        size="md"
+                        ruta="{{ route('cliente.pasarela.pago') }}"
+                        id="btnProcederPago"
+                    />
+                </div>
             </div>
 
         </div>
@@ -184,7 +245,7 @@
     }
 
     function cerrarCarrito() {
-        document.getElementById('carritoSidebar').style.right = '-420px';
+        document.getElementById('carritoSidebar').style.right = '-100%';
     }
 
     const btnCarrito = document.getElementById('btnCarrito');
@@ -333,7 +394,7 @@
         }
 
         vacio.style.display = "none";
-        lleno.style.display = "block";
+        lleno.style.display = "flex";
 
         lista.innerHTML = "";
 
@@ -349,8 +410,8 @@
 
                     <div class="flex-grow-1">
                         <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <strong>${item.nombre}</strong><br>
+                            <div style="min-width:0;">
+                                <strong class="d-block text-truncate">${item.nombre}</strong>
                                 <small class="text-muted">S/ ${Number(item.precio).toFixed(2)}</small>
                             </div>
                             <button class="btn icon-btn btn-carrito-remove" data-id="${item.id}" aria-label="Eliminar">
@@ -401,7 +462,6 @@
             
             if (!isAuth) {
                 e.preventDefault();
-                const currentUrl = window.location.href;
                 const loginUrlWithBack = "{{ route('login') }}?back=" + encodeURIComponent("{{ route('cliente.pasarela.pago') }}");
                 window.location.href = loginUrlWithBack;
             }

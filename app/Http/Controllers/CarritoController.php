@@ -11,21 +11,26 @@ class CarritoController extends Controller
        OBTENER EL CARRITO ACTUAL
     ============================================================ */
     public function obtenerCarrito()
-{
-    $carrito = session()->get('carrito', []);
+    {
+        try {
+            $carrito = session()->get('carrito', []);
 
-    foreach ($carrito as &$item) {
-        // Si no existe o viene vacío, regenerarlo
-        if (!isset($item['imagen_url']) || empty($item['imagen_url'])) {
-            $item['imagen_url'] = asset('storage/productos/' . $item['imagen']);
+            foreach ($carrito as &$item) {
+                // Si no existe o viene vacA-o, regenerarlo
+                if (!isset($item['imagen_url']) || empty($item['imagen_url'])) {
+                    $item['imagen_url'] = asset('storage/productos/' . $item['imagen']);
+                }
+            }
+
+            return response()->json([
+                'carrito' => $carrito,
+                'total' => $this->calcularTotal($carrito)
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
     }
-
-    return response()->json([
-        'carrito' => $carrito,
-        'total' => $this->calcularTotal($carrito)
-    ]);
-}
 
 
     /* ============================================================
@@ -33,37 +38,42 @@ class CarritoController extends Controller
     ============================================================ */
     public function agregar(Request $request, $id)
     {
-        $producto = Producto::find($id);
+        try {
+            $producto = Producto::find($id);
 
-        if (!$producto) {
-            return response()->json(['error' => 'Producto no encontrado'], 404);
+            if (!$producto) {
+                return response()->json(['error' => 'Producto no encontrado'], 404);
+            }
+
+            $carrito = session()->get('carrito', []);
+
+            // Si ya estA� en el carrito �+' aumentar cantidad
+            if (isset($carrito[$id])) {
+                $carrito[$id]['cantidad'] += 1;
+            } 
+            else {
+                // Agregar producto nuevo
+                $carrito[$id] = [
+                    'id'       => $producto->id_producto,
+                    'nombre'   => $producto->nombre,
+                    'precio'   => $producto->precio,
+                    'imagen_url' => asset('storage/' . $producto->imagen),
+                    'imagen'   => $producto->imagen,
+                    'cantidad' => 1
+                ];
+            }
+
+            session()->put('carrito', $carrito);
+
+            return response()->json([
+                'mensaje' => 'Producto agregado',
+                'carrito' => $carrito,
+                'total'   => $this->calcularTotal($carrito)
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        $carrito = session()->get('carrito', []);
-
-        // Si ya está en el carrito → aumentar cantidad
-        if (isset($carrito[$id])) {
-            $carrito[$id]['cantidad'] += 1;
-        } 
-        else {
-            // Agregar producto nuevo
-            $carrito[$id] = [
-                'id'       => $producto->id_producto,
-                'nombre'   => $producto->nombre,
-                'precio'   => $producto->precio,
-                'imagen_url' => asset('storage/' . $producto->imagen),
-                'imagen'   => $producto->imagen,
-                'cantidad' => 1
-            ];
-        }
-
-        session()->put('carrito', $carrito);
-
-        return response()->json([
-            'mensaje' => 'Producto agregado',
-            'carrito' => $carrito,
-            'total'   => $this->calcularTotal($carrito)
-        ]);
     }
 
     /* ============================================================
@@ -71,22 +81,27 @@ class CarritoController extends Controller
     ============================================================ */
     public function actualizarCantidad(Request $request, $id)
     {
-        $carrito = session()->get('carrito', []);
+        try {
+            $carrito = session()->get('carrito', []);
 
-        if (!isset($carrito[$id])) {
-            return response()->json(['error' => 'Producto no encontrado'], 404);
+            if (!isset($carrito[$id])) {
+                return response()->json(['error' => 'Producto no encontrado'], 404);
+            }
+
+            $cantidad = max(1, intval($request->cantidad));
+            $carrito[$id]['cantidad'] = $cantidad;
+
+            session()->put('carrito', $carrito);
+
+            return response()->json([
+                'mensaje' => 'Cantidad actualizada',
+                'carrito' => $carrito,
+                'total'   => $this->calcularTotal($carrito)
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        $cantidad = max(1, intval($request->cantidad));
-        $carrito[$id]['cantidad'] = $cantidad;
-
-        session()->put('carrito', $carrito);
-
-        return response()->json([
-            'mensaje' => 'Cantidad actualizada',
-            'carrito' => $carrito,
-            'total'   => $this->calcularTotal($carrito)
-        ]);
     }
 
     /* ============================================================
@@ -94,19 +109,24 @@ class CarritoController extends Controller
     ============================================================ */
     public function eliminar($id)
     {
-        $carrito = session()->get('carrito', []);
+        try {
+            $carrito = session()->get('carrito', []);
 
-        if (isset($carrito[$id])) {
-            unset($carrito[$id]);
+            if (isset($carrito[$id])) {
+                unset($carrito[$id]);
+            }
+
+            session()->put('carrito', $carrito);
+
+            return response()->json([
+                'mensaje' => 'Producto eliminado',
+                'carrito' => $carrito,
+                'total'   => $this->calcularTotal($carrito)
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        session()->put('carrito', $carrito);
-
-        return response()->json([
-            'mensaje' => 'Producto eliminado',
-            'carrito' => $carrito,
-            'total'   => $this->calcularTotal($carrito)
-        ]);
     }
 
     /* ============================================================
@@ -114,13 +134,18 @@ class CarritoController extends Controller
     ============================================================ */
     public function vaciar()
     {
-        session()->forget('carrito');
+        try {
+            session()->forget('carrito');
 
-        return response()->json([
-            'mensaje' => 'Carrito vaciado',
-            'carrito' => [],
-            'total'   => 0
-        ]);
+            return response()->json([
+                'mensaje' => 'Carrito vaciado',
+                'carrito' => [],
+                'total'   => 0
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     /* ============================================================

@@ -47,7 +47,7 @@
                 <div class="carousel-item">
                     <a href="{{ route('cliente.catalogo') }}" class="d-block">
                         <img 
-                            src="{{ asset('imagenes/carrusel-2.jpg') }}" 
+                            src="{{ asset('imagenes/catálogo.jpg') }}" 
                             alt="Catálogo" 
                             class="w-100" 
                             style="display:block;object-fit:cover;width:100%;height:70vh;" 
@@ -58,7 +58,7 @@
                 <div class="carousel-item">
                     <a href="{{ route('cliente.personalizados.nueva') }}" class="d-block">
                         <img 
-                            src="{{ asset('imagenes/carrusel-3.jpg') }}" 
+                            src="{{ asset('imagenes/personalizados_carrusel.jpg') }}" 
                             alt="Personalizados" 
                             class="w-100" 
                             style="display:block;object-fit:cover;width:100%;height:70vh;" 

@@ -14,7 +14,7 @@
 
     {{-- FOTO PRINCIPAL --}}
     <div class="text-center mb-5">
-        <img src="https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=1200&q=80"
+        <img src="https://mae-innovation.com/wp-content/uploads/2023/03/pexels-igor-ovsyannykov-205961.jpg"
              class="img-fluid rounded-4 shadow-sm"
              style="max-height: 420px; object-fit: cover;"
              alt="Equipo D'Nokali">
@@ -41,7 +41,7 @@
         {{-- MISIÓN --}}
         <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 h-100">
-                <img src="https://images.unsplash.com/photo-1588167108460-5c8d4e068b67?auto=format&fit=crop&w=1200&q=80"
+                <img src="https://img.freepik.com/fotos-premium/familia-feliz-disfruta-comiendo-torta-crespon_42667-24.jpg"
                      class="card-img-top"
                      style="height: 200px; object-fit: cover;">
                 <div class="card-body">
@@ -57,7 +57,7 @@
         {{-- VISIÓN --}}
         <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 h-100">
-                <img src="https://images.unsplash.com/photo-1556911073-52527ac437f5?auto=format&fit=crop&w=1200&q=80"
+                <img src="https://perusabroso.net/wp-content/uploads/pasteleria-peruana-tradicional-moderna.webp"
                      class="card-img-top"
                      style="height: 200px; object-fit: cover;">
                 <div class="card-body">

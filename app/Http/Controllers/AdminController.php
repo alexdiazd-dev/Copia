@@ -15,361 +15,484 @@ use App\Models\Proveedor;
 class AdminController extends Controller
 {
     public function productos(Request $request) {
-        $categoria = $request->input('categoria', 'todas');
-        $orden = $request->input('orden', 'nombre_asc');
+        try {
+            $categoria = $request->input('categoria', 'todas');
+            $orden = $request->input('orden', 'nombre_asc');
 
+            $query = Producto::with('categoria');
 
-        $query = Producto::with('categoria');
+            if ($categoria !== 'todas') {
+                $query->where('id_categoria', $categoria);
+            }
 
-        if ($categoria !== 'todas') {
-            $query->where('id_categoria', $categoria);
+            switch ($orden) {
+                case 'precio_asc':
+                    $query->orderBy('precio', 'asc');
+                    break;
+
+                case 'precio_desc':
+                    $query->orderBy('precio', 'desc');
+                    break;
+
+                case 'nombre_asc':
+                default:
+                    $query->orderBy('nombre', 'asc');
+                    break;
+            }
+            $productos = $query->get();
+            $productos_totales = $query->count();
+            $categorias = Categoria::all();
+            return view('admin.productos.producto', compact('productos', 'productos_totales', 'categorias', 'categoria', 'orden'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        switch ($orden) {
-            case 'precio_asc':
-                $query->orderBy('precio', 'asc');
-                break;
-
-            case 'precio_desc':
-                $query->orderBy('precio', 'desc');
-                break;
-
-            case 'nombre_asc':
-            default:
-                $query->orderBy('nombre', 'asc');
-                break;
-        }
-        $productos = $query->get();
-        $productos_totales = $query->count();
-        $categorias = Categoria::all();
-        return view('admin.productos.producto', compact('productos', 'productos_totales', 'categorias', 'categoria', 'orden'));
     }
+
     public function formAgregarProducto() {
-        $categorias = Categoria::all();
-        return view('admin.productos.agregarProducto', compact('categorias'));
-    }
-    public function storeProducto(Request $request){
-        $validatedData = $request->validate([
-            'id_categoria' => 'required|exists:categorias,id_categoria',
-            'nombre' => 'required|string|max:120',
-            'descripcion' => 'nullable|string|min:0|max:500',
-            'precio' => 'required|numeric|min:0.1',
-            'imagen' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'stock' => 'required|integer|min:0',
-            'estado' => 'required|in:Disponible,Agotado'
-    ]);
-
-        $producto = new Producto();
-        $producto->id_categoria = $validatedData['id_categoria'];
-        $producto->nombre = $validatedData['nombre'];
-        $producto->descripcion = $validatedData['descripcion'] ?? null;
-        $producto->precio = $validatedData['precio'];
-        $producto->stock = $validatedData['stock'];
-        $producto->estado = $validatedData['estado'];
-
-        if ($request->hasFile('imagen')) {
-            $imagenPath = $request->file('imagen')->store('productos', 'public');
-            $producto->imagen = $imagenPath;
+        try {
+            $categorias = Categoria::all();
+            return view('admin.productos.agregarProducto', compact('categorias'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
+    }
 
-        $producto->save();
+    public function storeProducto(Request $request){
+        try {
+            $validatedData = $request->validate([
+                'id_categoria' => 'required|exists:categorias,id_categoria',
+                'nombre' => 'required|string|max:120',
+                'descripcion' => 'nullable|string|min:0|max:500',
+                'precio' => 'required|numeric|min:0.1',
+                'imagen' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+                'stock' => 'required|integer|min:0',
+                'estado' => 'required|in:Disponible,Agotado'
+            ]);
 
-        return redirect()
-            ->route('admin.productos')
-            ->with('success', '✅ Producto agregado correctamente.');
+            $producto = new Producto();
+            $producto->id_categoria = $validatedData['id_categoria'];
+            $producto->nombre = $validatedData['nombre'];
+            $producto->descripcion = $validatedData['descripcion'] ?? null;
+            $producto->precio = $validatedData['precio'];
+            $producto->stock = $validatedData['stock'];
+            $producto->estado = $validatedData['estado'];
+
+            if ($request->hasFile('imagen')) {
+                $imagenPath = $request->file('imagen')->store('productos', 'public');
+                $producto->imagen = $imagenPath;
+            }
+
+            $producto->save();
+
+            return redirect()
+                ->route('admin.productos')
+                ->with('success', '✅ Producto agregado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function detalleProducto($id) {
-        $producto = Producto::with('categoria')->findOrFail($id);
-        return view('admin.productos.detalleProducto', compact('producto'));
+        try {
+            $producto = Producto::with('categoria')->findOrFail($id);
+            return view('admin.productos.detalleProducto', compact('producto'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function formEditarProducto($id) {
-        $producto = Producto::findOrFail($id);
-        $categorias = Categoria::all();
-        return view('admin.productos.editarProducto', compact('producto', 'categorias'));
+        try {
+            $producto = Producto::findOrFail($id);
+            $categorias = Categoria::all();
+            return view('admin.productos.editarProducto', compact('producto', 'categorias'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function updateProducto(Request $request, $id) {
-        $producto = Producto::findOrFail($id);
+        try {
+            $producto = Producto::findOrFail($id);
 
-        $validatedData = $request->validate([
-            'id_categoria' => 'required|exists:categorias,id_categoria',
-            'nombre' => 'required|string|max:120',
-            'descripcion' => 'nullable|string|min:0|max:500',
-            'precio' => 'required|numeric|min:0.1',
-            'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'stock' => 'required|integer|min:0',
-            'estado' => 'required|in:Disponible,Agotado'
-        ]);
+            $validatedData = $request->validate([
+                'id_categoria' => 'required|exists:categorias,id_categoria',
+                'nombre' => 'required|string|max:120',
+                'descripcion' => 'nullable|string|min:0|max:500',
+                'precio' => 'required|numeric|min:0.1',
+                'imagen' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+                'stock' => 'required|integer|min:0',
+                'estado' => 'required|in:Disponible,Agotado'
+            ]);
 
-        $producto->id_categoria = $validatedData['id_categoria'];
-        $producto->nombre = $validatedData['nombre'];
-        $producto->descripcion = $validatedData['descripcion'] ?? null;
-        $producto->precio = $validatedData['precio'];
-        $producto->stock = $validatedData['stock'];
-        $producto->estado = $validatedData['estado'];
+            $producto->id_categoria = $validatedData['id_categoria'];
+            $producto->nombre = $validatedData['nombre'];
+            $producto->descripcion = $validatedData['descripcion'] ?? null;
+            $producto->precio = $validatedData['precio'];
+            $producto->stock = $validatedData['stock'];
+            $producto->estado = $validatedData['estado'];
 
-        if ($request->hasFile('imagen')) {
-            // Eliminar imagen anterior si existe
-            if ($producto->imagen) {
-                Storage::disk('public')->delete($producto->imagen);
+            if ($request->hasFile('imagen')) {
+                // Eliminar imagen anterior si existe
+                if ($producto->imagen) {
+                    Storage::disk('public')->delete($producto->imagen);
+                }
+                $imagenPath = $request->file('imagen')->store('productos', 'public');
+                $producto->imagen = $imagenPath;
             }
-            $imagenPath = $request->file('imagen')->store('productos', 'public');
-            $producto->imagen = $imagenPath;
+
+            $producto->save();
+
+            return redirect()
+                ->route('admin.productos')
+                ->with('success', '✅ Producto actualizado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        $producto->save();
-
-        return redirect()
-            ->route('admin.productos')
-            ->with('success', '✅ Producto actualizado correctamente.');
     }
 
-        /**
+    /**
      * Elimina un producto y su imagen (si existe).
      *
      * @param  int  $id
      * @return \Illuminate\Http\RedirectResponse
      */
-
-
     public function eliminarProducto($id) {
-        $producto = Producto::findOrFail($id);
+        try {
+            $producto = Producto::findOrFail($id);
 
-        // Eliminar imagen si existe
-        if ($producto->imagen) {
-            Storage::disk('public')->delete($producto->imagen);
+            // Eliminar imagen si existe
+            if ($producto->imagen) {
+                Storage::disk('public')->delete($producto->imagen);
+            }
+
+            $producto->delete();
+
+            return redirect()
+                ->route('admin.productos')
+                ->with('success', '✅ Producto eliminado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        $producto->delete();
-
-        return redirect()
-            ->route('admin.productos')
-            ->with('success', '✅ Producto eliminado correctamente.');
     }
 
     public function personalizados() {
-        $personalizados = Personalizacion::with('usuario')
-            ->orderBy('fecha_solicitud', 'desc')
-            ->get();
+        try {
+            $personalizados = Personalizacion::with('usuario')
+                ->orderBy('fecha_solicitud', 'desc')
+                ->get();
 
-        return view('admin.personalizados.lista-personalizados', compact('personalizados'));
+            return view('admin.personalizados.lista-personalizados', compact('personalizados'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function detallesPersonalizado($id)
     {
-        $personalizado = Personalizacion::with('usuario')
-            ->findOrFail($id);
+        try {
+            $personalizado = Personalizacion::with('usuario')
+                ->findOrFail($id);
 
-        return view('admin.personalizados.detalles-personalizado', compact('personalizado'));
-    
-    
+            return view('admin.personalizados.detalles-personalizado', compact('personalizado'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function actualizarEstadoPersonalizado(Request $request, $id)
     {
-        $request->validate([
-            'estado' => 'required|in:Pendiente,En Diseño,Aprobado,Rechazado,Entregado'
-        ]);
+        try {
+            $request->validate([
+                'estado' => 'required|in:Pendiente,En Diseño,Aprobado,Rechazado,Entregado'
+            ]);
 
-        $personalizado = Personalizacion::findOrFail($id);
-        $personalizado->estado = $request->estado;
-        $personalizado->save();
+            $personalizado = Personalizacion::findOrFail($id);
+            $personalizado->estado = $request->estado;
+            $personalizado->save();
 
-        return redirect()
-            ->back()
-            ->with('success', 'Estado actualizado correctamente.');
+            return redirect()
+                ->back()
+                ->with('success', 'Estado actualizado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function actualizarCostoPersonalizado(Request $request, $id)
     {
-        $request->validate([
-            'costo_estimado' => 'required|numeric|min:1'
-        ]);
+        try {
+            $request->validate([
+                'costo_estimado' => 'required|numeric|min:1'
+            ]);
 
-        $personalizado = Personalizacion::findOrFail($id);
-        $personalizado->costo_estimado = $request->costo_estimado;
-        $personalizado->save();
+            $personalizado = Personalizacion::findOrFail($id);
+            $personalizado->costo_estimado = $request->costo_estimado;
+            $personalizado->save();
 
-        return redirect()
-            ->back()
-            ->with('success', 'Costo estimado actualizado correctamente.');
+            return redirect()
+                ->back()
+                ->with('success', 'Costo estimado actualizado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
-
-    
     public function verPedidos(Request $request)
-{
-    $estado = $request->get('estado');
-    $pago   = $request->get('pago');
+    {
+        try {
+            $estado = $request->get('estado');
+            $pago   = $request->get('pago');
 
-    $query = Pedido::with(['usuario', 'pago']);
+            $query = Pedido::with(['usuario', 'pago']);
 
-    // Filtro por estado
-    if ($estado && $estado !== 'Todos') {
-        $query->where('estado', $estado);
+            // Filtro por estado
+            if ($estado && $estado !== 'Todos') {
+                $query->where('estado', $estado);
+            }
+
+            // Filtro por mActodo de pago
+            if ($pago && $pago !== 'Todos') {
+                $query->whereHas('pago', function ($q) use ($pago) {
+                    $q->where('metodo_pago', $pago);
+                });
+            }
+
+            $pedidos = $query->orderBy('id_pedido', 'DESC')->get();
+
+            return view('admin.pedidos.gestion-pedidos', compact('pedidos', 'estado', 'pago'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
-
-    // Filtro por método de pago
-    if ($pago && $pago !== 'Todos') {
-        $query->whereHas('pago', function ($q) use ($pago) {
-            $q->where('metodo_pago', $pago);
-        });
-    }
-
-    $pedidos = $query->orderBy('id_pedido', 'DESC')->get();
-
-    return view('admin.pedidos.gestion-pedidos', compact('pedidos', 'estado', 'pago'));
-}
-
 
     public function detallesPedido($id)
     {
-        $pedido = Pedido::with(['usuario', 'items'])->findOrFail($id);
-        return view('admin.pedidos.detalles-pedido', compact('pedido'));
+        try {
+            $pedido = Pedido::with(['usuario', 'items'])->findOrFail($id);
+            return view('admin.pedidos.detalles-pedido', compact('pedido'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function actualizarEstado(Request $request, $id)
     {
-        $request->validate([
-            'estado' => 'required|in:Pendiente,Preparación,Enviado,Entregado,Cancelado'
-        ]);
+        try {
+            $request->validate([
+                'estado' => 'required|in:Pendiente,Preparación,Enviado,Entregado,Cancelado'
+            ]);
 
-        $pedido = Pedido::findOrFail($id);
-        $pedido->estado = $request->estado;
-        $pedido->save();
+            $pedido = Pedido::findOrFail($id);
+            $pedido->estado = $request->estado;
+            $pedido->save();
 
-        return redirect()->back()->with('success', 'Estado actualizado correctamente.');
+            return redirect()->back()->with('success', 'Estado actualizado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
-
     public function categorias() {
-        $categorias = Categoria::with([
-                'productos:id_producto,id_categoria,nombre'
-            ])
-            ->withCount('productos')
-            ->orderBy('nombre')
-            ->get();
+        try {
+            $categorias = Categoria::with([
+                    'productos:id_producto,id_categoria,nombre'
+                ])
+                ->withCount('productos')
+                ->orderBy('nombre')
+                ->get();
 
-        $totales = [
-            'total' => $categorias->count(),
-            'con_productos' => $categorias->where('productos_count', '>', 0)->count(),
-            'productos_asociados' => $categorias->sum('productos_count'),
-        ];
+            $totales = [
+                'total' => $categorias->count(),
+                'con_productos' => $categorias->where('productos_count', '>', 0)->count(),
+                'productos_asociados' => $categorias->sum('productos_count'),
+            ];
 
-        return view('admin.categorias.categorias', compact('categorias', 'totales'));
+            return view('admin.categorias.categorias', compact('categorias', 'totales'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function crearCategoria()
     {
-        return view('admin.categorias.crear');
+        try {
+            return view('admin.categorias.crear');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function storeCategoria(Request $request)
     {
-        $validated = $request->validate($this->categoriaRules());
+        try {
+            $validated = $request->validate($this->categoriaRules());
 
-        Categoria::create($validated);
+            Categoria::create($validated);
 
-        return redirect()
-            ->route('admin.categorias')
-            ->with('success', 'Categoria creada correctamente.');
+            return redirect()
+                ->route('admin.categorias')
+                ->with('success', 'Categoria creada correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function editarCategoria($id)
     {
-        $categoria = Categoria::findOrFail($id);
+        try {
+            $categoria = Categoria::findOrFail($id);
 
-        return view('admin.categorias.editar', compact('categoria'));
+            return view('admin.categorias.editar', compact('categoria'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function updateCategoria(Request $request, $id)
     {
-        $categoria = Categoria::findOrFail($id);
+        try {
+            $categoria = Categoria::findOrFail($id);
 
-        $validated = $request->validate($this->categoriaRules($categoria));
+            $validated = $request->validate($this->categoriaRules($categoria));
 
-        $categoria->update($validated);
+            $categoria->update($validated);
 
-        return redirect()
-            ->route('admin.categorias')
-            ->with('success', 'Categoria actualizada correctamente.');
+            return redirect()
+                ->route('admin.categorias')
+                ->with('success', 'Categoria actualizada correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function eliminarCategoria($id)
     {
-        $categoria = Categoria::withCount('productos')->findOrFail($id);
+        try {
+            $categoria = Categoria::withCount('productos')->findOrFail($id);
 
-        if ($categoria->productos_count > 0) {
+            if ($categoria->productos_count > 0) {
+                return redirect()
+                    ->route('admin.categorias')
+                    ->with('error', 'No puedes eliminar una categoria con productos asociados.');
+            }
+
+            $categoria->delete();
+
             return redirect()
                 ->route('admin.categorias')
-                ->with('error', 'No puedes eliminar una categoria con productos asociados.');
+                ->with('success', 'Categoria eliminada correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        $categoria->delete();
-
-        return redirect()
-            ->route('admin.categorias')
-            ->with('success', 'Categoria eliminada correctamente.');
     }
 
     public function proveedores()
     {
-        $proveedores = Proveedor::orderBy('nombre')->get();
+        try {
+            $proveedores = Proveedor::orderBy('nombre')->get();
 
-        $totales = [
-            'total' => $proveedores->count(),
-            'activos' => $proveedores->where('estado', 'Activo')->count(),
-        ];
+            $totales = [
+                'total' => $proveedores->count(),
+                'activos' => $proveedores->where('estado', 'Activo')->count(),
+            ];
 
-        return view('admin.proveedores.proveedor', compact('proveedores', 'totales'));
+            return view('admin.proveedores.proveedor', compact('proveedores', 'totales'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function crearProveedor()
     {
-        return view('admin.proveedores.crear');
+        try {
+            return view('admin.proveedores.crear');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function storeProveedor(Request $request)
     {
-        $validated = $request->validate($this->proveedorRules());
+        try {
+            $validated = $request->validate($this->proveedorRules());
 
-        Proveedor::create($validated);
+            Proveedor::create($validated);
 
-        return redirect()
-            ->route('admin.proveedores')
-            ->with('success', 'Proveedor registrado correctamente.');
+            return redirect()
+                ->route('admin.proveedores')
+                ->with('success', 'Proveedor registrado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function editarProveedor($id)
     {
-        $proveedor = Proveedor::findOrFail($id);
+        try {
+            $proveedor = Proveedor::findOrFail($id);
 
-        return view('admin.proveedores.editar', compact('proveedor'));
+            return view('admin.proveedores.editar', compact('proveedor'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function updateProveedor(Request $request, $id)
     {
-        $proveedor = Proveedor::findOrFail($id);
+        try {
+            $proveedor = Proveedor::findOrFail($id);
 
-        $validated = $request->validate($this->proveedorRules($proveedor));
+            $validated = $request->validate($this->proveedorRules($proveedor));
 
-        $proveedor->update($validated);
+            $proveedor->update($validated);
 
-        return redirect()
-            ->route('admin.proveedores')
-            ->with('success', 'Proveedor actualizado correctamente.');
+            return redirect()
+                ->route('admin.proveedores')
+                ->with('success', 'Proveedor actualizado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     public function eliminarProveedor($id)
     {
-        $proveedor = Proveedor::findOrFail($id);
-        $proveedor->delete();
+        try {
+            $proveedor = Proveedor::findOrFail($id);
+            $proveedor->delete();
 
-        return redirect()
-            ->route('admin.proveedores')
-            ->with('success', 'Proveedor eliminado correctamente.');
+            return redirect()
+                ->route('admin.proveedores')
+                ->with('success', 'Proveedor eliminado correctamente.');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
     private function categoriaRules(?Categoria $categoria = null): array
