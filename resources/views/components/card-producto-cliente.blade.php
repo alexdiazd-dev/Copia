@@ -38,13 +38,13 @@
         
     </div>
 
-    {{-- FOOTER: SE MANTIENE IGUAL, INTACTO --}}
+    {{-- FOOTER: BOTONES MEJORADOS --}}
     <div class="card-footer bg-white border-0 d-flex align-items-center gap-2 pb-3 px-3 mt-auto">
 
-        {{-- VER DETALLES (USA TU MODAL, NO SE CAMBIA NADA) --}}
+        {{-- VER DETALLES - BOTÓN SECUNDARIO --}}
         <button 
             type="button"
-            class="btn btn-detalle rounded-pill btn-sm px-3 btn-ver-detalle"
+            class="btn btn-ver-detalle flex-grow-1 fw-semibold text-brown border-0 shadow-sm"
             data-id="{{ $id }}"
             data-nombre="{{ $nombre }}"
             data-descripcion="{{ $descripcion }}"
@@ -52,11 +52,14 @@
             data-imagen="{{ asset('storage/' . $imagen) }}"
             data-categoria="{{ $categoria }}"
             data-ver="{{ $ver }}"
+            style="background: #f7f1fd; border-radius: 16px; padding: 10px 16px; font-size: 0.9rem; transition: all 0.3s ease;"
+            onmouseover="this.style.boxShadow='0 4px 12px rgba(183, 148, 244, 0.3)'; this.style.transform='translateY(-1px)';"
+            onmouseout="this.style.boxShadow='0 2px 6px rgba(0,0,0,0.08)'; this.style.transform='translateY(0)';"
         >
-            Ver detalles
+            <i class="bi bi-eye me-1"></i> Ver detalles
         </button>
 
-        <div class="ms-auto d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
 
             <div class="qty-bubble d-none" data-product-id="{{ $id }}">
                 <button class="btn icon-btn btn-card-remove" data-id="{{ $id }}">
@@ -71,14 +74,17 @@
                 </button>
             </div>
 
-            {{-- AGREGAR AL CARRITO – SE MANTIENE EXACTO --}}
+            {{-- AGREGAR AL CARRITO - BOTÓN PRINCIPAL --}}
             <button 
                 type="button"
-                class="btn btn-agregar-carrito rounded-pill btn-sm px-3"
+                class="btn btn-agregar-carrito fw-semibold text-white border-0 shadow-sm"
                 data-id="{{ $id }}"
                 data-nombre="{{ $nombre }}"
                 data-precio="{{ $precio }}"
                 data-imagen="{{ $imagen }}"
+                style="background: linear-gradient(135deg, #c79d77 0%, #b88a67 100%); border-radius: 16px; padding: 10px 20px; font-size: 0.9rem; transition: all 0.3s ease;"
+                onmouseover="this.style.boxShadow='0 6px 16px rgba(199, 157, 119, 0.4)'; this.style.transform='translateY(-2px)';"
+                onmouseout="this.style.boxShadow='0 2px 6px rgba(0,0,0,0.08)'; this.style.transform='translateY(0)';"
             >
                 <i class="bi bi-bag-heart me-1"></i> Agregar
             </button>
