@@ -111,7 +111,7 @@
                 <div class="col-md-6">
                     <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
                         <div class="ratio ratio-16x9">
-                            <img src="https://images.unsplash.com/photo-1511690002384-421007d59aae?auto=format&fit=crop&w=1200&q=80" class="w-100 h-100" style="object-fit:cover;" alt="Catering">
+                            <img src="https://effimer.com/blog/wp-content/uploads/2022/02/consejos-organizar-catering-exitoso_Mesa-de-trabajo-1-1080x675.jpg" class="w-100 h-100" style="object-fit:cover;" alt="Catering">
                         </div>
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown">Catering</h5>
@@ -123,7 +123,7 @@
                 <div class="col-md-6">
                     <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
                         <div class="ratio ratio-16x9">
-                            <img src="https://images.unsplash.com/photo-1541976844346-f18aeac57e04?auto=format&fit=crop&w=1200&q=80" class="w-100 h-100" style="object-fit:cover;" alt="Corporativos">
+                            <img src="{{ asset('imagenes/personalizados.jpg') }}" class="w-100 h-100" style="object-fit:cover;" alt="Personalizados">
                         </div>
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown">Pedidos Personalizados</h5>
