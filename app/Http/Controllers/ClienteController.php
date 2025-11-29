@@ -139,6 +139,10 @@ class ClienteController extends Controller
     {
         // Verificar autenticación
         if (!session()->has('usuario_id')) {
+            // Guardar datos del formulario en sesión antes de redirigir
+            session(['form_personalizado' => $request->except('_token', 'imagen_referencia')]);
+            session(['url.intended' => route('cliente.personalizados.nueva')]);
+            
             return redirect()->route('login')
                 ->with('error', 'Debes iniciar sesión para enviar una solicitud personalizada.');
         }
@@ -212,6 +216,9 @@ class ClienteController extends Controller
             'costo_estimado' => $costo, // El admin lo define luego
             'estado' => 'Pendiente'
     ]);
+
+        // Limpiar datos del formulario de la sesión
+        session()->forget('form_personalizado');
 
         return redirect()
             ->route('cliente.personalizados')

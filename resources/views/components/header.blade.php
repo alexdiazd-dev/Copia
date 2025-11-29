@@ -63,7 +63,7 @@
 
             <!-- CARRITO -->
             <div class="position-relative">
-                <button id="btnCarrito" class="btn btn-light border rounded-circle d-flex align-items-center justify-content-center icon-circle">
+                <button id="btnCarrito" class="btn p-0 border-0 d-flex align-items-center justify-content-center" style="background: transparent;">
                     <i class="bi bi-cart3 fs-5 text-brown"></i>
                 </button>
 

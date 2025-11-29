@@ -2,6 +2,10 @@
 
 @section('titulo', "Nueva Solicitud de Producto Personalizado")
 
+@php
+    // Recuperar datos del formulario de la sesión si existen
+    $formData = session('form_personalizado', []);
+@endphp
 
 @section('barra_navegacion')
     <x-nav-cliente active="personalizados" />
@@ -43,7 +47,7 @@
                         required
                         placeholder="Describe detalladamente cómo quieres tu producto personalizado..."
                         style="background-color:#fdf8f4;"
-                    >{{ old('descripcion') }}</textarea>
+                    >{{ old('descripcion', $formData['descripcion'] ?? '') }}</textarea>
                     @error('descripcion')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
@@ -59,9 +63,9 @@
                             style="background-color:#fdf8f4;"
                         >
                             <option value="">Selecciona el tamaño</option>
-                            <option value="Pequeño (15cm)" {{ old('tamano') == 'Pequeño (15cm)' ? 'selected' : '' }}>Pequeño (15cm)</option>
-                            <option value="Mediano (20cm)" {{ old('tamano') == 'Mediano (20cm)' ? 'selected' : '' }}>Mediano (20cm)</option>
-                            <option value="Grande (3 pisos)" {{ old('tamano') == 'Grande (3 pisos)' ? 'selected' : '' }}>Grande (3 pisos)</option>
+                            <option value="Pequeño (15cm)" {{ old('tamano', $formData['tamano'] ?? '') == 'Pequeño (15cm)' ? 'selected' : '' }}>Pequeño (15cm)</option>
+                            <option value="Mediano (20cm)" {{ old('tamano', $formData['tamano'] ?? '') == 'Mediano (20cm)' ? 'selected' : '' }}>Mediano (20cm)</option>
+                            <option value="Grande (3 pisos)" {{ old('tamano', $formData['tamano'] ?? '') == 'Grande (3 pisos)' ? 'selected' : '' }}>Grande (3 pisos)</option>
                         </select>
                         @error('tamano')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
@@ -78,7 +82,7 @@
                         >
                             <option value="">Selecciona el sabor</option>
                             @foreach(['Vainilla','Chocolate','Red Velvet','Fresa','Combinado'] as $sabor)
-                                <option value="{{ $sabor }}" {{ old('sabor') == $sabor ? 'selected' : '' }}>{{ $sabor }}</option>
+                                <option value="{{ $sabor }}" {{ old('sabor', $formData['sabor'] ?? '') == $sabor ? 'selected' : '' }}>{{ $sabor }}</option>
                             @endforeach
                         </select>
                         @error('sabor')
@@ -97,7 +101,7 @@
                         >
                             <option value="">Selecciona la ocasión</option>
                             @foreach(['Cumpleaños','Boda','Aniversario','Corporativo','Otro'] as $oc)
-                                <option value="{{ $oc }}" {{ old('ocasion') == $oc ? 'selected' : '' }}>{{ $oc }}</option>
+                                <option value="{{ $oc }}" {{ old('ocasion', $formData['ocasion'] ?? '') == $oc ? 'selected' : '' }}>{{ $oc }}</option>
                             @endforeach
                         </select>
                         @error('ocasion')
@@ -133,7 +137,7 @@
                         rows="3"
                         placeholder="Alergias, preferencias especiales, detalles importantes..."
                         style="background-color:#fdf8f4;"
-                    >{{ old('notas_adicionales') }}</textarea>
+                    >{{ old('notas_adicionales', $formData['notas_adicionales'] ?? '') }}</textarea>
                     @error('notas_adicionales')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
