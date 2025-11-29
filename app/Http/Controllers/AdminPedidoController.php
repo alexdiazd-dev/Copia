@@ -41,7 +41,7 @@ class AdminPedidoController extends Controller
     public function detallesPedido($id)
     {
         // Obtener pedido + usuario + detalles + productos
-        $pedido = Pedido::with(['usuario', 'detalles.producto', 'pago'])
+        $pedido = Pedido::with(['usuario', 'detalles.producto', 'pagos'])
             ->findOrFail($id);
 
         return view('admin.pedidos.detalles-pedido', compact('pedido'));

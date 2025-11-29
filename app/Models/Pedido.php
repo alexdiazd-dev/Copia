@@ -44,7 +44,7 @@ class Pedido extends Model
 
     public function pagos()
     {
-        return $this->hasMany(Pago::class, 'id_pedido', 'id_pedido');
+        return $this->hasOne(Pago::class, 'id_pedido', 'id_pedido');
     }
 
     public function envio()
