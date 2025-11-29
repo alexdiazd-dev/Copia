@@ -20,7 +20,7 @@
                                     <input type="text" name="nombre" class="form-control rounded-4 border-0 shadow-sm" placeholder="Nombres Completos *" style="background:#fdfaf6;" value="{{ old('nombre', session('nombre')) }}" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" name="apellidos" class="form-control rounded-4 border-0 shadow-sm" placeholder="Apellidos Completos *" style="background:#fdfaf6;" value="{{ old('apellidos', session('apellido')) }}"required>
+                                    <input type="text" name="apellidos" class="form-control rounded-4 border-0 shadow-sm" placeholder="Apellidos Completos *" style="background:#fdfaf6;" value="{{ old('apellidos', session('apellido')) }}" required>
                                 </div>
                                 <div class="col-md-6">
                                     <input type="text" name="telefono" class="form-control rounded-4 border-0 shadow-sm" placeholder="Teléfono *" style="background:#fdfaf6;" pattern="[0-9]{9}" maxlength="9" value="{{ old('telefono', session('telefono')) }}" required>
