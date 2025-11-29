@@ -40,59 +40,6 @@
         font-weight: 600;
         color: #4b3c3a;
     }
-    /* Responsivo carrito y sticky de acciones */
-    #carritoSidebar {
-        width: 100%;
-        max-width: 420px;
-        right: -100%;
-    }
-    #carritoConProductos {
-        display: none;
-        flex-direction: column;
-        min-height: 0;
-        gap: 0.75rem;
-    }
-    .carrito-lista-scroll {
-        max-height: 45vh;
-        overflow-y: auto;
-        overflow-x: hidden;
-        padding-right: 4px;
-    }
-    .carrito-item .flex-grow-1 {
-        min-width: 0;
-    }
-    .carrito-actions {
-        position: sticky;
-        bottom: 0;
-        background: #fffaf8;
-        padding-top: 0.75rem;
-    }
-    @media (max-width: 768px) {
-        #carritoSidebar {
-            padding: 1.1rem;
-        }
-        .carrito-lista-scroll {
-            max-height: 50vh;
-        }
-    }
-    @media (max-width: 576px) {
-        #carritoSidebar {
-            max-width: 100%;
-            right: -100%;
-        }
-        .carrito-item img {
-            width: 60px !important;
-            height: 60px !important;
-        }
-        .cart-qty, .qty-bubble {
-            gap: 6px;
-            padding: 6px 8px;
-        }
-        .cart-qty .icon-btn, .qty-bubble .icon-btn {
-            width: 28px;
-            height: 28px;
-        }
-    }
 </style>
 
 <div 
@@ -143,13 +90,9 @@
             <h6 class="fw-semibold text-brown">Tu carrito está vacío</h6>
             <p class="text-muted small">Agrega productos desde el catálogo</p>
 
-            <x-button 
-                texto="Ver Catálogo"
-                color="agregar"
-                size="md"
-                ruta="{{ route('cliente.catalogo') }}"
-                extraClasses="mt-2"
-            />
+            <a href="{{ route('cliente.catalogo') }}" class="btn-carrito-catalogo mt-2">
+                Ver Catálogo
+            </a>
         </div>
 
         {{-- --- ESTADO CON PRODUCTOS --- --}}
@@ -187,25 +130,25 @@
                 {{-- BOTONES FINALES --}}
                 <div class="d-flex flex-column gap-2 mt-3">
 
-                    {{-- Botón Vaciar Carrito --}}
-                    <x-button 
-                        texto="Vaciar Carrito"
-                        color="cancelar"
-                        size="md"
-                        type="button"
-                        id="vaciarCarritoBtn"
-                    />
+                {{-- Botón Vaciar Carrito --}}
+                <x-button 
+                    texto="Vaciar Carrito"
+                    color="cancelar"
+                    size="md"
+                    type="button"
+                    id="vaciarCarritoBtn"
+                />
 
-                    {{-- Botón Proceder Pago --}}
-                    <x-button 
-                        texto="Proceder al Pago"
-                        color="agregar"
-                        size="md"
-                        ruta="{{ route('cliente.pasarela.pago') }}"
-                        id="btnProcederPago"
-                    />
-                </div>
+                {{-- Botón Proceder Pago --}}
+                <x-button 
+                    texto="Proceder al Pago"
+                    color="agregar"
+                    size="md"
+                    ruta="{{ route('cliente.pasarela.pago') }}"
+                    id="btnProcederPago"
+                />
             </div>
+
 
         </div>
     </div>
@@ -458,7 +401,7 @@
     const btnProcederPago = document.getElementById('btnProcederPago');
     if (btnProcederPago) {
         btnProcederPago.addEventListener('click', function(e) {
-            const isAuth = {{ session()->has('usuario_id') ? 'true' : 'false' }};
+            const isAuth = this.getAttribute('data-auth') === '1';
             
             if (!isAuth) {
                 e.preventDefault();
@@ -568,3 +511,4 @@
 
 </script>
 @endpush
+
