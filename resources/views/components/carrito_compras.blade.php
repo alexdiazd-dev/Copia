@@ -37,6 +37,62 @@
         font-weight: 600;
         color: #4b3c3a;
     }
+
+    /* Botones del carrito - Estilos coherentes con el diseño del proyecto */
+    .btn-carrito-catalogo {
+        background-color: #A89CF3;
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-carrito-catalogo:hover {
+        background-color: #9f92f0;
+        box-shadow: 0 4px 10px rgba(168,156,243,0.4);
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .btn-carrito-vaciar {
+        background-color: #f5f0ff;
+        color: #4b3c3a;
+        border: none;
+        border-radius: 999px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+    .btn-carrito-vaciar:hover {
+        background-color: #e8ddff;
+        color: #4b3c3a;
+    }
+
+    .btn-carrito-pagar {
+        background-color: #A89CF3;
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+    }
+    .btn-carrito-pagar:hover {
+        background-color: #8c7bd8;
+        color: #fff;
+        text-decoration: none;
+    }
 </style>
 
 <div 
@@ -84,13 +140,9 @@
             <h6 class="fw-semibold text-brown">Tu carrito está vacío</h6>
             <p class="text-muted small">Agrega productos desde el catálogo</p>
 
-            <x-button 
-                texto="Ver Catálogo"
-                color="agregar"
-                size="md"
-                ruta="{{ route('cliente.catalogo') }}"
-                extraClasses="mt-2"
-            />
+            <a href="{{ route('cliente.catalogo') }}" class="btn-carrito-catalogo mt-2">
+                Ver Catálogo
+            </a>
         </div>
 
         {{-- --- ESTADO CON PRODUCTOS (placeholder por ahora) --- --}}
@@ -128,23 +180,17 @@
             <div class="d-flex flex-column gap-2 mt-3">
 
                 {{-- Botón Vaciar Carrito --}}
-                <x-button 
-                    texto="Vaciar Carrito"
-                    color="cancelar"
-                    size="md"
-                    type="button"
-                    id="vaciarCarritoBtn"
-                />
+                <button type="button" id="vaciarCarritoBtn" class="btn-carrito-vaciar">
+                    Vaciar Carrito
+                </button>
 
-                {{-- Botón Proceder Pago --}}
-                <x-button 
-                    texto="Proceder al Pago"
-                    color="agregar"
-                    size="md"
-                    ruta="{{ route('cliente.pasarela.pago') }}"
-                    id="btnProcederPago"
-                />
+                {{-- Botón Proceder al Pago --}}
+                <a href="{{ route('cliente.pasarela.pago') }}" id="btnProcederPago" class="btn-carrito-pagar" data-auth="{{ session()->has('usuario_id') ? '1' : '0' }}">
+                    Proceder al Pago
+                </a>
+
             </div>
+
 
         </div>
     </div>
@@ -397,11 +443,10 @@
     const btnProcederPago = document.getElementById('btnProcederPago');
     if (btnProcederPago) {
         btnProcederPago.addEventListener('click', function(e) {
-            const isAuth = {{ session()->has('usuario_id') ? 'true' : 'false' }};
+            const isAuth = this.getAttribute('data-auth') === '1';
             
             if (!isAuth) {
                 e.preventDefault();
-                const currentUrl = window.location.href;
                 const loginUrlWithBack = "{{ route('login') }}?back=" + encodeURIComponent("{{ route('cliente.pasarela.pago') }}");
                 window.location.href = loginUrlWithBack;
             }
@@ -508,3 +553,4 @@
 
 </script>
 @endpush
+
