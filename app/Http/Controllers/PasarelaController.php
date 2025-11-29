@@ -6,154 +6,154 @@ use Illuminate\Http\Request;
 use App\Models\Pedido;
 use App\Models\DetallePedido;
 use App\Models\Pago;
+use App\Models\Envio;
 
 class PasarelaController extends Controller
 {
     /* ============================================================
-       PASO 1: FORMULARIO DE ENVÍO (GET)
+       CHECKOUT (GET) → carga la vista donde está TODO
     ============================================================ */
-    public function envio()
-    {
-        return view('cliente.pasarela.envio');
+    public function pago()
+{
+    $carrito = session('carrito', []);
+    $total = 0;
+    $subtotal = 0;
+    $envio = 'Delivery';
+
+    $usuarioNombre = session('nombre');
+    $usuarioCorreo = session('correo');
+    $usuarioApellido = session('apellido');
+    $usuarioTelefono = session('telefono');
+
+    foreach ($carrito as $item) {
+        $total += $item['precio'] * $item['cantidad'];
+        $subtotal += $item['precio'] * $item['cantidad'];
     }
 
+    return view('cliente.pasarela.pago', compact(
+        'carrito',
+        'total',
+        'subtotal',
+        'envio',
+        'usuarioNombre',
+        'usuarioCorreo',
+        'usuarioApellido',
+        'usuarioTelefono'
+    ));
+}
+
+
     /* ============================================================
-       PASO 1: GUARDAR DATOS DE ENVÍO (POST)
+       GUARDAR TODO (ENVÍO + PAGO + PEDIDO)
     ============================================================ */
-    public function guardarEnvio(Request $request)
-    {
+    public function guardarPago(Request $request)
+{
+    // VALIDACIÓN BASE
+    $request->validate([
+        'nombre'       => 'required|string',
+        'apellidos'    => 'required|string',
+        'correo'       => 'required|email',
+        'telefono'     => 'required|digits:9',
+        'direccion'    => 'required|string',
+        'ciudad'       => 'required|string',
+        'metodo'       => 'required|in:Yape,Tarjeta,Contra Entrega'
+    ]);
+
+    // VALIDACIONES SEGÚN MÉTODO
+    if ($request->metodo === 'Tarjeta') {
         $request->validate([
-            'nombre'       => 'required|regex:/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/',
-            'apellido'     => 'required|regex:/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/',
-            'correo'       => 'required|email',
-            'telefono'     => 'required|digits:9',
-            'direccion'    => 'required|string',
-            'ciudad'       => 'required|regex:/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/',
-            'departamento' => 'required|regex:/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/',
-            'notas'        => 'nullable|string',
+            'tarjeta_numero' => 'required|digits:16',
+            'tarjeta_nombre' => ['required','regex:/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/'],
+            'tarjeta_fecha'  => ['required','regex:/^(0[1-9]|1[0-2])\/[0-9]{2}$/'],
+            'tarjeta_cvv'    => 'required|digits:3',
         ]);
-
-        session(['envio' => $request->all()]);
-
-        return redirect()->route('cliente.pasarela.pago');
     }
 
-    /* ============================================================
-       PASO 2: MÉTODO DE PAGO (GET)
-    ============================================================ */
-    public function pago(){
-        // Renderizar el paso de pago con el total actual
-        $carrito = session('carrito', []);
-        $total = 0;
-        $subtotal = 0;
-        $envio = 'Delivery';
-        $usuarioNombre = session('nombre');
-        $usuarioCorreo = session('correo');
-        foreach ($carrito as $item) {
-            $total += $item['precio'] * $item['cantidad'];
-            $subtotal += $item['precio'] * $item['cantidad'];
-        }
-        return view('cliente.pasarela.pago', compact('carrito', 'total', 'subtotal', 'envio', 'usuarioNombre', 'usuarioCorreo'));
-    }
-
-    /* ============================================================
-       PASO 2: GUARDAR MÉTODO DE PAGO (POST)
-    ============================================================ */
-    public function guardarPago(Request $request){
-        // 1. Validar que seleccionaron un método de pago
+    if ($request->metodo === 'Contra Entrega') {
+        // validación opcional: efectivo_billete
         $request->validate([
-            'metodo' => 'required|in:Yape,Plin,Tarjeta,Contra Entrega'
+            'efectivo_billete' => 'nullable|string'
         ]);
-
-        // 2. Validaciones específicas por método seleccionado
-        if ($request->metodo === 'Tarjeta') {
-
-            $request->validate([
-            'tarjeta_numero' => ['required','digits:16'],
-
-            // Solo letras y espacios
-            'tarjeta_nombre' => ['required','regex:#^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$#'],
-
-            // Formato MM/AA usando delimitador #
-            'tarjeta_fecha' => ['required','regex:#^(0[1-9]|1[0-2])/[0-9]{2}$#'],
-
-            // 3 dígitos numéricos
-            'tarjeta_cvv' => ['required','digits:3'],
-            ]);
-
-        } elseif ($request->metodo === 'Contra Entrega') {
-
-            // Si quieres validar algo adicional en efectivo, aquí va
-            // Por ahora no requiere nada obligatorio
-
-        } elseif (in_array($request->metodo, ['Yape', 'Plin'])) {
-
-            // Opcional: validar que suba comprobante QR, código, etc.
-            // Por ahora nada obligatorio
-
-        }
-
-        // 3. Guardar selección del método
-        session(['metodo_pago' => $request->metodo]);
-
-        // 4. Ir al paso 3
-        return redirect()->route('cliente.pasarela.confirmacion');
     }
 
+    $carrito = session('carrito', []);
+    if (empty($carrito)) {
+        return redirect()->route('cliente.catalogo')
+            ->with('error', 'Tu carrito está vacío.');
+    }
 
-    /* ============================================================
-       PASO 3: CONFIRMACIÓN Y REGISTRO REAL DEL PEDIDO
-    ============================================================ */
-    public function confirmacion()
-    {
-        // Si no se pasó por el formulario de envío, inicializar datos mínimos para no regresar al paso anterior
-        if (!session()->has('envio')) {
-            session(['envio' => ['tipo' => 'delivery']]);
-        }
-        if (!session()->has('metodo_pago')) {
-            return redirect()->route('cliente.pasarela.pago');
-        }
+    // CALCULAR TOTAL
+    $total = 0;
+    foreach ($carrito as $item) {
+        $total += $item['precio'] * $item['cantidad'];
+    }
 
-        $carrito = session('carrito', []);
+    // CREAR PEDIDO
+    $pedido = Pedido::create([
+        'id_usuario' => session('usuario_id'),
+        'total'      => $total,
+        'estado'     => 'Pendiente'
+    ]);
 
-        if (empty($carrito)) {
-            return redirect()->route('cliente.catalogo')
-                ->with('error', 'Tu carrito está vacío.');
-        }
+    // CREAR ENVÍO
+    Envio::create([
+        'id_pedido'   => $pedido->id_pedido,
+        'nombres'     => $request->nombre,
+        'apellidos'   => $request->apellidos,
+        'telefono'    => $request->telefono,
+        'correo'      => $request->correo,
+        'direccion'   => $request->direccion,
+        'ciudad'      => $request->ciudad,
+        'metodo_pago' => $request->metodo,
+        'costo_envio' => 6.00,
+        'notas'       => $request->notas ?? null,
+    ]);
 
-        // TOTAL DEL PEDIDO
-        $total = 0;
-        foreach ($carrito as $item) {
-            $total += $item['precio'] * $item['cantidad'];
-        }
-
-        // Crear pedido
-        $pedido = Pedido::create([
-            'id_usuario' => session('usuario_id'),
-            'total'      => $total,
-            'estado'     => 'Pendiente'
-        ]);
-
-        // Crear detalle por cada producto del carrito
-        foreach ($carrito as $item) {
-            DetallePedido::create([
-                'id_pedido'  => $pedido->id_pedido,
-                'id_producto'=> $item['id'],
-                'cantidad'   => $item['cantidad'],
-                'subtotal'   => $item['precio'] * $item['cantidad'],
-            ]);
-        }
-
-        // Registrar pago
-        Pago::create([
+    // CREAR DETALLE
+    foreach ($carrito as $item) {
+        DetallePedido::create([
             'id_pedido'   => $pedido->id_pedido,
-            'metodo_pago' => session('metodo_pago'),
-            'monto'       => $total
+            'id_producto' => $item['id'],
+            'cantidad'    => $item['cantidad'],
+            'subtotal'    => $item['precio'] * $item['cantidad'],
         ]);
-
-        // Limpiar sesión
-        session()->forget(['carrito', 'envio', 'metodo_pago']);
-
-        return view('cliente.pasarela.confirmacion', compact('pedido'));
     }
+
+    // REGISTRAR PAGO
+    Pago::create([
+        'id_pedido'   => $pedido->id_pedido,
+        'metodo_pago' => $request->metodo,
+        'monto'       => $total,
+    ]);
+
+    // GUARDAR ID DEL PEDIDO PARA CONFIRMACIÓN
+    session(['pedido_id' => $pedido->id_pedido]);
+
+    // LIMPIAR CARRITO
+    session()->forget('carrito');
+
+    // IR A CONFIRMACIÓN
+    return redirect()->route('cliente.pasarela.confirmacion');
+}
+
+
+    /* ============================================================
+       CONFIRMACIÓN FINAL (GET)
+    ============================================================ */
+    
+    public function confirmacion()
+{
+    $pedidoId = session('pedido_id');
+
+    if (!$pedidoId) {
+        return redirect()->route('cliente.catalogo');
+    }
+
+    $pedido = Pedido::with(['detalles.producto', 'envio'])
+        ->find($pedidoId);
+
+    return view('cliente.pasarela.confirmacion', compact('pedido'));
+}
+
+
 }
