@@ -91,7 +91,7 @@
                                 </div>
                                 <p class="fw-bold text-brown fs-5 text-center">
                                     Monto a pagar:
-                                    <span class="text-primary">S/ {{ $total }}</span>
+                                    <span class="text-primary">S/ {{ number_format($total, 2) }}</span>
                                 </p>
                             </div>
 
@@ -141,7 +141,7 @@
                                     </div>
                                 </div>
                                 <div class="p-3 rounded-3 text-center fw-bold" style="background:#FBECDC;">
-                                    Monto a pagar: <span class="text-primary">S/ {{ $total }}</span>
+                                    Monto a pagar: <span class="text-primary">S/ {{ number_format($total, 2) }}</span>
                                 </div>
                             </div>
 
@@ -164,7 +164,7 @@
 
                                 </div>
                                 <div class="p-3 rounded-3 text-center fw-bold" style="background:#FBECDC;">
-                                    Monto a pagar: <span class="text-primary">S/ {{ $total }}</span>
+                                    Monto a pagar: <span class="text-primary">S/ {{ number_format($total, 2) }}</span>
                                 </div>
                             </div>
 
@@ -213,16 +213,16 @@
                             </div>
                             <div class="pt-3">
                                 <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted">Total parcial</span>
+                                    <span class="text-muted">Subtotal</span>
                                     <span class="fw-semibold text-brown">S/ {{ number_format($subtotal,2) }}</span>
                                 </div>
                                 <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted">Envío</span>
-                                    <span class="fw-semibold text-brown">{{ $envio }}</span>
+                                    <span class="text-muted">Delivery</span>
+                                    <span class="fw-semibold text-brown">S/ 6.00</span>
                                 </div>
                                 <div class="d-flex justify-content-between border-top pt-2">
                                     <span class="fw-bold text-brown">Total</span>
-                                    <span class="fw-bold text-danger">S/ {{ $total }}</span>
+                                    <span class="fw-bold text-danger">S/ {{ number_format($total,2) }}</span>
                                 </div>
                             </div>
 

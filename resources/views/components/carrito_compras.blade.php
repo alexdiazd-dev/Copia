@@ -104,6 +104,20 @@
 
             <hr>
 
+            {{-- SUBTOTAL --}}
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-brown">Subtotal</span>
+                <span id="carritoSubtotal" class="text-brown">S/ 0.00</span>
+            </div>
+
+            {{-- DELIVERY --}}
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-brown">Delivery</span>
+                <span class="text-brown">S/ 6.00</span>
+            </div>
+
+            <hr>
+
             {{-- TOTAL --}}
             <div class="d-flex justify-content-between mb-3">
                 <span class="fw-semibold text-brown">Total</span>
@@ -305,11 +319,14 @@
         const vacio = document.getElementById("carritoVacio");
         const lleno = document.getElementById("carritoConProductos");
         const lista = document.getElementById("listaProductosCarrito");
+        const subtotalSpan = document.getElementById("carritoSubtotal");
         const totalSpan = document.getElementById("carritoTotal");
+        const deliveryCost = 6.00;
 
         if (!carrito || Object.keys(carrito).length === 0) {
             vacio.style.display = "block";
             lleno.style.display = "none";
+            if (subtotalSpan) subtotalSpan.textContent = "S/ 0.00";
             totalSpan.textContent = "S/ 0.00";
             lista.innerHTML = "";
             return;
@@ -320,8 +337,10 @@
 
         lista.innerHTML = "";
 
+        let subtotal = 0;
         Object.values(carrito).forEach(item => {
-            const subtotal = (Number(item.precio) * Number(item.cantidad)).toFixed(2);
+            const itemSubtotal = (Number(item.precio) * Number(item.cantidad));
+            subtotal += itemSubtotal;
             lista.innerHTML += `
                 <div class="d-flex align-items-center gap-3 mb-3 carrito-item" data-id="${item.id}">
                     <img src="${item.imagen ? '/storage/' + item.imagen : ''}" 
@@ -348,14 +367,16 @@
                                     <i class="bi bi-plus"></i>
                                 </button>
                             </div>
-                            <div class="ms-auto text-brown fw-semibold">Total productos: S/ ${subtotal}</div>
+                            <div class="ms-auto text-brown fw-semibold">S/ ${itemSubtotal.toFixed(2)}</div>
                         </div>
                     </div>
                 </div>
             `;
         });
 
-        totalSpan.textContent = "S/ " + total;
+        const totalFinal = subtotal + deliveryCost;
+        if (subtotalSpan) subtotalSpan.textContent = "S/ " + subtotal.toFixed(2);
+        totalSpan.textContent = "S/ " + totalFinal.toFixed(2);
     }
 
 

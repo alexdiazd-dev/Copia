@@ -16,8 +16,8 @@ class PasarelaController extends Controller
     public function pago()
 {
     $carrito = session('carrito', []);
-    $total = 0;
     $subtotal = 0;
+    $delivery = 6.00;
     $envio = 'Delivery';
 
     $usuarioNombre = session('nombre');
@@ -26,14 +26,16 @@ class PasarelaController extends Controller
     $usuarioTelefono = session('telefono');
 
     foreach ($carrito as $item) {
-        $total += $item['precio'] * $item['cantidad'];
         $subtotal += $item['precio'] * $item['cantidad'];
     }
+
+    $total = $subtotal + $delivery;
 
     return view('cliente.pasarela.pago', compact(
         'carrito',
         'total',
         'subtotal',
+        'delivery',
         'envio',
         'usuarioNombre',
         'usuarioCorreo',
@@ -82,11 +84,13 @@ class PasarelaController extends Controller
             ->with('error', 'Tu carrito está vacío.');
     }
 
-    // CALCULAR TOTAL
-    $total = 0;
+    // CALCULAR TOTAL CON DELIVERY
+    $subtotal = 0;
     foreach ($carrito as $item) {
-        $total += $item['precio'] * $item['cantidad'];
+        $subtotal += $item['precio'] * $item['cantidad'];
     }
+    $delivery = 6.00;
+    $total = $subtotal + $delivery;
 
     // CREAR PEDIDO
     $pedido = Pedido::create([
