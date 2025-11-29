@@ -4,7 +4,7 @@
     $envio = $pedido->envio;
 
     $subtotal = $pedido->total;
-    $costoEnvio = $envio->costo_envio ?? 6.00;
+    $costoEnvio = $envio?->costo_envio ?? 6.00;
     $totalFinal = $subtotal + $costoEnvio;
 
     $estadoTone = match($pedido->estado) {
@@ -59,13 +59,17 @@
     <div class="mb-4">
         <h6 class="fw-semibold text-brown mb-2">Datos de envío</h6>
 
-        <div class="p-3 rounded-3" style="background:#fdf8ff;">
-            <div><strong>Nombre:</strong> {{ $envio->nombres }} {{ $envio->apellidos }}</div>
-            <div><strong>Teléfono:</strong> {{ $envio->telefono }}</div>
-            <div><strong>Correo:</strong> {{ $envio->correo }}</div>
-            <div><strong>Dirección:</strong> {{ $envio->direccion }}</div>
-            <div><strong>Ciudad:</strong> {{ $envio->ciudad }}</div>
-        </div>
+        @if($envio)
+            <div class="p-3 rounded-3" style="background:#fdf8ff;">
+                <div><strong>Nombre:</strong> {{ $envio?->nombres }} {{ $envio?->apellidos }}</div>
+                <div><strong>Tel?fono:</strong> {{ $envio?->telefono }}</div>
+                <div><strong>Correo:</strong> {{ $envio?->correo }}</div>
+                <div><strong>Direcci?n:</strong> {{ $envio?->direccion }}</div>
+                <div><strong>Ciudad:</strong> {{ $envio?->ciudad }}</div>
+            </div>
+        @else
+            <p class="text-muted mb-0">Datos de env?o no disponibles.</p>
+        @endif
     </div>
 
 
@@ -125,3 +129,4 @@
     @endif
 
 </div>
+
