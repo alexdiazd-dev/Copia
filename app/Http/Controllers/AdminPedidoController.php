@@ -14,7 +14,7 @@ class AdminPedidoController extends Controller
     public function verPedidos()
     {
         // Traer pedidos con usuario y su primer producto
-        $pedidos = Pedido::with(['usuario', 'detalles.producto', 'pago'])
+        $pedidos = Pedido::with(['usuario', 'detalles.producto', 'pagos'])
             ->orderBy('id_pedido', 'DESC')
             ->get();
 
