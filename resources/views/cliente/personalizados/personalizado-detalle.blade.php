@@ -34,7 +34,7 @@
         <p><strong>Descripción:</strong> {{ $personalizado->descripcion }}</p>
         <p><strong>Tamaño:</strong> {{ $personalizado->tamano }}</p>
         <p><strong>Sabor:</strong> {{ $personalizado->sabor }}</p>
-        <p><strong>Porciones:</strong> {{ $personalizado->porciones }}</p>
+        
 
         @if($personalizado->ocasion)
             <p><strong>Ocasión:</strong> {{ $personalizado->ocasion }}</p>
