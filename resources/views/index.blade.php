@@ -116,7 +116,7 @@
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown">Catering</h5>
                             <p class="text-muted mb-3">Celebra cada momento con mesas dulces y tortas a medida.</p>
-                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Coordina tu evento</a>
+                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Visualiza nuestro catálogo</a>
                         </div>
                     </div>
                 </div>

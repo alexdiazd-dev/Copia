@@ -18,19 +18,19 @@
         <!-- Siempre visible para cualquier usuario -->
         <a href="{{ route('cliente.catalogo') }}" class="{{ $navClass('catalogo', $active) }}">
             <i class="bi bi-box-seam mb-1"></i>
-            <span>Catálogo</span>
+            <span style="font-weight: {{ 'catalogo' === $active ? '700' : '500' }} !important;">Catálogo</span>
         </a>
 
         <!-- SOLO CLIENTES LOGEADOS (rol=2) -->
         @if(session()->has('usuario_id') && $rol === 2)
             <a href="{{ route('cliente.personalizados') }}" class="{{ $navClass('personalizados', $active) }}">
                 <i class="bi bi-heart mb-1"></i>
-                <span>Personalizado</span>
+                <span style="font-weight: {{ 'personalizados' === $active ? '700' : '500' }} !important;">Personalizado</span>
             </a>
 
             <a href="{{ route('cliente.pedidos') }}" class="{{ $navClass('pedidos', $active) }}">
                 <i class="bi bi-cart3 mb-1"></i>
-                <span>Mis pedidos</span>
+                <span style="font-weight: {{ 'pedidos' === $active ? '700' : '500' }} !important;">Mis pedidos</span>
             </a>
         @endif
 

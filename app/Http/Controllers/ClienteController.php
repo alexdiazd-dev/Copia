@@ -137,6 +137,12 @@ class ClienteController extends Controller
     // Simulación de envío del formulario
     public function guardarSolicitud(Request $request)
     {
+        // Verificar autenticación
+        if (!session()->has('usuario_id')) {
+            return redirect()->route('login')
+                ->with('error', 'Debes iniciar sesión para enviar una solicitud personalizada.');
+        }
+
         // Validación
         $request->validate([
             'descripcion' => 'required|string|max:500',

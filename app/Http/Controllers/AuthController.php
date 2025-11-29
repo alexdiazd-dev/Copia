@@ -9,8 +9,17 @@ use App\Models\Usuario;
 
 class AuthController extends Controller
 {
-    public function showRegister()
+    public function showRegister(Request $request)
     {
+        // Guardar la URL de origen si no hay sesión activa
+        if (!session()->has('usuario_id') && !session()->has('url.intended')) {
+            $prev = url()->previous();
+            // Solo guardar si no viene de login o registro
+            if ($prev && !str_contains($prev, '/login') && !str_contains($prev, '/registro')) {
+                session(['url.intended' => $prev]);
+            }
+        }
+        
         return view('registro');
     }
 
@@ -33,6 +42,12 @@ class AuthController extends Controller
         $usuario->contraseña = Hash::make($validated['contraseña']);
         $usuario->save();
 
+        // Mantener la URL intended si existe y no apunta a registro
+        $intended = session('url.intended');
+        if ($intended && str_contains($intended, '/registro')) {
+            session()->forget('url.intended');
+        }
+
         return redirect()->route('login')
                ->with('success', 'Cuenta creada correctamente. Ahora puedes iniciar sesión.');
     }
@@ -40,17 +55,20 @@ class AuthController extends Controller
     public function showLogin(Request $request)
     {
         if (!session()->has('usuario_id')) {
+            // Prioridad al parámetro 'back' en la URL
             $back = $request->query('back');
 
             if ($back) {
                 $decoded = urldecode($back);
-                if ($decoded && !str_contains($decoded, '/login')) {
-                    session(['return_to' => $decoded]);
+                if ($decoded && !str_contains($decoded, '/login') && !str_contains($decoded, '/registro')) {
+                    session(['url.intended' => $decoded]);
                 }
-            } else {
+            } 
+            // Si no hay 'back' y no hay intended guardado, usar previous
+            elseif (!session()->has('url.intended')) {
                 $prev = url()->previous();
-                if ($prev && !str_contains($prev, '/login')) {
-                    session(['return_to' => $prev]);
+                if ($prev && !str_contains($prev, '/login') && !str_contains($prev, '/registro')) {
+                    session(['url.intended' => $prev]);
                 }
             }
         }
@@ -80,21 +98,25 @@ class AuthController extends Controller
 
             // Si es admin
             if ($usuario->id_rol == 1) {
+                session()->forget('url.intended');
                 return redirect()->route('admin.productos')
                     ->with('success', 'Bienvenido administrador.');
             }
 
-            // Cliente
-            $returnTo = session('return_to');
-            session()->forget('return_to');
+            // Cliente: usar url.intended
+            $intended = session('url.intended');
+            session()->forget('url.intended');
 
-            if ($returnTo && !str_contains($returnTo, '/login')) {
+            // Validar que la URL intended sea segura
+            if ($intended) {
                 $host = $request->getSchemeAndHttpHost();
-                $isSameHost = Str::startsWith($returnTo, $host);
-                $isRelative = Str::startsWith($returnTo, '/');
+                $isSameHost = Str::startsWith($intended, $host);
+                $isRelative = Str::startsWith($intended, '/');
 
-                if ($isSameHost || $isRelative) {
-                    return redirect()->to($returnTo)->with('success', 'Bienvenido de nuevo.');
+                if (($isSameHost || $isRelative) && 
+                    !str_contains($intended, '/login') && 
+                    !str_contains($intended, '/registro')) {
+                    return redirect()->to($intended)->with('success', 'Bienvenido de nuevo.');
                 }
             }
 
