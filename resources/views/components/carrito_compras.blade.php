@@ -90,9 +90,13 @@
             <h6 class="fw-semibold text-brown">Tu carrito está vacío</h6>
             <p class="text-muted small">Agrega productos desde el catálogo</p>
 
-            <a href="{{ route('cliente.catalogo') }}" class="btn-carrito-catalogo mt-2">
-                Ver Catálogo
-            </a>
+            <x-button 
+                texto="Ver Catálogo"
+                color="agregar"
+                size="md"
+                ruta="{{ route('cliente.catalogo') }}"
+                extraClasses="mt-2"
+            />
         </div>
 
         {{-- --- ESTADO CON PRODUCTOS --- --}}
@@ -148,7 +152,6 @@
                     id="btnProcederPago"
                 />
             </div>
-
 
         </div>
     </div>
@@ -401,10 +404,11 @@
     const btnProcederPago = document.getElementById('btnProcederPago');
     if (btnProcederPago) {
         btnProcederPago.addEventListener('click', function(e) {
-            const isAuth = this.getAttribute('data-auth') === '1';
+            const isAuth = {{ session()->has('usuario_id') ? 'true' : 'false' }};
             
             if (!isAuth) {
                 e.preventDefault();
+                const currentUrl = window.location.href;
                 const loginUrlWithBack = "{{ route('login') }}?back=" + encodeURIComponent("{{ route('cliente.pasarela.pago') }}");
                 window.location.href = loginUrlWithBack;
             }
@@ -511,4 +515,3 @@
 
 </script>
 @endpush
-
