@@ -1,5 +1,8 @@
 {{-- COMPONENTE: Carrito de Compras (Sidebar) --}}
 <style>
+    .carrito-sidebar {
+        box-sizing: border-box;
+    }
     .cart-qty, .qty-bubble {
         display: inline-flex;
         align-items: center;
@@ -37,62 +40,6 @@
         font-weight: 600;
         color: #4b3c3a;
     }
-
-    /* Botones del carrito - Estilos coherentes con el diseño del proyecto */
-    .btn-carrito-catalogo {
-        background-color: #A89CF3;
-        color: #fff;
-        border: none;
-        border-radius: 999px;
-        padding: 0.5rem 1.5rem;
-        font-weight: 600;
-        font-family: 'Poppins', sans-serif;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-block;
-    }
-    .btn-carrito-catalogo:hover {
-        background-color: #9f92f0;
-        box-shadow: 0 4px 10px rgba(168,156,243,0.4);
-        color: #fff;
-        text-decoration: none;
-    }
-
-    .btn-carrito-vaciar {
-        background-color: #f5f0ff;
-        color: #4b3c3a;
-        border: none;
-        border-radius: 999px;
-        padding: 0.5rem 1.5rem;
-        font-weight: 600;
-        font-family: 'Poppins', sans-serif;
-        transition: all 0.3s ease;
-        width: 100%;
-    }
-    .btn-carrito-vaciar:hover {
-        background-color: #e8ddff;
-        color: #4b3c3a;
-    }
-
-    .btn-carrito-pagar {
-        background-color: #A89CF3;
-        color: #fff;
-        border: none;
-        border-radius: 999px;
-        padding: 0.5rem 1.5rem;
-        font-weight: 600;
-        font-family: 'Poppins', sans-serif;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-block;
-        width: 100%;
-        text-align: center;
-    }
-    .btn-carrito-pagar:hover {
-        background-color: #8c7bd8;
-        color: #fff;
-        text-decoration: none;
-    }
 </style>
 
 <div 
@@ -101,14 +48,17 @@
     style="
         position: fixed;
         top: 0;
-        right: -420px; 
-        width: 420px;
+        right: -100%; 
+        width: 100%;
+        max-width: 420px;
         height: 100vh;
         background-color: #fffaf8;
         transition: right 0.35s ease;
         z-index: 9999;
         padding: 1.5rem;
         font-family: 'Poppins', sans-serif;
+        display: flex;
+        flex-direction: column;
     "
 >
     {{-- ENCABEZADO --}}
@@ -127,9 +77,9 @@
     <hr>
 
     {{-- CONTENEDOR PRINCIPAL DEL CARRITO --}}
-    <div id="carritoContenido" class="mt-3">
+    <div id="carritoContenido" class="mt-3 d-flex flex-column flex-grow-1">
 
-        {{-- --- ESTADO VACÍO (solo visible cuando no hay productos) --- --}}
+        {{-- --- ESTADO VACÍO --- --}}
         <div id="carritoVacio" class="text-center text-muted" style="display: block;">
             <img 
                 src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png"
@@ -145,50 +95,58 @@
             </a>
         </div>
 
-        {{-- --- ESTADO CON PRODUCTOS (placeholder por ahora) --- --}}
+        {{-- --- ESTADO CON PRODUCTOS --- --}}
         <div id="carritoConProductos" style="display: none;">
             
             {{-- LISTA DE PRODUCTOS --}}
-            <div id="listaProductosCarrito" class="mb-4">
+            <div id="listaProductosCarrito" class="mb-3 carrito-lista-scroll">
                 {{-- Aquí luego se insertarán los productos reales --}}
                 <p class="text-muted">Aquí irán los productos del carrito...</p>
             </div>
 
-            <hr>
+            <div class="carrito-actions">
+                <hr>
 
-            {{-- SUBTOTAL --}}
-            <div class="d-flex justify-content-between mb-2">
-                <span class="text-brown">Subtotal</span>
-                <span id="carritoSubtotal" class="text-brown">S/ 0.00</span>
-            </div>
+                {{-- SUBTOTAL --}}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-brown">Subtotal</span>
+                    <span id="carritoSubtotal" class="text-brown">S/ 0.00</span>
+                </div>
 
-            {{-- DELIVERY --}}
-            <div class="d-flex justify-content-between mb-2">
-                <span class="text-brown">Delivery</span>
-                <span class="text-brown">S/ 6.00</span>
-            </div>
+                {{-- DELIVERY --}}
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-brown">Delivery</span>
+                    <span class="text-brown">S/ 6.00</span>
+                </div>
 
-            <hr>
+                <hr>
 
-            {{-- TOTAL --}}
-            <div class="d-flex justify-content-between mb-3">
-                <span class="fw-semibold text-brown">Total</span>
-                <span id="carritoTotal" class="fw-bold" style="color:#4b3c3a;">S/ 0.00</span>
-            </div>
+                {{-- TOTAL --}}
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-semibold text-brown">Total</span>
+                    <span id="carritoTotal" class="fw-bold" style="color:#4b3c3a;">S/ 0.00</span>
+                </div>
 
-            {{-- BOTONES FINALES --}}
-            <div class="d-flex flex-column gap-2 mt-3">
+                {{-- BOTONES FINALES --}}
+                <div class="d-flex flex-column gap-2 mt-3">
 
                 {{-- Botón Vaciar Carrito --}}
-                <button type="button" id="vaciarCarritoBtn" class="btn-carrito-vaciar">
-                    Vaciar Carrito
-                </button>
+                <x-button 
+                    texto="Vaciar Carrito"
+                    color="cancelar"
+                    size="md"
+                    type="button"
+                    id="vaciarCarritoBtn"
+                />
 
-                {{-- Botón Proceder al Pago --}}
-                <a href="{{ route('cliente.pasarela.pago') }}" id="btnProcederPago" class="btn-carrito-pagar" data-auth="{{ session()->has('usuario_id') ? '1' : '0' }}">
-                    Proceder al Pago
-                </a>
-
+                {{-- Botón Proceder Pago --}}
+                <x-button 
+                    texto="Proceder al Pago"
+                    color="agregar"
+                    size="md"
+                    ruta="{{ route('cliente.pasarela.pago') }}"
+                    id="btnProcederPago"
+                />
             </div>
 
 
@@ -230,7 +188,7 @@
     }
 
     function cerrarCarrito() {
-        document.getElementById('carritoSidebar').style.right = '-420px';
+        document.getElementById('carritoSidebar').style.right = '-100%';
     }
 
     const btnCarrito = document.getElementById('btnCarrito');
@@ -379,7 +337,7 @@
         }
 
         vacio.style.display = "none";
-        lleno.style.display = "block";
+        lleno.style.display = "flex";
 
         lista.innerHTML = "";
 
@@ -395,8 +353,8 @@
 
                     <div class="flex-grow-1">
                         <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <strong>${item.nombre}</strong><br>
+                            <div style="min-width:0;">
+                                <strong class="d-block text-truncate">${item.nombre}</strong>
                                 <small class="text-muted">S/ ${Number(item.precio).toFixed(2)}</small>
                             </div>
                             <button class="btn icon-btn btn-carrito-remove" data-id="${item.id}" aria-label="Eliminar">

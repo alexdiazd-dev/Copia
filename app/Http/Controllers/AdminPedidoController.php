@@ -13,25 +13,30 @@ class AdminPedidoController extends Controller
      */
     public function verPedidos()
     {
-        // Traer pedidos con usuario y su primer producto
-        $pedidos = Pedido::with(['usuario', 'detalles.producto', 'pago'])
-            ->orderBy('id_pedido', 'DESC')
-            ->get();
+        try {
+            // Traer pedidos con usuario y su primer producto
+            $pedidos = Pedido::with(['usuario', 'detalles.producto', 'pago'])
+                ->orderBy('id_pedido', 'DESC')
+                ->get();
 
-        // Generar una imagen por cada pedido (primer producto)
-        foreach ($pedidos as $pedido) {
-            $primerItem = $pedido->detalles->first();
+            // Generar una imagen por cada pedido (primer producto)
+            foreach ($pedidos as $pedido) {
+                $primerItem = $pedido->detalles->first();
 
-            $pedido->image_url = $primerItem && $primerItem->producto
-                ? asset('storage/productos/' . $primerItem->producto->imagen)
-                : asset('images/no-image.png');
+                $pedido->image_url = $primerItem && $primerItem->producto
+                    ? asset('storage/productos/' . $primerItem->producto->imagen)
+                    : asset('images/no-image.png');
 
-            $pedido->producto_nombre = $primerItem && $primerItem->producto
-                ? $primerItem->producto->nombre
-                : 'Producto eliminado';
+                $pedido->producto_nombre = $primerItem && $primerItem->producto
+                    ? $primerItem->producto->nombre
+                    : 'Producto eliminado';
+            }
+
+            return view('admin.pedidos.gestion-pedidos', compact('pedidos'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
         }
-
-        return view('admin.pedidos.gestion-pedidos', compact('pedidos'));
     }
 
 
@@ -40,11 +45,16 @@ class AdminPedidoController extends Controller
      */
     public function detallesPedido($id)
     {
-        // Obtener pedido + usuario + detalles + productos
-        $pedido = Pedido::with(['usuario', 'detalles.producto', 'pago'])
-            ->findOrFail($id);
+        try {
+            // Obtener pedido + usuario + detalles + productos
+            $pedido = Pedido::with(['usuario', 'detalles.producto', 'pago'])
+                ->findOrFail($id);
 
-        return view('admin.pedidos.detalles-pedido', compact('pedido'));
+            return view('admin.pedidos.detalles-pedido', compact('pedido'));
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
 
@@ -52,15 +62,20 @@ class AdminPedidoController extends Controller
      * Actualizar estado desde el panel admin
      */
     public function actualizarEstado(Request $request, $id){
-        $request->validate([
-            'estado' => 'required|string'
-        ]);
+        try {
+            $request->validate([
+                'estado' => 'required|string'
+            ]);
 
-        $pedido = Pedido::findOrFail($id);
-        $pedido->estado = $request->estado;
-        $pedido->save();
+            $pedido = Pedido::findOrFail($id);
+            $pedido->estado = $request->estado;
+            $pedido->save();
 
-        return back()->with('ok', 'Estado actualizado');
+            return back()->with('ok', 'Estado actualizado');
+        } catch (\Throwable $e) {
+            report($e);
+            throw $e;
+        }
     }
 
 }
