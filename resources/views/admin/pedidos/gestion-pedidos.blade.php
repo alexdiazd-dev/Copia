@@ -129,7 +129,7 @@
 
                             <td>S/ {{ number_format($pedido->total,2) }}</td>
 
-                            <td>{{ $pedido->pago->metodo_pago ?? 'Sin pago' }}</td>
+                            <td>{{ $pedido->id_pago->metodo_pago ?? 'Sin pago' }}</td>
 
                             <td>
                                 <a href="{{ route('admin.pedidos.detalles', $pedido->id_pedido) }}"
