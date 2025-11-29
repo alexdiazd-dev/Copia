@@ -2,6 +2,10 @@
 
 @section('titulo', 'Detalle de Producto')
 
+@section('barra_navegacion')
+    <x-nav-admin active="productos" />
+@endsection
+
 @section('contenido')
 <h3 class="mb-4 text-center text-brown">Detalle del producto</h3>
 
@@ -64,4 +68,3 @@
 </div>
 
 @endsection
-
