@@ -2,11 +2,8 @@
 
 @section('titulo', 'Finalizar compra')
 
-@section('franja')
-    <x-franja titulo="Completa Tu Pedido" subtitulo="Selecciona la forma de pago que prefieras" />
-@endsection
-
 @section('contenido')
+    <x-franja titulo="Completa Tu Pedido" subtitulo="Selecciona la forma de pago que prefieras" />
 
     <form action="{{ route('cliente.pasarela.pago.guardar') }}" method="POST">
         @csrf
@@ -20,32 +17,13 @@
                             <h5 class="fw-semibold text-brown mb-3">Datos de contacto</h5>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <input type="text"
-                                        name="nombre"
-                                        class="form-control rounded-4 border-0 shadow-sm"
-                                        placeholder="Nombres Completos *"
-                                        style="background:#fdfaf6;"
-                                        value="{{ old('nombre', session('nombre')) }}"
-                                        required
-                                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}"
-                                        title="Solo se permiten letras y espacios (2 a 50 caracteres)">
-
+                                    <input type="text" name="nombre" class="form-control rounded-4 border-0 shadow-sm" placeholder="Nombres Completos *" style="background:#fdfaf6;" value="{{ old('nombre', session('nombre')) }}" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}">
                                 </div>
                                 <div class="col-md-6">
                                     <input type="text" name="apellidos" class="form-control rounded-4 border-0 shadow-sm" placeholder="Apellidos Completos *" style="background:#fdfaf6;" value="{{ old('apellidos', session('apellido')) }}" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,50}" title="Solo se permiten letras y espacios">
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text"
-                                        name="telefono"
-                                        class="form-control rounded-4 border-0 shadow-sm"
-                                        placeholder="Teléfono *"
-                                        style="background:#fdfaf6;"
-                                        pattern="[0-9]{9}"
-                                        maxlength="9"
-                                        value="{{ old('telefono', session('telefono')) }}"
-                                        required
-                                        title="Debe contener exactamente 9 dígitos numéricos">
-
+                                    <input type="text" name="telefono" class="form-control rounded-4 border-0 shadow-sm" placeholder="Teléfono *" style="background:#fdfaf6;" pattern="[0-9]{9}" maxlength="9" value="{{ old('telefono', session('telefono')) }}" required>
                                 </div>
                                 <div class="col-md-6">
                                     <input type="email" name="correo" class="form-control rounded-4 border-0 shadow-sm" placeholder="Correo electrónico" style="background:#fdfaf6;" value="{{ old('correo', session('correo')) }}" required>
