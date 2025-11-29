@@ -149,7 +149,7 @@ class PasarelaController extends Controller
         return redirect()->route('cliente.catalogo');
     }
 
-    $pedido = Pedido::with(['detalles.producto', 'envio'])
+    $pedido = Pedido::with(['detalles.producto', 'envio', 'pago'])
         ->find($pedidoId);
 
     return view('cliente.pasarela.confirmacion', compact('pedido'));
