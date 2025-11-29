@@ -25,7 +25,7 @@
 
         <div>
             <h5 class="fw-semibold text-brown mb-1">
-                Pedido #{{ $pedido->id_pedido }}
+                Pedido #{{ $pedido->codigo() }}
             </h5>
             <small class="text-muted">
                 Fecha del pedido: {{ $pedido->fecha_pedido }}
