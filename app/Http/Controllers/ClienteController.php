@@ -233,10 +233,6 @@ class ClienteController extends Controller
             $costo += $preciosOcasion[$request->ocasion] ?? 0;
             
 
-            // Puedes aplicar margen si quieres
-            // $costo *= 1.15; // +15% utilidad
-            // $costo = round($costo, 2);
-
             // ==========================================
 
 
