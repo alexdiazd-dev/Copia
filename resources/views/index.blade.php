@@ -34,7 +34,7 @@
             </div>
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <a href="{{ $linkBodas }}" class="d-block">
+                    <a href="http://127.0.0.1:8000/cliente/catalogo?buscar=Torta+de+bodas" class="d-block">
                         <img 
                             src="{{ asset('imagenes/boda-carrusel.png') }}" 
                             alt="Categoria Bodas" 
@@ -136,3 +136,4 @@
         </div>
     </div>
 @endsection
+
