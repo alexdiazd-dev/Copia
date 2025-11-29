@@ -132,7 +132,7 @@
                class="btn btn-outline-success rounded-pill px-4 d-inline-flex align-items-center gap-2"
                target="_blank" rel="noopener noreferrer">
                 <i class="bi bi-whatsapp" style="font-size: 1.1rem;"></i>
-                Contactanos
+                Contáctanos
             </a>
         </div>
 
