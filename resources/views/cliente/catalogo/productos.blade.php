@@ -68,6 +68,7 @@
                         :nombre="$producto->nombre"
                         :descripcion="$producto->descripcion"
                         :precio="$producto->precio"
+                        :categoria="$producto->categoria->nombre"
                         :ver="route('cliente.catalogo.detalle', $producto->id_producto)"
                     />
 
