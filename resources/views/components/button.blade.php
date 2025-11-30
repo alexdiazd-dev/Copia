@@ -9,30 +9,33 @@
     'type' => 'button', {{-- Para formularios: "submit" --}}
 ])
 
-{{-- 
-    Si existe $ruta → genera <a>
-    Si NO existe $ruta → genera <button>
---}}
+@php
+    // Asegurar string de clases aunque venga array
+    $extraString = is_array($extraClasses) ? implode(' ', $extraClasses) : (string) $extraClasses;
+    $classString = trim("btn btn-$size btn-$color rounded-pill fw-semibold {$extraString}");
+    $styleString = $width ? "width: {$width};" : null;
+@endphp
 
 @if($ruta)
     {{-- MODO ENLACE --}}
     <a 
         href="{{ $ruta }}"
-        {{ $attributes->merge(['class' => "btn btn-$size btn-$color rounded-pill fw-semibold $extraClasses"]) }}
-        style="{{ $width ? "width: {$width};" : '' }}"
+        class="{{ $classString }}"
+        @if($styleString) style="{{ $styleString }}" @endif
+        {{ $attributes->except('class')->filter(fn($value) => !is_array($value)) }}
     >
         @if($icono)
             <i class="bi bi-{{ $icono }} me-1"></i>
         @endif
         {{ $texto }}
     </a>
-
 @else
     {{-- MODO BOTÓN REAL (submit) --}}
     <button
         type="{{ $type }}"
-        {{ $attributes->merge(['class' => "btn btn-$size btn-$color rounded-pill fw-semibold $extraClasses"]) }}
-        style="{{ $width ? "width: {$width};" : '' }}"
+        class="{{ $classString }}"
+        @if($styleString) style="{{ $styleString }}" @endif
+        {{ $attributes->except('class')->filter(fn($value) => !is_array($value)) }}
     >
         @if($icono)
             <i class="bi bi-{{ $icono }} me-1"></i>
@@ -40,17 +43,18 @@
         {{ $texto }}
     </button>
 @endif
+
 @once
     @push('styles')
         <style>
             /* Botón Ver Detalle */
             .btn-detalle {
                 background-color: #A89CF3;
-                color: #fff !important;   /* ← blanco siempre */
+                color: #fff !important;
             }
             .btn-detalle:hover {
                 background-color: #8c7bd8;
-                color: #fff !important;   /* ← evita texto negro */
+                color: #fff !important;
             }
 
             /* Botón Editar */

@@ -127,6 +127,15 @@
             Si necesitas modificar esta solicitud, comunícate con nuestro equipo de soporte.
         </p>
 
+        <div class="text-center mt-2">
+            <a href="https://wa.me/51971106332?text=Tengo%20una%20consulta%20sobre%20mi%20pedido"
+               class="btn btn-outline-success rounded-pill px-4 d-inline-flex align-items-center gap-2"
+               target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-whatsapp" style="font-size: 1.1rem;"></i>
+                Contáctanos
+            </a>
+        </div>
+
     </div>
 </div>
 

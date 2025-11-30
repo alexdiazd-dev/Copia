@@ -25,7 +25,7 @@
 
         <div>
             <h5 class="fw-semibold text-brown mb-1">
-                Pedido #{{ $pedido->id_pedido }}
+                Pedido #{{ $pedido->codigo() }}
             </h5>
             <small class="text-muted">
                 Fecha del pedido: {{ $pedido->fecha_pedido }}
@@ -62,13 +62,13 @@
         @if($envio)
             <div class="p-3 rounded-3" style="background:#fdf8ff;">
                 <div><strong>Nombre:</strong> {{ $envio?->nombres }} {{ $envio?->apellidos }}</div>
-                <div><strong>Tel?fono:</strong> {{ $envio?->telefono }}</div>
+                <div><strong>Teléfono:</strong> {{ $envio?->telefono }}</div>
                 <div><strong>Correo:</strong> {{ $envio?->correo }}</div>
-                <div><strong>Direcci?n:</strong> {{ $envio?->direccion }}</div>
+                <div><strong>Dirección:</strong> {{ $envio?->direccion }}</div>
                 <div><strong>Ciudad:</strong> {{ $envio?->ciudad }}</div>
             </div>
         @else
-            <p class="text-muted mb-0">Datos de env?o no disponibles.</p>
+            <p class="text-muted mb-0">Datos de envío no disponibles.</p>
         @endif
     </div>
 

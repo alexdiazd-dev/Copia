@@ -51,4 +51,9 @@ class Pedido extends Model
     {
         return $this->hasOne(Envio::class, 'id_pedido', 'id_pedido');
     }
+    public function codigo()
+{
+    return 'ORD-' . strtoupper(substr(sha1($this->id_pedido), 0, 6));
+}
+
 }

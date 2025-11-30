@@ -21,11 +21,6 @@
                 <h3 class="fw-semibold text-brown mb-1">Mis Pedidos</h3>
                 <p class="text-muted mb-0">Revisa el estado de tus pedidos y pagos de un vistazo</p>
             </div>
-            <div class="d-flex align-items-center gap-2 text-muted small flex-wrap">
-                <span class="badge status-success px-3 py-2">Pagado / Entregado</span>
-                <span class="badge status-warning px-3 py-2">Pendiente</span>
-                <span class="badge status-danger px-3 py-2">Cancelado</span>
-            </div>
         </div>
     </div>
 

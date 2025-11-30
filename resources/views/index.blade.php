@@ -47,7 +47,7 @@
                 <div class="carousel-item">
                     <a href="{{ route('cliente.catalogo') }}" class="d-block">
                         <img 
-                            src="{{ asset('imagenes/carrusel-2.jpg') }}" 
+                            src="{{ asset('imagenes/catálogo.jpg') }}" 
                             alt="Catálogo" 
                             class="w-100" 
                             style="display:block;object-fit:cover;width:100%;height:70vh;" 
@@ -58,7 +58,7 @@
                 <div class="carousel-item">
                     <a href="{{ route('cliente.personalizados.nueva') }}" class="d-block">
                         <img 
-                            src="{{ asset('imagenes/carrusel-3.jpg') }}" 
+                            src="{{ asset('imagenes/personalizados_carrusel.jpg') }}" 
                             alt="Personalizados" 
                             class="w-100" 
                             style="display:block;object-fit:cover;width:100%;height:70vh;" 
@@ -116,7 +116,7 @@
                         <div class="card-body">
                             <h5 class="fw-semibold text-brown">Catering</h5>
                             <p class="text-muted mb-3">Celebra cada momento con mesas dulces y tortas a medida.</p>
-                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Coordina tu evento</a>
+                            <a href="{{ route('cliente.catalogo') }}" class="btn btn-lavanda rounded-pill px-4 text-white">Visualiza nuestro catálogo</a>
                         </div>
                     </div>
                 </div>
