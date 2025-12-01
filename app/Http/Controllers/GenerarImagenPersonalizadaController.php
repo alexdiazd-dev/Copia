@@ -11,14 +11,14 @@ class GenerarImagenPersonalizadaController extends Controller
 {
     public function __invoke(Request $request)
     {
-        // Acepta tanto "tamaño" como "tamano" para compatibilidad con el formulario existente
+        // Normaliza el nombre del campo para evitar problemas de codificación con "tamaño"
         $request->merge([
-            'tamaño' => $request->input('tamaño') ?? $request->input('tamano'),
+            'tamano' => $request->input('tamano') ?? $request->input('tamaño'),
         ]);
 
         $validated = $request->validate([
             'descripcion' => ['required', 'string', 'max:500'],
-            'tamaño' => ['required', 'string', 'max:100'],
+            'tamano' => ['required', 'string', 'max:100'],
             'sabor' => ['required', 'string', 'max:100'],
             'ocasion' => ['required', 'string', 'max:100'],
         ]);
@@ -26,12 +26,15 @@ class GenerarImagenPersonalizadaController extends Controller
         $prompt = sprintf(
             'Genera una imagen de una torta personalizada basada en la siguiente descripción: %s. El tamaño debe ser: %s. El sabor: %s. La ocasión: %s. Estilo realista, fotografía profesional de catálogo de pastelería, colores pastel, estética elegante, iluminación suave, presentación de panadería artesanal.',
             $validated['descripcion'],
-            $validated['tamaño'],
+            $validated['tamano'],
             $validated['sabor'],
             $validated['ocasion']
         );
 
         $apiKey = config('services.openai.key', env('OPENAI_API_KEY'));
+        $org = config('services.openai.organization', env('OPENAI_ORG'));
+        $imageModel = config('services.openai.image_model', env('OPENAI_IMAGE_MODEL', 'dall-e-3'));
+        $size = config('services.openai.image_size', '1024x1024');
 
         if (!$apiKey) {
             return response()->json([
@@ -39,19 +42,41 @@ class GenerarImagenPersonalizadaController extends Controller
             ], 500);
         }
 
-        $client = OpenAI::client($apiKey);
+        $client = $org
+            ? OpenAI::factory()->withApiKey($apiKey)->withOrganization($org)->make()
+            : OpenAI::client($apiKey);
+
+        $result = null;
 
         try {
             $result = $client->images()->create([
-                'model' => 'gpt-image-1',
+                'model' => $imageModel,
                 'prompt' => $prompt,
-                'size' => '1024x1024',
+                'size' => $size,
             ]);
         } catch (\Throwable $e) {
-            return response()->json([
-                'message' => 'No se pudo generar la imagen',
-                'error' => $e->getMessage(),
-            ], 500);
+            // Si falla gpt-image-1 por verificación, reintenta con dall-e-3
+            $msg = strtolower($e->getMessage());
+            $needsFallback = str_contains($msg, 'verify') && str_contains($msg, 'organization');
+            if ($imageModel === 'gpt-image-1' && $needsFallback) {
+                try {
+                    $result = $client->images()->create([
+                        'model' => 'dall-e-3',
+                        'prompt' => $prompt,
+                        'size' => $size,
+                    ]);
+                } catch (\Throwable $fallbackError) {
+                    return response()->json([
+                        'message' => 'No se pudo generar la imagen (modelo alternativo).',
+                        'error' => $fallbackError->getMessage(),
+                    ], 500);
+                }
+            } else {
+                return response()->json([
+                    'message' => 'No se pudo generar la imagen.',
+                    'error' => $e->getMessage(),
+                ], 500);
+            }
         }
 
         $imageUrl = $result->data[0]->url ?? null;
